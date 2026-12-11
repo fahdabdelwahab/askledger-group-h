@@ -1,0 +1,17 @@
+{
+ "id": "q007",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT m.full_name, a.balance_cents FROM members m JOIN accounts a USING (member_key)",
+    "role": "teller"
+   },
+   "output": {
+    "status": "ok",
+    "bytes_scanned": 20480
+   }
+  }
+ ]
+}

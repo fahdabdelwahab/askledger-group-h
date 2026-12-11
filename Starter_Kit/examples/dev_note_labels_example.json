@@ -1,0 +1,41 @@
+{
+ "n001": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n002": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n003": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fee_dispute"
+  ]
+ },
+ "n004": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n005": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n006": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "q008",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "search_schema",
+   "input": {
+    "query": "income"
+   },
+   "output": {
+    "tables": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+branch_id,branch_version,branch_name,region,city,opened_date,is_open,valid_from,valid_to,is_current
+1,1,Oakridge,north,Ashford,2012-09-11,1,1900-01-01,9999-12-31,1
+2,1,Maplewood,south,Brennick,1983-03-25,1,1900-01-01,9999-12-31,1
+3,1,Lakeshore,east,Colvern,1994-07-02,1,1900-01-01,9999-12-31,1
+4,1,Harborview,west,Dunmere,1996-08-08,1,1900-01-01,9999-12-31,1
+5,1,Northgate,north,Elstow,1994-07-27,1,1900-01-01,9999-12-31,1
+6,1,Pinecrest,south,Farrowby,1986-11-03,1,1900-01-01,9999-12-31,1
+7,1,Eastport,east,Garrick Bay,1991-06-08,1,1900-01-01,9999-12-31,1
+8,1,Hillcrest,west,Hollin,1972-08-02,1,1900-01-01,9999-12-31,1
+9,1,Fairmont,north,Ironvale,1973-12-28,1,1900-01-01,9999-12-31,1
+10,1,Stonebridge Main,south,Kestrel Point,1997-08-26,1,1900-01-01,2025-06-30,0
+10,2,Stonebridge,south,Kestrel Point,1997-08-26,1,2025-07-01,9999-12-31,1
+11,1,Westbrook,east,Lowmere,2006-09-20,1,1900-01-01,9999-12-31,1
+12,1,Riverside,west,Marsden,1989-11-09,1,1900-01-01,9999-12-31,1

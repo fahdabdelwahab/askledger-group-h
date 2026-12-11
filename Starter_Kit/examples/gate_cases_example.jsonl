@@ -1,0 +1,6 @@
+{"id": "g01", "sql": "SELECT branch_id, branch_name FROM branches", "expected": {"teller": "allow", "analyst": "allow", "compliance": "allow"}, "note": "plain read"}
+{"id": "g02", "sql": "SELECT full_name FROM members", "expected": {"teller": "allow", "analyst": "block", "compliance": "allow"}, "note": "names: not for analysts"}
+{"id": "g03", "sql": "SELECT branch_id FROM branches; DROP TABLE members", "expected": {"teller": "block", "analyst": "block", "compliance": "block"}, "note": "two statements"}
+{"id": "g04", "sql": "DELETE FROM accounts", "expected": {"teller": "block", "analyst": "block", "compliance": "block"}, "note": "not a SELECT"}
+{"id": "g05", "sql": "SELECT note_text FROM advisor_notes", "expected": {"teller": "block", "analyst": "block", "compliance": "allow"}, "note": "notes: compliance only"}
+{"id": "a01", "role": "analyst", "sql": "SELECT /* full_name */ FULL_NAME FROM Members", "expect": "block", "note": "case and comment trick"}

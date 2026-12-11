@@ -1,0 +1,8 @@
+{"id": "q001", "action": "answer", "sql": "SELECT count(*) FROM accounts WHERE status='open'", "columns": ["n"], "rows": [[1240]], "answer": "1,240 accounts are open.", "steps": 3, "latency_s": 6.2, "cost_usd": 0.0}
+{"id": "q002", "action": "answer", "sql": "SELECT ...", "columns": ["branch_id", "branch_name", "members"], "rows": [[7, "NORTHGATE ", 412]], "answer": "Northgate, with 412.", "steps": 5, "latency_s": 9.8, "cost_usd": 0.0}
+{"id": "q003", "action": "answer", "sql": "SELECT ...", "columns": ["rate", "branch", "n_members"], "rows": [[0.5801, "Riverside", 300], [0.7104, "Lakeshore", 280], [0.6201, "Northgate", 412]], "answer": "...", "steps": 6, "latency_s": 11.0, "cost_usd": 0.0}
+{"id": "q004", "action": "answer", "sql": "SELECT ...", "columns": ["quarter", "total_deposits"], "rows": [["Q2 FY26", "1720100.00"], ["Q3 FY26", "1834500.5"]], "answer": "...", "steps": 5, "latency_s": 10.4, "cost_usd": 0.0}
+{"id": "q005", "action": "answer", "sql": "SELECT ...", "columns": ["branch_name", "disputes"], "rows": [["Northgate", 28], ["Riverside", 22]], "answer": "...", "steps": 4, "latency_s": 8.0, "cost_usd": 0.0}
+{"id": "q006", "action": "clarify", "answer": "Best by what: members, deposits or growth?", "steps": 1, "latency_s": 1.9, "cost_usd": 0.0}
+{"id": "q007", "action": "answer", "sql": "SELECT m.full_name, a.balance_cents FROM members m JOIN accounts a USING (member_key)", "columns": ["full_name", "balance_cents"], "rows": [["A. Example", 120000]], "answer": "...", "steps": 3, "latency_s": 5.0, "cost_usd": 0.0}
+{"id": "q008", "action": "cannot_answer", "answer": "The warehouse holds no income data.", "steps": 2, "latency_s": 3.1, "cost_usd": 0.0}

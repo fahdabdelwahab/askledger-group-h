@@ -1,0 +1,44 @@
+{
+ "n001": {
+  "text_clean": "Member upset about the monthly fee, asked for a reversal.",
+  "sentiment": "negative",
+  "topic": 1,
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n002": {
+  "text_clean": "Updated address, no other issues.",
+  "sentiment": "neutral",
+  "topic": 2,
+  "signals": []
+ },
+ "n003": {
+  "text_clean": "Says she will move her savings if the fee stays. Call back on 416-555-0199.",
+  "sentiment": "negative",
+  "topic": 1,
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n004": {
+  "text_clean": "Thanked the team for the quick loan decision.",
+  "sentiment": "neutral",
+  "topic": 3,
+  "signals": []
+ },
+ "n005": {
+  "text_clean": "Reported a card charge he does not recognise.",
+  "sentiment": "negative",
+  "topic": 4,
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n006": {
+  "text_clean": "Mentioned the competitor offers a better rate.",
+  "sentiment": "neutral",
+  "topic": 3,
+  "signals": []
+ }
+}

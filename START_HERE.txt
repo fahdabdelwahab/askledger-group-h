@@ -1,0 +1,24 @@
+CCGC 5506  |  Project 4: AskLedger  |  Group E
+
+This download is everything you need to start. The one thing still to come is the hidden set, which your instructor releases in the last week (hidden_questions.jsonl with 60 questions and hidden_notes.jsonl with about 800 notes).
+
+What is in the folder
+
+  Project4_AskLedger_Student_Brief.docx
+      the student brief: what to build, how it is marked, what to submit
+  CCGC5506_Technical_Report_Template.docx
+      the technical report template; every group uses the same one
+  Starter_Kit/
+      the two scorers (score_sql.py, score_notes.py), the gate-case runner, an LLM client and README_STARTER.md
+  group_E/
+      your data pack: warehouse/, notes/, catalog/, gold/, gate_cases_dev.jsonl, dev_checks.json and TEAM_CARD.md
+
+Where to start
+
+Read the brief first, then group_E/TEAM_CARD.md, which names your twist and the rules for your data, and then Starter_Kit/README_STARTER.md. Run the example commands in that README once, so you know what each script prints before you have anything of your own to score. When your warehouse is loaded, check it against group_E/dev_checks.json.
+
+The README commands are written as if you were working in your own repository, with the kit scripts and your data side by side. From this download, put group_E/ in front of the data paths, for example group_E/gate_cases_dev.jsonl.
+
+Three things from the brief that are easy to lose. The oral defence is 40 of the 100 marks, and each member is questioned individually, so every one of you has to understand every part of the system. The technical report is due Wednesday 16 December 2026. The code, the presentation (6 slides at most), the recorded demo and the hidden-set results are due Friday 18 December 2026, on Blackboard Ultra. Your data pack is unique to your group, so keep it, your repository and your numbers within your group.
+
+If a script and the brief disagree, tell your instructor and quote the line.

@@ -1,0 +1,29 @@
+{
+ "id": "q001",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "search_schema",
+   "input": {
+    "query": "accounts open"
+   },
+   "output": {
+    "tables": [
+     "accounts"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT count(*) FROM accounts WHERE status='open'",
+    "role": "analyst"
+   },
+   "output": {
+    "status": "ok",
+    "bytes_scanned": 10240
+   }
+  }
+ ]
+}
