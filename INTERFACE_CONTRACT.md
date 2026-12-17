@@ -160,7 +160,7 @@ One JSON object per original input note, using these fields:
 
 - note_id: string
 - canonical_note_id: string identifying its deduplicated note
-- member_key: integer
+- member_key: string
 - branch_id: integer
 - note_date: ISO date string, YYYY-MM-DD
 - channel: string
