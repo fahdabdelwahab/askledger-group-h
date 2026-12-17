@@ -17,7 +17,7 @@
   },
   {
     "ParameterKey": "GateCodeS3Key",
-    "ParameterValue": "lambda/sql-gate-9b43a43e1c494f55be282216341390421533a60e388eb1e581dc03dda5fde42c.zip"
+    "ParameterValue": "lambda/sql-gate-a5335e0de73080698a51ff27d5a95e77dc4a24dd505c0440436ff44e0dbba739.zip"
   },
   {
     "ParameterKey": "EnableGate",

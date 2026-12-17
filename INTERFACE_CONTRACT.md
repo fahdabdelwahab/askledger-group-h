@@ -1,4 +1,6 @@
-# AskLedger Group E — Interface Contract
+# AskLedger Group H — Interface Contract
+
+> Group H migration: use group_H/ as the supplied data pack. Existing repository and AWS names containing askledger-e or askledger_e are retained. Teller scope is branch 9, Fairmont. Group E evaluation results are historical, not Group H evidence.
 
 Status: Proposed shared agreement. Both members review changes.
 
@@ -10,7 +12,7 @@ Repository: https://github.com/fahdabdelwahab/askledger-group-e
 - Fahd: fahd/platform-gate-notes
 - Voke: voke/assistant-policy-insights
 
-Keep the supplied group_E/ and Starter_Kit/ files unchanged.
+Keep the supplied group_H/ and Starter_Kit/ files unchanged.
 Both members review this contract before connecting components.
 
 ## 2. File ownership
@@ -119,10 +121,10 @@ Environment variable names:
 Never put actual API keys or AWS credentials in this file or Git.
 Refresh configuration after redeployment.
 
-Use group_E/catalog/roles.yaml as the permission source.
+Use group_H/catalog/roles.yaml as the permission source.
 Default deny; maximum 1,000 returned rows.
 
-- Teller is branch 1, Oakridge.
+- Teller is branch 9, Fairmont.
 - Teller cannot read transactions or note_insights.
 - Analyst cannot read denied member PII or staff names/pay.
 - Compliance can access the listed advisor-notes table.

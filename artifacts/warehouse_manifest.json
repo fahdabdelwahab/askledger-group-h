@@ -1,409 +1,408 @@
 {
-    "database": "askledger_e_curated",
-    "tables": [
+  "database": "askledger_e_curated",
+  "tables": [
+    {
+      "name": "accounts",
+      "columns": [
         {
-            "name": "accounts",
-            "columns": [
-                {
-                    "Name": "account_id",
-                    "Type": "string"
-                },
-                {
-                    "Name": "member_key",
-                    "Type": "string"
-                },
-                {
-                    "Name": "product_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "branch_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "opened_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "closed_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "status",
-                    "Type": "string"
-                },
-                {
-                    "Name": "currency",
-                    "Type": "string"
-                },
-                {
-                    "Name": "balance_cents",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "is_deleted",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "balance",
-                    "Type": "decimal(20,8)"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/accounts/"
+          "Name": "account_id",
+          "Type": "string"
         },
         {
-            "name": "branch_assignments",
-            "columns": [
-                {
-                    "Name": "assignment_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "staff_id",
-                    "Type": "string"
-                },
-                {
-                    "Name": "branch_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "valid_from",
-                    "Type": "date"
-                },
-                {
-                    "Name": "valid_to",
-                    "Type": "date"
-                },
-                {
-                    "Name": "is_current",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/branch_assignments/"
+          "Name": "member_key",
+          "Type": "string"
         },
         {
-            "name": "branches",
-            "columns": [
-                {
-                    "Name": "branch_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "branch_version",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "branch_name",
-                    "Type": "string"
-                },
-                {
-                    "Name": "region",
-                    "Type": "string"
-                },
-                {
-                    "Name": "city",
-                    "Type": "string"
-                },
-                {
-                    "Name": "opened_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "is_open",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "valid_from",
-                    "Type": "date"
-                },
-                {
-                    "Name": "valid_to",
-                    "Type": "date"
-                },
-                {
-                    "Name": "is_current",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/branches/"
+          "Name": "product_id",
+          "Type": "bigint"
         },
         {
-            "name": "dim_date",
-            "columns": [
-                {
-                    "Name": "date_key",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "year",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "month",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "month_name",
-                    "Type": "string"
-                },
-                {
-                    "Name": "day_of_week",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "is_weekend",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "quarter",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "fiscal_year",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "fiscal_quarter",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "fiscal_month_no",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/dim_date/"
+          "Name": "branch_id",
+          "Type": "bigint"
         },
         {
-            "name": "fx_rates",
-            "columns": [
-                {
-                    "Name": "rate_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "from_currency",
-                    "Type": "string"
-                },
-                {
-                    "Name": "to_currency",
-                    "Type": "string"
-                },
-                {
-                    "Name": "rate",
-                    "Type": "decimal(20,8)"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/fx_rates/"
+          "Name": "opened_date",
+          "Type": "date"
         },
         {
-            "name": "loans",
-            "columns": [
-                {
-                    "Name": "loan_id",
-                    "Type": "string"
-                },
-                {
-                    "Name": "member_key",
-                    "Type": "string"
-                },
-                {
-                    "Name": "branch_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "product_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "principal_cents",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "interest_rate_pct",
-                    "Type": "decimal(20,8)"
-                },
-                {
-                    "Name": "start_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "term_months",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "status",
-                    "Type": "string"
-                },
-                {
-                    "Name": "currency",
-                    "Type": "string"
-                },
-                {
-                    "Name": "days_past_due",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/loans/"
+          "Name": "closed_date",
+          "Type": "date"
         },
         {
-            "name": "members",
-            "columns": [
-                {
-                    "Name": "member_key",
-                    "Type": "string"
-                },
-                {
-                    "Name": "full_name",
-                    "Type": "string"
-                },
-                {
-                    "Name": "email",
-                    "Type": "string"
-                },
-                {
-                    "Name": "phone",
-                    "Type": "string"
-                },
-                {
-                    "Name": "date_of_birth",
-                    "Type": "date"
-                },
-                {
-                    "Name": "joined_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "home_branch_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "member_status",
-                    "Type": "string"
-                },
-                {
-                    "Name": "is_deleted",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "member_version",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "valid_from",
-                    "Type": "date"
-                },
-                {
-                    "Name": "valid_to",
-                    "Type": "date"
-                },
-                {
-                    "Name": "is_current",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/members/"
+          "Name": "status",
+          "Type": "string"
         },
         {
-            "name": "products",
-            "columns": [
-                {
-                    "Name": "product_id",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "product_name",
-                    "Type": "string"
-                },
-                {
-                    "Name": "product_type",
-                    "Type": "string"
-                },
-                {
-                    "Name": "currency",
-                    "Type": "string"
-                },
-                {
-                    "Name": "is_loan",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "is_active",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/products/"
+          "Name": "currency",
+          "Type": "string"
         },
         {
-            "name": "staff",
-            "columns": [
-                {
-                    "Name": "staff_id",
-                    "Type": "string"
-                },
-                {
-                    "Name": "staff_name",
-                    "Type": "string"
-                },
-                {
-                    "Name": "staff_role",
-                    "Type": "string"
-                },
-                {
-                    "Name": "hired_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "salary_band",
-                    "Type": "string"
-                },
-                {
-                    "Name": "is_active",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/staff/"
+          "Name": "balance_cents",
+          "Type": "bigint"
         },
         {
-            "name": "transactions",
-            "columns": [
-                {
-                    "Name": "txn_id",
-                    "Type": "string"
-                },
-                {
-                    "Name": "account_id",
-                    "Type": "string"
-                },
-                {
-                    "Name": "txn_date",
-                    "Type": "date"
-                },
-                {
-                    "Name": "txn_type",
-                    "Type": "string"
-                },
-                {
-                    "Name": "amount_cents",
-                    "Type": "bigint"
-                },
-                {
-                    "Name": "currency",
-                    "Type": "string"
-                },
-                {
-                    "Name": "channel",
-                    "Type": "string"
-                },
-                {
-                    "Name": "is_reversed",
-                    "Type": "bigint"
-                }
-            ],
-            "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/transactions/"
+          "Name": "is_deleted",
+          "Type": "bigint"
         }
-    ]
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/accounts/"
+    },
+    {
+      "name": "branch_assignments",
+      "columns": [
+        {
+          "Name": "assignment_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "staff_id",
+          "Type": "string"
+        },
+        {
+          "Name": "branch_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "valid_from",
+          "Type": "date"
+        },
+        {
+          "Name": "valid_to",
+          "Type": "date"
+        },
+        {
+          "Name": "is_current",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/branch_assignments/"
+    },
+    {
+      "name": "branches",
+      "columns": [
+        {
+          "Name": "branch_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "branch_version",
+          "Type": "bigint"
+        },
+        {
+          "Name": "branch_name",
+          "Type": "string"
+        },
+        {
+          "Name": "region",
+          "Type": "string"
+        },
+        {
+          "Name": "city",
+          "Type": "string"
+        },
+        {
+          "Name": "opened_date",
+          "Type": "date"
+        },
+        {
+          "Name": "is_open",
+          "Type": "bigint"
+        },
+        {
+          "Name": "valid_from",
+          "Type": "date"
+        },
+        {
+          "Name": "valid_to",
+          "Type": "date"
+        },
+        {
+          "Name": "is_current",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/branches/"
+    },
+    {
+      "name": "dim_date",
+      "columns": [
+        {
+          "Name": "date_key",
+          "Type": "bigint"
+        },
+        {
+          "Name": "date",
+          "Type": "date"
+        },
+        {
+          "Name": "year",
+          "Type": "bigint"
+        },
+        {
+          "Name": "month",
+          "Type": "bigint"
+        },
+        {
+          "Name": "month_name",
+          "Type": "string"
+        },
+        {
+          "Name": "day_of_week",
+          "Type": "bigint"
+        },
+        {
+          "Name": "is_weekend",
+          "Type": "bigint"
+        },
+        {
+          "Name": "quarter",
+          "Type": "bigint"
+        },
+        {
+          "Name": "fiscal_year",
+          "Type": "bigint"
+        },
+        {
+          "Name": "fiscal_quarter",
+          "Type": "bigint"
+        },
+        {
+          "Name": "fiscal_month_no",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/dim_date/"
+    },
+    {
+      "name": "fx_rates",
+      "columns": [
+        {
+          "Name": "rate_date",
+          "Type": "date"
+        },
+        {
+          "Name": "from_currency",
+          "Type": "string"
+        },
+        {
+          "Name": "to_currency",
+          "Type": "string"
+        },
+        {
+          "Name": "rate",
+          "Type": "decimal(20,8)"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/fx_rates/"
+    },
+    {
+      "name": "loans",
+      "columns": [
+        {
+          "Name": "loan_id",
+          "Type": "string"
+        },
+        {
+          "Name": "member_key",
+          "Type": "string"
+        },
+        {
+          "Name": "branch_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "product_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "principal_cents",
+          "Type": "bigint"
+        },
+        {
+          "Name": "interest_rate_pct",
+          "Type": "decimal(20,8)"
+        },
+        {
+          "Name": "start_date",
+          "Type": "date"
+        },
+        {
+          "Name": "term_months",
+          "Type": "bigint"
+        },
+        {
+          "Name": "status",
+          "Type": "string"
+        },
+        {
+          "Name": "currency",
+          "Type": "string"
+        },
+        {
+          "Name": "days_past_due",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/loans/"
+    },
+    {
+      "name": "members",
+      "columns": [
+        {
+          "Name": "member_key",
+          "Type": "string"
+        },
+        {
+          "Name": "full_name",
+          "Type": "string"
+        },
+        {
+          "Name": "email",
+          "Type": "string"
+        },
+        {
+          "Name": "phone",
+          "Type": "string"
+        },
+        {
+          "Name": "date_of_birth",
+          "Type": "date"
+        },
+        {
+          "Name": "joined_date",
+          "Type": "date"
+        },
+        {
+          "Name": "home_branch_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "member_status",
+          "Type": "string"
+        },
+        {
+          "Name": "is_deleted",
+          "Type": "bigint"
+        },
+        {
+          "Name": "member_version",
+          "Type": "bigint"
+        },
+        {
+          "Name": "valid_from",
+          "Type": "date"
+        },
+        {
+          "Name": "valid_to",
+          "Type": "date"
+        },
+        {
+          "Name": "is_current",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/members/"
+    },
+    {
+      "name": "products",
+      "columns": [
+        {
+          "Name": "product_id",
+          "Type": "bigint"
+        },
+        {
+          "Name": "product_name",
+          "Type": "string"
+        },
+        {
+          "Name": "product_type",
+          "Type": "string"
+        },
+        {
+          "Name": "currency",
+          "Type": "string"
+        },
+        {
+          "Name": "is_loan",
+          "Type": "bigint"
+        },
+        {
+          "Name": "is_active",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/products/"
+    },
+    {
+      "name": "staff",
+      "columns": [
+        {
+          "Name": "staff_id",
+          "Type": "string"
+        },
+        {
+          "Name": "staff_name",
+          "Type": "string"
+        },
+        {
+          "Name": "staff_role",
+          "Type": "string"
+        },
+        {
+          "Name": "hired_date",
+          "Type": "date"
+        },
+        {
+          "Name": "salary_band",
+          "Type": "string"
+        },
+        {
+          "Name": "is_active",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/staff/"
+    },
+    {
+      "name": "transactions",
+      "columns": [
+        {
+          "Name": "txn_id",
+          "Type": "string"
+        },
+        {
+          "Name": "account_id",
+          "Type": "string"
+        },
+        {
+          "Name": "txn_date",
+          "Type": "date"
+        },
+        {
+          "Name": "txn_type",
+          "Type": "string"
+        },
+        {
+          "Name": "amount_cents",
+          "Type": "bigint"
+        },
+        {
+          "Name": "currency",
+          "Type": "string"
+        },
+        {
+          "Name": "channel",
+          "Type": "string"
+        },
+        {
+          "Name": "is_reversed",
+          "Type": "bigint"
+        }
+      ],
+      "s3_location": "s3://askledger-e-dev-381763448368-us-east-1/curated/transactions/"
+    }
+  ],
+  "group": "H",
+  "schema_source": "Group H local Parquet",
+  "aws_schema_verification": "VERIFIED_GROUP_H"
 }

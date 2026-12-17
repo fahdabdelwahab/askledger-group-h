@@ -1,11 +1,12 @@
 {
+  "group": "H",
   "as_of": "2026-11-01",
   "all_checks_passed": false,
   "checks": [
     {
       "check": "Raw rows: branches",
-      "expected": 13,
-      "actual": 13,
+      "expected": 15,
+      "actual": 15,
       "passed": true
     },
     {
@@ -16,8 +17,8 @@
     },
     {
       "check": "Raw rows: members",
-      "expected": 4877,
-      "actual": 4877,
+      "expected": 4828,
+      "actual": 4828,
       "passed": true
     },
     {
@@ -52,8 +53,8 @@
     },
     {
       "check": "Raw rows: transactions",
-      "expected": 119845,
-      "actual": 119845,
+      "expected": 119788,
+      "actual": 119788,
       "passed": true
     },
     {
@@ -82,14 +83,14 @@
     },
     {
       "check": "Current deleted members",
-      "expected": 72,
-      "actual": 72,
+      "expected": 188,
+      "actual": 188,
       "passed": true
     },
     {
       "check": "Member keys with two versions",
-      "expected": 877,
-      "actual": 877,
+      "expected": 828,
+      "actual": 828,
       "passed": true
     },
     {
@@ -100,68 +101,68 @@
     },
     {
       "check": "Deleted accounts",
-      "expected": 192,
-      "actual": 192,
+      "expected": 832,
+      "actual": 832,
       "passed": true
     },
     {
       "check": "Distribution: accounts.status",
       "expected": {
-        "closed": 1367,
-        "frozen": 269,
-        "open": 4864
+        "closed": 1370,
+        "frozen": 265,
+        "open": 4865
       },
       "actual": {
-        "closed": 1367,
-        "frozen": 269,
-        "open": 4864
+        "closed": 1370,
+        "frozen": 265,
+        "open": 4865
       },
       "passed": true
     },
     {
       "check": "Distribution: accounts.currency",
       "expected": {
-        "CAD": 5820,
-        "USD": 680
+        "CAD": 5853,
+        "USD": 647
       },
       "actual": {
-        "CAD": 5820,
-        "USD": 680
+        "CAD": 5853,
+        "USD": 647
       },
       "passed": true
     },
     {
       "check": "Distribution: transactions.currency",
       "expected": {
-        "CAD": 107285,
-        "USD": 12560
+        "CAD": 108076,
+        "USD": 11712
       },
       "actual": {
-        "CAD": 107285,
-        "USD": 12560
+        "CAD": 108076,
+        "USD": 11712
       },
       "passed": true
     },
     {
       "check": "Distribution: loans.status",
       "expected": {
-        "arrears": 174,
-        "current": 1235,
-        "paid_off": 333,
-        "written_off": 58
+        "arrears": 144,
+        "current": 1279,
+        "paid_off": 325,
+        "written_off": 52
       },
       "actual": {
-        "arrears": 174,
-        "current": 1235,
-        "paid_off": 333,
-        "written_off": 58
+        "arrears": 144,
+        "current": 1279,
+        "paid_off": 325,
+        "written_off": 52
       },
       "passed": true
     },
     {
       "check": "Distinct transaction IDs",
-      "expected": 119547,
-      "actual": 119547,
+      "expected": 119490,
+      "actual": 119490,
       "passed": true
     },
     {
@@ -184,8 +185,8 @@
     },
     {
       "check": "Raw reversed transaction rows",
-      "expected": 1732,
-      "actual": 1732,
+      "expected": 1857,
+      "actual": 1857,
       "passed": true
     },
     {
@@ -322,8 +323,8 @@
     },
     {
       "check": "Orphan rows: accounts.member_key",
-      "expected": 48,
-      "actual": 48,
+      "expected": 35,
+      "actual": 35,
       "passed": true
     },
     {
@@ -395,7 +396,7 @@
     {
       "check": "Reversed validity intervals: branch_assignments",
       "expected": 0,
-      "actual": 1,
+      "actual": 2,
       "passed": false
     },
     {
@@ -465,20 +466,26 @@
       "passed": true
     },
     {
+      "check": "Group H branches with historical name changes",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
       "check": "Curated row count: branches",
-      "expected": 13,
-      "actual": 13,
+      "expected": 15,
+      "actual": 15,
       "passed": true
     },
     {
       "check": "Curated flags preserved: branches.is_current",
       "expected": {
         "1": 12,
-        "0": 1
+        "0": 3
       },
       "actual": {
         "1": 12,
-        "0": 1
+        "0": 3
       },
       "passed": true
     },
@@ -490,31 +497,31 @@
     },
     {
       "check": "Curated row count: members",
-      "expected": 4877,
-      "actual": 4877,
+      "expected": 4828,
+      "actual": 4828,
       "passed": true
     },
     {
       "check": "Curated flags preserved: members.is_current",
       "expected": {
-        "0": 877,
-        "1": 4000
+        "1": 4000,
+        "0": 828
       },
       "actual": {
-        "0": 877,
-        "1": 4000
+        "1": 4000,
+        "0": 828
       },
       "passed": true
     },
     {
       "check": "Curated flags preserved: members.is_deleted",
       "expected": {
-        "0": 4789,
-        "1": 88
+        "0": 4597,
+        "1": 231
       },
       "actual": {
-        "0": 4789,
-        "1": 88
+        "0": 4597,
+        "1": 231
       },
       "passed": true
     },
@@ -551,12 +558,12 @@
     {
       "check": "Curated flags preserved: accounts.is_deleted",
       "expected": {
-        "0": 6308,
-        "1": 192
+        "0": 5668,
+        "1": 832
       },
       "actual": {
-        "0": 6308,
-        "1": 192
+        "0": 5668,
+        "1": 832
       },
       "passed": true
     },
@@ -574,19 +581,19 @@
     },
     {
       "check": "Curated row count: transactions",
-      "expected": 119547,
-      "actual": 119547,
+      "expected": 119490,
+      "actual": 119490,
       "passed": true
     },
     {
       "check": "Curated flags preserved: transactions.is_reversed",
       "expected": {
-        "0": 117817,
-        "1": 1730
+        "0": 117638,
+        "1": 1852
       },
       "actual": {
-        "0": 117817,
-        "1": 1730
+        "0": 117638,
+        "1": 1852
       },
       "passed": true
     },
@@ -597,45 +604,27 @@
       "passed": true
     }
   ],
-  "legacy_balance": {
-    "all_open_accounts": 4864,
-    "all_open_balance_disagreements": 4864,
-    "open_nondeleted_accounts": 4729,
-    "open_nondeleted_balance_disagreements": 4729,
-    "examples_without_identifiers": [
-      {
-        "currency": "CAD",
-        "legacy_dollars": "30718.71",
-        "authoritative_dollars": "25830.91"
-      },
-      {
-        "currency": "USD",
-        "legacy_dollars": "4004.36",
-        "authoritative_dollars": "3448.78"
-      },
-      {
-        "currency": "CAD",
-        "legacy_dollars": "579.32",
-        "authoritative_dollars": "582.48"
-      },
-      {
-        "currency": "CAD",
-        "legacy_dollars": "12257.37",
-        "authoritative_dollars": "11667.15"
-      },
-      {
-        "currency": "CAD",
-        "legacy_dollars": "8830.52",
-        "authoritative_dollars": "7672.25"
-      }
-    ],
-    "action": "Preserve legacy balance for diagnosis. Use balance_cents / 100 with metric-defined FX for official calculations."
+  "soft_deletes": {
+    "current_members": 4000,
+    "deleted_current_members": 188,
+    "eligible_current_nonclosed_members": 3363,
+    "deleted_accounts": 832,
+    "all_open_accounts": 4865,
+    "open_nondeleted_accounts": 4250,
+    "distinct_transactions_of_deleted_accounts": 11466,
+    "action": "Preserve source rows and flags. Official metrics exclude soft-deleted members/accounts as specified by metrics.yaml, including transactions belonging to deleted accounts. Apply each metric's remaining eligibility rules."
+  },
+  "branch_history": {
+    "rows": 15,
+    "current_rows": 12,
+    "branches_with_name_changes": 3,
+    "action": "Preserve branch history. Use current branch versions for metrics requiring current branch names."
   },
   "curated_rows": [
     {
       "table": "branches",
-      "raw_rows": 13,
-      "curated_rows": 13
+      "raw_rows": 15,
+      "curated_rows": 15
     },
     {
       "table": "products",
@@ -644,8 +633,8 @@
     },
     {
       "table": "members",
-      "raw_rows": 4877,
-      "curated_rows": 4877
+      "raw_rows": 4828,
+      "curated_rows": 4828
     },
     {
       "table": "staff",
@@ -674,8 +663,8 @@
     },
     {
       "table": "transactions",
-      "raw_rows": 119845,
-      "curated_rows": 119547
+      "raw_rows": 119788,
+      "curated_rows": 119490
     },
     {
       "table": "loans",
@@ -684,9 +673,12 @@
     }
   ],
   "findings": [
-    "Expected orphan keys and stale balances are still quality findings.",
+    "Group H amplifies soft deletes and historical branch renaming.",
+    "metrics.yaml and glossary.csv override the older dictionary.",
+    "Soft-deleted rows remain in storage for traceability.",
+    "Official calculations must apply metric-specific eligibility filters.",
     "History, deleted and reversed flags are preserved.",
-    "Apply metric-specific filters; do not indiscriminately delete history.",
+    "Orphan keys and invalid intervals remain quality findings.",
     "This checks raw/local Parquet, not AWS role views or final answers."
   ]
 }

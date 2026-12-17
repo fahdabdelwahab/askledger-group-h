@@ -1,0 +1,87 @@
+table,column,type,description
+branches,branch_id,integer,Branch identifier; the same across versions.
+branches,branch_version,integer,Version of the branch row.
+branches,branch_name,text,Name of the branch.
+branches,region,text,"north, south, east or west."
+branches,city,text,City of the branch.
+branches,opened_date,date,Day the branch opened.
+branches,valid_to,date,Last day this version applies.
+branches,is_current,integer,1 for the latest version.
+products,product_id,integer,Product identifier.
+products,product_name,text,Product name.
+products,product_type,text,"chequing, savings, investment, credit or mortgage."
+products,is_active,integer,1 if the product is sold today.
+members,member_key,text,"Member identifier, stable over time (M00001). One member has one row per version."
+members,full_name,text,Member's full name. Personal data.
+members,phone,text,Telephone number. Personal data.
+members,date_of_birth,date,Date of birth. Personal data.
+members,joined_date,date,Date the person became a member.
+members,member_status,text,"active, inactive or closed."
+members,is_deleted,integer,Archive flag. Archived members are still members and count in every total.
+members,member_version,integer,Version number of the row; changes when status or home branch changes.
+members,valid_from,date,First day this version applies.
+members,is_current,integer,1 for the latest version of the member.
+staff,staff_id,text,Staff identifier (S001).
+staff,staff_name,text,Name of the employee. Personal data.
+staff,staff_role,text,"teller, advisor, manager, analyst or compliance_officer."
+staff,hired_date,date,Date of hire.
+staff,salary_band,text,Salary band A to E. Restricted.
+branch_assignments,assignment_id,integer,Row identifier.
+branch_assignments,staff_id,text,Employee.
+branch_assignments,branch_id,integer,Branch the employee works at.
+branch_assignments,valid_from,date,First day of the assignment.
+branch_assignments,is_current,integer,1 for the assignment that applies today.
+accounts,account_id,text,Account identifier (A000001).
+accounts,member_key,text,Owner of the account; refers to members.member_key.
+accounts,branch_id,integer,Branch that holds the account.
+accounts,opened_date,date,Day the account was opened.
+accounts,closed_date,date,Day the account was closed; empty while open.
+accounts,status,text,"open, closed or frozen."
+accounts,balance_cents,integer,Balance in minor units (cents) in the currency of the account.
+fx_rates,rate_date,date,Day the rate applies.
+fx_rates,from_currency,text,Always USD.
+fx_rates,rate,number,CAD per one USD.
+dim_date,date_key,integer,Date as yyyymmdd.
+dim_date,date,date,Calendar date (ISO text).
+dim_date,year,integer,Calendar year.
+dim_date,month,integer,Calendar month 1 to 12.
+dim_date,month_name,text,Name of the month.
+dim_date,day_of_week,integer,1 Monday to 7 Sunday.
+dim_date,is_weekend,integer,1 for Saturday and Sunday.
+dim_date,quarter,integer,Calendar quarter 1 to 4.
+dim_date,fiscal_year,integer,Fiscal year.
+dim_date,fiscal_quarter,integer,Fiscal quarter 1 to 4.
+dim_date,fiscal_month_no,integer,"Month of the fiscal year, 1 to 12."
+transactions,txn_id,text,Transaction identifier (T00000001).
+transactions,account_id,text,Account the transaction belongs to.
+transactions,txn_date,date,Posting date.
+transactions,txn_type,text,"deposit, withdrawal, fee or interest."
+transactions,amount_cents,integer,"Amount in minor units (cents), always positive, in the currency of the row."
+transactions,channel,text,"branch, online, atm or mobile."
+transactions,is_reversed,integer,1 if the transaction was cancelled afterwards.
+loans,loan_id,text,Loan identifier (L00001).
+loans,member_key,text,Borrower.
+loans,branch_id,integer,Branch that manages the loan.
+loans,product_id,integer,Loan product; refers to products.product_id.
+loans,interest_rate_pct,number,Annual interest rate in percent.
+loans,start_date,date,Day the loan started.
+loans,term_months,integer,Term in months.
+loans,status,text,"current, arrears, paid_off or written_off."
+loans,days_past_due,integer,Days past due at the as-of date.
+advisor_notes,note_id,text,Note identifier.
+advisor_notes,member_key,text,Member the note is about.
+advisor_notes,branch_id,integer,Branch of the author.
+advisor_notes,note_date,date,Day of the note.
+advisor_notes,channel,text,"phone, branch, chat or email."
+advisor_notes,author_role,text,"advisor, teller or manager."
+advisor_notes,note_text,text,Free text written by staff. Contains personal data.
+note_insights,note_id,text,Note identifier.
+note_insights,member_key,text,Member.
+note_insights,branch_id,integer,Branch.
+note_insights,note_date,date,Day of the note.
+note_insights,channel,text,Channel of the note.
+note_insights,sentiment,text,"negative, neutral or positive."
+note_insights,fee_dispute,integer,1 if the signal is present.
+note_insights,fraud_concern,integer,1 if the signal is present.
+note_insights,financial_hardship,integer,1 if the signal is present.
+note_insights,attrition_risk,integer,1 if the signal is present.

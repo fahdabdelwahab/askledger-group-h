@@ -11,7 +11,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "group_E"
+SOURCE = ROOT / "group_H"
 
 expected = json.loads(
     (SOURCE / "dev_checks.json").read_text()
@@ -387,49 +387,88 @@ check(
     0,
 )
 
+# 8. Group H: soft deletes and renamed branches.
+members = tables["members"]
+branches = tables["branches"]
 
-# 8. Legacy balances: compare in the account's native currency.
+current_members = [
+    row for row in members if row["is_current"] == "1"
+]
+
+deleted_current_members = [
+    row for row in current_members if row["is_deleted"] == "1"
+]
+
+eligible_members = [
+    row for row in current_members
+    if row["is_deleted"] == "0"
+    and row["member_status"] != "closed"
+]
+
+deleted_accounts = [
+    row for row in accounts if row["is_deleted"] == "1"
+]
+
+deleted_account_ids = {
+    row["account_id"] for row in deleted_accounts
+}
+
 open_accounts = [
     row for row in accounts if row["status"] == "open"
 ]
 
-eligible_accounts = [
+eligible_open_accounts = [
     row for row in open_accounts if row["is_deleted"] == "0"
 ]
 
-
-def balance_mismatches(rows):
-    return [
-        row for row in rows
-        if Decimal(row["balance"])
-        != Decimal(row["balance_cents"]) / Decimal(100)
-    ]
-
-
-all_open_mismatches = balance_mismatches(open_accounts)
-eligible_mismatches = balance_mismatches(eligible_accounts)
-
-examples = [
-    {
-        "currency": row["currency"],
-        "legacy_dollars": row["balance"],
-        "authoritative_dollars": str(
-            Decimal(row["balance_cents"]) / Decimal(100)
-        ),
-    }
-    for row in eligible_mismatches[:5]
+transactions_of_deleted_accounts = [
+    row for row in unique_transactions.values()
+    if row["account_id"] in deleted_account_ids
 ]
 
-legacy = {
+branch_names = {}
+for row in branches:
+    branch_names.setdefault(row["branch_id"], set()).add(
+        row["branch_name"]
+    )
+
+renamed_branches = sum(
+    len(names) > 1 for names in branch_names.values()
+)
+
+check(
+    "Group H branches with historical name changes",
+    renamed_branches,
+    3,
+)
+
+soft_deletes = {
+    "current_members": len(current_members),
+    "deleted_current_members": len(deleted_current_members),
+    "eligible_current_nonclosed_members": len(eligible_members),
+    "deleted_accounts": len(deleted_accounts),
     "all_open_accounts": len(open_accounts),
-    "all_open_balance_disagreements": len(all_open_mismatches),
-    "open_nondeleted_accounts": len(eligible_accounts),
-    "open_nondeleted_balance_disagreements": len(eligible_mismatches),
-    "examples_without_identifiers": examples,
+    "open_nondeleted_accounts": len(eligible_open_accounts),
+    "distinct_transactions_of_deleted_accounts": len(
+        transactions_of_deleted_accounts
+    ),
     "action": (
-        "Preserve legacy balance for diagnosis. "
-        "Use balance_cents / 100 with metric-defined FX "
-        "for official calculations."
+        "Preserve source rows and flags. Official metrics exclude "
+        "soft-deleted members/accounts as specified by metrics.yaml, "
+        "including transactions belonging to deleted accounts. "
+        "Apply each metric's remaining eligibility rules."
+    ),
+}
+
+branch_history = {
+    "rows": len(branches),
+    "current_rows": sum(
+        row["is_current"] == "1" for row in branches
+    ),
+    "branches_with_name_changes": renamed_branches,
+    "action": (
+        "Preserve branch history. Use current branch versions "
+        "for metrics requiring current branch names."
     ),
 }
 
@@ -490,15 +529,20 @@ except ImportError:
 
 # 10. Save measured findings without personal identifiers.
 report = {
+    "group": "H",
     "as_of": as_of,
     "all_checks_passed": all(item["passed"] for item in checks),
     "checks": checks,
-    "legacy_balance": legacy,
+    "soft_deletes": soft_deletes,
+    "branch_history": branch_history,
     "curated_rows": curated,
     "findings": [
-        "Expected orphan keys and stale balances are still quality findings.",
+        "Group H amplifies soft deletes and historical branch renaming.",
+        "metrics.yaml and glossary.csv override the older dictionary.",
+        "Soft-deleted rows remain in storage for traceability.",
+        "Official calculations must apply metric-specific eligibility filters.",
         "History, deleted and reversed flags are preserved.",
-        "Apply metric-specific filters; do not indiscriminately delete history.",
+        "Orphan keys and invalid intervals remain quality findings.",
         "This checks raw/local Parquet, not AWS role views or final answers.",
     ],
 }
@@ -510,19 +554,16 @@ report_path.write_text(
     encoding="utf-8",
 )
 
+print("\nGroup H soft-delete findings")
+print("Current members:", len(current_members))
+print("Deleted current members:", len(deleted_current_members))
+print("Deleted accounts:", len(deleted_accounts))
+print("Open nondeleted accounts:", len(eligible_open_accounts))
 print(
-    "\nLegacy balance: all open disagreements:",
-    len(all_open_mismatches),
-    "/",
-    len(open_accounts),
+    "Distinct transactions of deleted accounts:",
+    len(transactions_of_deleted_accounts),
 )
-
-print(
-    "Legacy balance: open nondeleted disagreements:",
-    len(eligible_mismatches),
-    "/",
-    len(eligible_accounts),
-)
+print("Branches with name changes:", renamed_branches)
 
 print(
     "Checks passed:",

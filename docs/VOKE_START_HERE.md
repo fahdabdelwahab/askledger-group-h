@@ -1,95 +1,117 @@
-# Voke — AskLedger Group E
+# Voke — Group H Integration Handoff
 
-## Getting started
+## Correct source pack
 
-Work on your branch: voke/assistant-policy-insights.
+Use group_H/. Do not use group_E/ for runtime data, labels or answers.
+Keep the supplied Group H files unchanged.
 
-Fetch and merge the latest main into your branch before starting.
-Keep the supplied group_E/ and Starter_Kit/ files unchanged.
+The repository folder/name still contains group-e.
+Existing AWS names containing askledger-e or askledger_e are retained.
+These names do not identify the current dataset.
 
-Use these shared inputs:
-- INTERFACE_CONTRACT.md
-- artifacts/warehouse_manifest.json
-- group_E/catalog/roles.yaml
-- group_E/catalog/metrics.yaml
-- group_E/catalog/glossary.csv
-- group_E/TEAM_CARD.md
+## Group H rules
 
-member_key is a string, matching the supplied data.
+- Teller branch: 9, Fairmont.
+- Main twist: soft deletes and three historically renamed branches.
+- metrics.yaml and glossary.csv override the older data dictionary.
+- Apply metric-specific deleted/current/reversed filters.
+- accounts.balance does not exist.
+- Use balance_cents / 100 and the required CAD conversion rules.
+- As-of date: 2026-11-01.
+- Last complete fiscal quarter: July–September 2026, Q2 FY2027.
 
-## SQL Gate connection
+## Warehouse and role databases
 
-The API is deployed:
+- Curated database: askledger_e_curated.
+- Teller database: askledger_e_teller.
+- Analyst database: askledger_e_analyst.
+- Compliance database: askledger_e_compliance.
+- Athena workgroup: askledger-e-dev.
 
-https://hzrtgugdtg.execute-api.us-east-1.amazonaws.com/dev/sql
+Use these existing names when generating the role views.
+Do not independently rename or replace Fahd-owned AWS resources.
 
-Fahd will privately share voke-connection.env.
-It contains GATE_URL and GATE_API_KEY.
+Group H warehouse data is deployed.
+Curated transaction count: 119,490.
+The ten warehouse schemas have been checked against Glue.
 
-Copy its contents into a local .env file.
-Do not commit the key or share it publicly.
-No AWS credentials or IP address are needed to call the API.
+See artifacts/warehouse_manifest.json for column types and S3 locations.
+See artifacts/group_h_aws_verification.json for deployment evidence.
 
-Send POST requests with:
-- Content-Type: application/json
-- x-api-key: the privately shared key
+## Gate connection
 
-Example request:
+Use the deployed GateUrl and the privately shared API key.
+The CloudFormation stack is askledger-e-dev.
 
-```json
-{
-  "question_id": "voke-test-001",
-  "role": "analyst",
-  "sql": "SELECT branch_name FROM branches"
-}
-```
+Configuration variables:
+- GATE_URL
+- GATE_API_KEY
 
-## Confirmed API behavior
+Send POST requests to GATE_URL.
+Use Content-Type: application/json and x-api-key: GATE_API_KEY.
 
-- Missing API key: HTTP 403.
-- Forbidden SQL: HTTP 200, status "blocked", with an audit_id.
-- Allowed SQL currently: HTTP 200, status "error",
-  reason "ROLE_VIEWS_NOT_READY", with an audit_id.
+Request fields:
+- question_id
+- role
+- sql
 
-The role-view error is expected until the required views exist.
-Do not treat it as a successful empty result.
+Response statuses:
+- ok: execution succeeded.
+- blocked: SQL validation refused the query.
+- error: execution or readiness failed.
 
-Successful execution will return:
-status, reason, columns, rows and bytes_scanned.
+These application statuses use HTTP 200.
+Requests without a valid API key are rejected separately.
 
-Use the gate for all application data queries, including sampling.
-Keep the configured role fixed; do not let the model widen access.
+Never commit the secret API key or AWS credentials.
+After resource recreation, refresh the URL and key privately.
 
-## Your implementation
+The deployed Group H gate blocks teller queries for branch 1.
+Successful role-view execution remains a separate integration test.
+Coordinate live AWS testing while the Learner Lab is active.
 
-Follow the ownership list in INTERFACE_CONTRACT.md:
+## Notes handoff
 
-- Role views and role_manifest.json.
-- Schema catalog and metric layer.
-- Retrieval and question-answering agent.
-- Topics and signals.
-- Publishing insights.
-- answer_questions.py and analyze_notes.py.
-- Development evaluation.
+artifacts/notes_cleaned.jsonl contains Group H cleaned notes and sentiment:
+5,100 original IDs mapped to 5,000 canonical notes.
 
-Use the supplied starter output formats.
-Do not use gold answers as runtime answer lookups.
+Fields:
+note_id, canonical_note_id, member_key, branch_id, note_date,
+channel, author_role, text_clean, sentiment.
 
-You can implement and test your components independently.
-Push your work and share the commit and test results.
+member_key is a string.
+Preserve all original IDs for scorer coverage.
+Publish one note_insights row per canonical note.
 
-## Remaining dependencies
+Group H sentiment model:
+artifacts/sentiment_model.joblib.
 
-Role views must be deployed in the SAME AWS account and region
-as the final gate and warehouse.
+Dependencies:
+notes/requirements.txt.
 
-The API key allows queries; it does not grant AWS deployment access.
-Views tested in your own Learner Lab are in a separate account.
-Deployment into Fahd's lab requires an authorized operator.
+Group H held-out classifier macro-F1: 0.9927.
+This development holdout result is not a hidden-set score.
 
-Fahd's cleaned-note/sentiment output is still pending.
-Use development notes and small fixtures while building your modules.
-Final notes integration must use the agreed actual output.
+## Integration work
 
-The full assistant and successful role-based queries have not
-yet been verified end to end.
+Voke owns role views, catalog/metrics, retrieval/assistant,
+topics/signals/publication, runners and evaluation.
+
+Fahd owns warehouse, infrastructure, SQL gate/audit,
+notes cleaning and sentiment.
+
+Compare topic quality across the three preprocessing settings together.
+The assistant's data-query tools must use the gate.
+
+Test one allowed question, one forbidden query, a missing API key,
+returned rows, trace and audit record after role views are ready.
+
+## Evidence limitations
+
+The source warehouse contains two invalid historical branch-assignment
+intervals. See docs/WAREHOUSE_QUALITY_FINDINGS.md.
+
+Group E reports and screenshots are historical and must not be
+presented as Group H results.
+Actual teardown, fresh deployment and personal-account deployment
+have not yet been verified.

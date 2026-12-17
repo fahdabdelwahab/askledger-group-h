@@ -1,7 +1,12 @@
 {
+  "group": "H",
+  "source": "group_H/notes/notes_dev.jsonl",
+  "source_sha256": "d9e06e2286d0b6749567afcc547caa54b84f20e02c5f5be1953d6df11f9d09f5",
   "records": 5100,
+  "canonical_notes": 5000,
   "original_ids_preserved": true,
   "predictions_match_previous_run": true,
   "duplicate_sentiments_consistent": true,
+  "handoff_updated": true,
   "passed": true
 }

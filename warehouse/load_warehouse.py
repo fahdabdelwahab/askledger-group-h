@@ -9,7 +9,7 @@ import pyarrow.parquet as pq
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "group_E"
+DATA = ROOT / "group_H"
 OUT = ROOT / "out" / "warehouse"
 ARTIFACTS = ROOT / "artifacts"
 

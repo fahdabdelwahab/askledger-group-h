@@ -3,8 +3,8 @@
   "tables": [
     {
       "table": "branches",
-      "expected_rows": 13,
-      "actual_rows": 13,
+      "expected_rows": 15,
+      "actual_rows": 15,
       "status": "PASS"
     },
     {
@@ -15,8 +15,8 @@
     },
     {
       "table": "members",
-      "expected_rows": 4877,
-      "actual_rows": 4877,
+      "expected_rows": 4828,
+      "actual_rows": 4828,
       "status": "PASS"
     },
     {
@@ -51,8 +51,8 @@
     },
     {
       "table": "transactions",
-      "expected_rows": 119845,
-      "actual_rows": 119845,
+      "expected_rows": 119788,
+      "actual_rows": 119788,
       "status": "PASS"
     },
     {

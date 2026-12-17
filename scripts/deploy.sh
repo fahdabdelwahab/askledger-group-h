@@ -174,7 +174,7 @@ GATE_CODE_KEY="$(python -c \
 "${AWS[@]}" s3 cp out/gate-lambda.zip \
   "s3://${BUCKET_NAME}/${GATE_CODE_KEY}"
 
-"${AWS[@]}" s3 sync group_E/warehouse/ \
+"${AWS[@]}" s3 sync group_H/warehouse/ \
   "s3://${BUCKET_NAME}/raw/warehouse/" \
   --exclude "*" \
   --include "*.csv"

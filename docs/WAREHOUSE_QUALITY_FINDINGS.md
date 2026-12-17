@@ -1,51 +1,56 @@
-# Warehouse quality findings
+# Group H Warehouse Quality Findings
 
-## Validation result
+## Scope
 
-87 of 88 checks passed.
-One source-data anomaly remains unresolved.
-Passing expected counts does not mean the source data is clean.
+Source: group_H/warehouse.
+As-of date: 2026-11-01.
 
-## Invalid historical assignment
+The profiler checks raw CSVs and local Parquet files.
+It does not establish correctness of AWS role views or final answers.
 
-Source: group_E/warehouse/branch_assignments.csv
-CSV line: 9
-valid_from: 2025-06-03
-valid_to: 2024-10-10
-is_current: 0
+## Results
 
-The end date precedes the start date.
+88 of 89 checks passed. The failed validity-interval check
+identified two historical branch-assignment records.
 
-Handling:
-- Preserve the supplied source values; do not guess corrected dates.
-- Retain the record for traceability.
-- Current-assignment queries must select current records.
-- Historical interval queries must require valid_from <= valid_to.
-- Verify these query rules during role-view/metric integration.
-- Do not describe this anomaly as repaired.
+| CSV line | valid_from | valid_to | is_current |
+|---|---|---|---|
+| 36 | 2026-04-08 | 2023-01-25 | 0 |
+| 108 | 2026-02-06 | 2025-09-23 | 0 |
 
-## Legacy account balances
+The supplied records were preserved without repair.
+Historical interval queries must explicitly handle invalid intervals.
+The records are not current assignments.
 
-All 4,864 open accounts have a disagreement between balance
-and balance_cents / 100.
+## Group H findings
 
-Among open, nondeleted accounts, 4,729 of 4,729 disagree.
+- Current member rows: 4,000.
+- Soft-deleted current members: 188.
+- Soft-deleted accounts: 832.
+- Open, nondeleted accounts: 4,250.
+- Distinct transactions belonging to deleted accounts: 11,466.
+- Branches with historical name changes: 3.
+- Curated transactions after exact deduplication: 119,490.
 
-Handling:
-- Preserve balance for diagnosis.
-- Official calculations use balance_cents / 100.
-- Apply the FX date and filters specified in metrics.yaml.
+Soft-deleted rows remain in storage for traceability.
+Official metrics exclude them as specified by metrics.yaml,
+including transactions belonging to deleted accounts.
 
-## Other measured checks
+Use current member and branch versions where required.
+Preserve historical versions rather than deleting them globally.
 
-The profiler verified supplied raw counts, transaction duplicates,
-tested primary/foreign keys, FX coverage, fiscal-calendar values,
-and local Parquet counts and flag preservation.
+## Definition precedence
 
-The 48 account/member orphan rows match the supplied dev check.
-They remain a quality finding; do not silently remove them.
+metrics.yaml and glossary.csv override the older data dictionary.
+Group H does not contain the legacy accounts.balance column.
+Use balance_cents / 100, with the required currency conversion.
 
-History, deleted and reversed flags remain in the curated data.
-Metric-specific exclusions must be applied and tested separately.
+## Evidence
 
-Evidence: artifacts/warehouse_quality_report.json
+- artifacts/warehouse_row_counts.json
+- artifacts/warehouse_load_report.json
+- artifacts/warehouse_schema.json
+- artifacts/warehouse_quality_report.json
+
+Previous Group E results and screenshots are historical evidence,
+not Group H validation.

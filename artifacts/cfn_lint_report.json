@@ -1,8 +1,9 @@
 {
+  "group": "H",
   "tool": "cfn-lint",
   "version": "1.63.0",
   "template": "infra/template.yaml",
-  "template_sha256": "0d8fb92e917f6e2eef8e9316e134a9e09155382a5a551feb2342587e474626cc",
+  "template_sha256": "019820b5fb04ca6aece7567ee4b728420df7c6f281d0b68e9a27e5dc7c64f673",
   "exit_code": 0,
   "findings": "",
   "passed": true

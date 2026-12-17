@@ -295,13 +295,13 @@ def main():
     parser.add_argument(
         "--input",
         type=Path,
-        default=ROOT / "group_E/notes/notes_dev.jsonl",
+        default=ROOT / "group_H/notes/notes_dev.jsonl",
     )
 
     parser.add_argument(
         "--warehouse",
         type=Path,
-        default=ROOT / "group_E/warehouse",
+        default=ROOT / "group_H/warehouse",
     )
 
     parser.add_argument(

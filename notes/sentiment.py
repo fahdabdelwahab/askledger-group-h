@@ -221,7 +221,7 @@ def train():
     artifacts.mkdir(exist_ok=True)
 
     labels_path = (
-        ROOT / "group_E/gold/dev_note_labels.json"
+        ROOT / "group_H/gold/dev_note_labels.json"
     )
     labels = json.loads(labels_path.read_text())
 

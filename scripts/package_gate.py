@@ -14,7 +14,7 @@ REQUIRED_FILES = [
     "gate/validate_sql.py",
     "gate/athena_client.py",
     "gate/audit.py",
-    "group_E/catalog/roles.yaml",
+    "group_H/catalog/roles.yaml",
     "artifacts/warehouse_manifest.json",
 ]
 

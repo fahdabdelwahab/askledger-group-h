@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_FOLDER = PROJECT_ROOT / "group_E"
+DATA_FOLDER = PROJECT_ROOT / "group_H"
 
 with (DATA_FOLDER / "dev_checks.json").open(encoding="utf-8") as file:
     expected_counts = json.load(file)["rows"]

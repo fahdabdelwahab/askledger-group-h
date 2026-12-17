@@ -35,7 +35,7 @@ def glue_type(arrow_type):
 def main():
     schemas = json.loads(SCHEMAS.read_text())
     expected = json.loads(
-        (ROOT / "group_E" / "dev_checks.json").read_text()
+        (ROOT / "group_H" / "dev_checks.json").read_text()
     )["rows"]
 
     if set(schemas) != set(expected):

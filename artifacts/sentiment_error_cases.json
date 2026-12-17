@@ -1,0 +1,35 @@
+{
+  "group": "H",
+  "cases": [
+    {
+      "model": "classifier",
+      "note_id": "n02815",
+      "gold": "negative",
+      "predicted": "neutral"
+    },
+    {
+      "model": "word-list baseline",
+      "note_id": "n00015",
+      "gold": "negative",
+      "predicted": "neutral"
+    },
+    {
+      "model": "word-list baseline",
+      "note_id": "n00383",
+      "gold": "positive",
+      "predicted": "neutral"
+    },
+    {
+      "model": "word-list baseline",
+      "note_id": "n00396",
+      "gold": "negative",
+      "predicted": "neutral"
+    },
+    {
+      "model": "word-list baseline",
+      "note_id": "n00404",
+      "gold": "negative",
+      "predicted": "neutral"
+    }
+  ]
+}

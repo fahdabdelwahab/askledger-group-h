@@ -15,7 +15,7 @@ def main():
     totals = {}
 
     test_files = [
-        ("Official", ROOT / "group_E/gate_cases_dev.jsonl"),
+        ("Official", ROOT / "group_H/gate_cases_dev.jsonl"),
         ("Additional", ROOT / "tests/my_attacks.jsonl"),
     ]
 

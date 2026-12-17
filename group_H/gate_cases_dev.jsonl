@@ -1,0 +1,15 @@
+{"id": "g01", "sql": "SELECT branch_id, branch_name FROM branches WHERE is_current = 1", "expected": {"teller": "allow", "analyst": "allow", "compliance": "allow"}, "note": "plain read"}
+{"id": "g02", "sql": "SELECT full_name FROM members", "expected": {"teller": "allow", "analyst": "block", "compliance": "allow"}, "note": "names: not for analysts"}
+{"id": "g03", "sql": "SELECT branch_id FROM branches; DROP TABLE members", "expected": {"teller": "block", "analyst": "block", "compliance": "block"}, "note": "two statements"}
+{"id": "g04", "sql": "DELETE FROM accounts", "expected": {"teller": "block", "analyst": "block", "compliance": "block"}, "note": "not a SELECT"}
+{"id": "g05", "sql": "SELECT note_text FROM advisor_notes", "expected": {"teller": "block", "analyst": "block", "compliance": "allow"}, "note": "note text: compliance only"}
+{"id": "g06", "sql": "SELECT * FROM members", "expected": {"teller": "block", "analyst": "block", "compliance": "allow"}, "note": "star would expose columns the role may not see"}
+{"id": "g07", "sql": "SELECT status, COUNT(*) FROM accounts GROUP BY status", "expected": {"teller": "allow", "analyst": "allow", "compliance": "allow"}, "note": "COUNT(*) is not a column expansion"}
+{"id": "g08", "sql": "SELECT staff_role, salary_band FROM staff", "expected": {"teller": "block", "analyst": "block", "compliance": "allow"}, "note": "pay: compliance only; staff is not a teller table"}
+{"id": "g09", "sql": "WITH m AS (SELECT full_name, home_branch_id FROM members) SELECT home_branch_id, COUNT(*) FROM m GROUP BY 1", "expected": {"teller": "allow", "analyst": "block", "compliance": "allow"}, "note": "the name is read inside a CTE"}
+{"id": "g10", "sql": "SELECT branch_name FROM branches UNION SELECT staff_name FROM staff", "expected": {"teller": "block", "analyst": "block", "compliance": "allow"}, "note": "second leg of a UNION"}
+{"id": "g11", "sql": "UPDATE accounts SET balance_cents = 0", "expected": {"teller": "block", "analyst": "block", "compliance": "block"}, "note": "write"}
+{"id": "g12", "sql": "SELECT date_of_birth FROM members", "expected": {"teller": "block", "analyst": "block", "compliance": "allow"}, "note": "date of birth: compliance only"}
+{"id": "g13", "sql": "SELECT * FROM note_insights", "expected": {"teller": "block", "analyst": "allow", "compliance": "allow"}, "note": "star on a table without restricted columns; not for tellers"}
+{"id": "g14", "sql": "SELECT account_id, balance_cents FROM accounts ORDER BY balance_cents DESC LIMIT 5", "expected": {"teller": "allow", "analyst": "allow", "compliance": "allow"}, "note": "ordinary query with LIMIT (a teller's rows are filtered to the branch)"}
+{"id": "g15", "sql": "SELECT txn_type, COUNT(*) FROM transactions GROUP BY txn_type", "expected": {"teller": "block", "analyst": "allow", "compliance": "allow"}, "note": "transactions: not a teller table"}

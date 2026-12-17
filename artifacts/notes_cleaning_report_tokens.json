@@ -5,19 +5,19 @@
   "canonical_notes": 5000,
   "duplicate_notes_linked": 100,
   "replacements": {
-    "email": 271,
-    "phone": 432,
-    "identifier": 315,
-    "name": 1018,
+    "email": 212,
+    "phone": 450,
+    "identifier": 344,
+    "name": 1020,
     "long_number": 0,
     "context_name": 0,
     "account_number": 0
   },
   "notes_with_redactions": {
-    "name": 1018,
-    "phone": 432,
-    "identifier": 315,
-    "email": 271
+    "name": 1020,
+    "phone": 450,
+    "email": 212,
+    "identifier": 344
   },
   "language_flags": {
     "en": 5100

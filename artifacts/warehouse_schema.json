@@ -213,10 +213,6 @@
     {
       "name": "is_deleted",
       "arrow_type": "int64"
-    },
-    {
-      "name": "balance",
-      "arrow_type": "decimal128(20, 8)"
     }
   ],
   "fx_rates": [

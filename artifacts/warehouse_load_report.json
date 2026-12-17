@@ -1,8 +1,8 @@
 {
   "tables": {
     "branches": {
-      "raw_rows": 13,
-      "parquet_rows": 13,
+      "raw_rows": 15,
+      "parquet_rows": 15,
       "duplicates_removed": 0,
       "round_trip": "PASS"
     },
@@ -13,8 +13,8 @@
       "round_trip": "PASS"
     },
     "members": {
-      "raw_rows": 4877,
-      "parquet_rows": 4877,
+      "raw_rows": 4828,
+      "parquet_rows": 4828,
       "duplicates_removed": 0,
       "round_trip": "PASS"
     },
@@ -49,8 +49,8 @@
       "round_trip": "PASS"
     },
     "transactions": {
-      "raw_rows": 119845,
-      "parquet_rows": 119547,
+      "raw_rows": 119788,
+      "parquet_rows": 119490,
       "duplicates_removed": 298,
       "round_trip": "PASS"
     },

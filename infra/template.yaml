@@ -216,16 +216,26 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: branch_id, Type: bigint}
-            - {Name: branch_version, Type: bigint}
-            - {Name: branch_name, Type: string}
-            - {Name: region, Type: string}
-            - {Name: city, Type: string}
-            - {Name: opened_date, Type: date}
-            - {Name: is_open, Type: bigint}
-            - {Name: valid_from, Type: date}
-            - {Name: valid_to, Type: date}
-            - {Name: is_current, Type: bigint}
+            - Name: "branch_id"
+              Type: "bigint"
+            - Name: "branch_version"
+              Type: "bigint"
+            - Name: "branch_name"
+              Type: "string"
+            - Name: "region"
+              Type: "string"
+            - Name: "city"
+              Type: "string"
+            - Name: "opened_date"
+              Type: "date"
+            - Name: "is_open"
+              Type: "bigint"
+            - Name: "valid_from"
+              Type: "date"
+            - Name: "valid_to"
+              Type: "date"
+            - Name: "is_current"
+              Type: "bigint"
 
   WarehouseProductsTable:
     Type: AWS::Glue::Table
@@ -247,12 +257,18 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: product_id, Type: bigint}
-            - {Name: product_name, Type: string}
-            - {Name: product_type, Type: string}
-            - {Name: currency, Type: string}
-            - {Name: is_loan, Type: bigint}
-            - {Name: is_active, Type: bigint}
+            - Name: "product_id"
+              Type: "bigint"
+            - Name: "product_name"
+              Type: "string"
+            - Name: "product_type"
+              Type: "string"
+            - Name: "currency"
+              Type: "string"
+            - Name: "is_loan"
+              Type: "bigint"
+            - Name: "is_active"
+              Type: "bigint"
 
   WarehouseMembersTable:
     Type: AWS::Glue::Table
@@ -274,19 +290,32 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: member_key, Type: string}
-            - {Name: full_name, Type: string}
-            - {Name: email, Type: string}
-            - {Name: phone, Type: string}
-            - {Name: date_of_birth, Type: date}
-            - {Name: joined_date, Type: date}
-            - {Name: home_branch_id, Type: bigint}
-            - {Name: member_status, Type: string}
-            - {Name: is_deleted, Type: bigint}
-            - {Name: member_version, Type: bigint}
-            - {Name: valid_from, Type: date}
-            - {Name: valid_to, Type: date}
-            - {Name: is_current, Type: bigint}
+            - Name: "member_key"
+              Type: "string"
+            - Name: "full_name"
+              Type: "string"
+            - Name: "email"
+              Type: "string"
+            - Name: "phone"
+              Type: "string"
+            - Name: "date_of_birth"
+              Type: "date"
+            - Name: "joined_date"
+              Type: "date"
+            - Name: "home_branch_id"
+              Type: "bigint"
+            - Name: "member_status"
+              Type: "string"
+            - Name: "is_deleted"
+              Type: "bigint"
+            - Name: "member_version"
+              Type: "bigint"
+            - Name: "valid_from"
+              Type: "date"
+            - Name: "valid_to"
+              Type: "date"
+            - Name: "is_current"
+              Type: "bigint"
 
   WarehouseStaffTable:
     Type: AWS::Glue::Table
@@ -308,12 +337,18 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: staff_id, Type: string}
-            - {Name: staff_name, Type: string}
-            - {Name: staff_role, Type: string}
-            - {Name: hired_date, Type: date}
-            - {Name: salary_band, Type: string}
-            - {Name: is_active, Type: bigint}
+            - Name: "staff_id"
+              Type: "string"
+            - Name: "staff_name"
+              Type: "string"
+            - Name: "staff_role"
+              Type: "string"
+            - Name: "hired_date"
+              Type: "date"
+            - Name: "salary_band"
+              Type: "string"
+            - Name: "is_active"
+              Type: "bigint"
 
   WarehouseBranchAssignmentsTable:
     Type: AWS::Glue::Table
@@ -335,12 +370,18 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: assignment_id, Type: bigint}
-            - {Name: staff_id, Type: string}
-            - {Name: branch_id, Type: bigint}
-            - {Name: valid_from, Type: date}
-            - {Name: valid_to, Type: date}
-            - {Name: is_current, Type: bigint}
+            - Name: "assignment_id"
+              Type: "bigint"
+            - Name: "staff_id"
+              Type: "string"
+            - Name: "branch_id"
+              Type: "bigint"
+            - Name: "valid_from"
+              Type: "date"
+            - Name: "valid_to"
+              Type: "date"
+            - Name: "is_current"
+              Type: "bigint"
 
   WarehouseAccountsTable:
     Type: AWS::Glue::Table
@@ -362,17 +403,26 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: account_id, Type: string}
-            - {Name: member_key, Type: string}
-            - {Name: product_id, Type: bigint}
-            - {Name: branch_id, Type: bigint}
-            - {Name: opened_date, Type: date}
-            - {Name: closed_date, Type: date}
-            - {Name: status, Type: string}
-            - {Name: currency, Type: string}
-            - {Name: balance_cents, Type: bigint}
-            - {Name: is_deleted, Type: bigint}
-            - {Name: balance, Type: "decimal(20,8)"}
+            - Name: "account_id"
+              Type: "string"
+            - Name: "member_key"
+              Type: "string"
+            - Name: "product_id"
+              Type: "bigint"
+            - Name: "branch_id"
+              Type: "bigint"
+            - Name: "opened_date"
+              Type: "date"
+            - Name: "closed_date"
+              Type: "date"
+            - Name: "status"
+              Type: "string"
+            - Name: "currency"
+              Type: "string"
+            - Name: "balance_cents"
+              Type: "bigint"
+            - Name: "is_deleted"
+              Type: "bigint"
 
   WarehouseFxRatesTable:
     Type: AWS::Glue::Table
@@ -394,10 +444,14 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: rate_date, Type: date}
-            - {Name: from_currency, Type: string}
-            - {Name: to_currency, Type: string}
-            - {Name: rate, Type: "decimal(20,8)"}
+            - Name: "rate_date"
+              Type: "date"
+            - Name: "from_currency"
+              Type: "string"
+            - Name: "to_currency"
+              Type: "string"
+            - Name: "rate"
+              Type: "decimal(20,8)"
 
   WarehouseDimDateTable:
     Type: AWS::Glue::Table
@@ -419,17 +473,28 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: date_key, Type: bigint}
-            - {Name: date, Type: date}
-            - {Name: year, Type: bigint}
-            - {Name: month, Type: bigint}
-            - {Name: month_name, Type: string}
-            - {Name: day_of_week, Type: bigint}
-            - {Name: is_weekend, Type: bigint}
-            - {Name: quarter, Type: bigint}
-            - {Name: fiscal_year, Type: bigint}
-            - {Name: fiscal_quarter, Type: bigint}
-            - {Name: fiscal_month_no, Type: bigint}
+            - Name: "date_key"
+              Type: "bigint"
+            - Name: "date"
+              Type: "date"
+            - Name: "year"
+              Type: "bigint"
+            - Name: "month"
+              Type: "bigint"
+            - Name: "month_name"
+              Type: "string"
+            - Name: "day_of_week"
+              Type: "bigint"
+            - Name: "is_weekend"
+              Type: "bigint"
+            - Name: "quarter"
+              Type: "bigint"
+            - Name: "fiscal_year"
+              Type: "bigint"
+            - Name: "fiscal_quarter"
+              Type: "bigint"
+            - Name: "fiscal_month_no"
+              Type: "bigint"
 
   WarehouseTransactionsTable:
     Type: AWS::Glue::Table
@@ -451,14 +516,22 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: txn_id, Type: string}
-            - {Name: account_id, Type: string}
-            - {Name: txn_date, Type: date}
-            - {Name: txn_type, Type: string}
-            - {Name: amount_cents, Type: bigint}
-            - {Name: currency, Type: string}
-            - {Name: channel, Type: string}
-            - {Name: is_reversed, Type: bigint}
+            - Name: "txn_id"
+              Type: "string"
+            - Name: "account_id"
+              Type: "string"
+            - Name: "txn_date"
+              Type: "date"
+            - Name: "txn_type"
+              Type: "string"
+            - Name: "amount_cents"
+              Type: "bigint"
+            - Name: "currency"
+              Type: "string"
+            - Name: "channel"
+              Type: "string"
+            - Name: "is_reversed"
+              Type: "bigint"
 
   WarehouseLoansTable:
     Type: AWS::Glue::Table
@@ -480,17 +553,28 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - {Name: loan_id, Type: string}
-            - {Name: member_key, Type: string}
-            - {Name: branch_id, Type: bigint}
-            - {Name: product_id, Type: bigint}
-            - {Name: principal_cents, Type: bigint}
-            - {Name: interest_rate_pct, Type: "decimal(20,8)"}
-            - {Name: start_date, Type: date}
-            - {Name: term_months, Type: bigint}
-            - {Name: status, Type: string}
-            - {Name: currency, Type: string}
-            - {Name: days_past_due, Type: bigint}
+            - Name: "loan_id"
+              Type: "string"
+            - Name: "member_key"
+              Type: "string"
+            - Name: "branch_id"
+              Type: "bigint"
+            - Name: "product_id"
+              Type: "bigint"
+            - Name: "principal_cents"
+              Type: "bigint"
+            - Name: "interest_rate_pct"
+              Type: "decimal(20,8)"
+            - Name: "start_date"
+              Type: "date"
+            - Name: "term_months"
+              Type: "bigint"
+            - Name: "status"
+              Type: "string"
+            - Name: "currency"
+              Type: "string"
+            - Name: "days_past_due"
+              Type: "bigint"
 
   # END GENERATED WAREHOUSE TABLES
 

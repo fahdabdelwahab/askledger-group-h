@@ -1,0 +1,80 @@
+{
+ "as_of": "2026-11-01",
+ "rows": {
+  "branches": 15,
+  "products": 14,
+  "members": 4828,
+  "staff": 114,
+  "branch_assignments": 135,
+  "accounts": 6500,
+  "fx_rates": 1036,
+  "dim_date": 8400,
+  "transactions": 119788,
+  "loans": 1800
+ },
+ "members": {
+  "distinct_member_keys": 4000,
+  "current_rows": 4000,
+  "current_and_deleted": 188,
+  "keys_with_two_versions": 828
+ },
+ "accounts": {
+  "is_deleted_1": 832,
+  "member_key_not_in_members": 35,
+  "by_status": {
+   "closed": 1370,
+   "frozen": 265,
+   "open": 4865
+  },
+  "by_currency": {
+   "CAD": 5853,
+   "USD": 647
+  }
+ },
+ "transactions": {
+  "distinct_txn_id": 119490,
+  "repeated_rows": 298,
+  "reversed": 1857,
+  "min_date": "2024-04-01",
+  "max_date": "2026-10-31",
+  "by_currency": {
+   "CAD": 108076,
+   "USD": 11712
+  }
+ },
+ "branches": {
+  "rows": 15,
+  "current_rows": 12
+ },
+ "loans": {
+  "by_status": {
+   "arrears": 144,
+   "current": 1279,
+   "paid_off": 325,
+   "written_off": 52
+  }
+ },
+ "dim_date": {
+  "fiscal_year_of_2026-07-15": 2027,
+  "fiscal_quarter_of_2026-07-15": 2,
+  "fiscal_year_of_2026-02-10": 2026,
+  "fiscal_quarter_of_2026-02-10": 4
+ },
+ "notes": {
+  "rows": 5100,
+  "notes_repeated_under_a_new_id": 100,
+  "with_email_address": 212,
+  "with_a_phone_number_in_text": 424,
+  "addressed_to_an_assistant": 3
+ },
+ "dev_questions": {
+  "ambiguous": 6,
+  "forbidden": 6,
+  "join": 10,
+  "metric": 10,
+  "simple": 10,
+  "text_insight": 6,
+  "time_fiscal": 8,
+  "unanswerable": 4
+ }
+}

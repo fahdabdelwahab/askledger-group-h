@@ -34,7 +34,7 @@ class Blocked(ValueError):
 
 def load_config():
     policy = yaml.safe_load(
-        (ROOT / "group_E/catalog/roles.yaml").read_text()
+        (ROOT / "group_H/catalog/roles.yaml").read_text()
     )
 
     manifest = json.loads(

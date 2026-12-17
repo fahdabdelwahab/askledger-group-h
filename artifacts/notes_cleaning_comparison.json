@@ -1,4 +1,5 @@
 {
+  "group": "H",
   "settings": [
     {
       "setting": "minimal",
@@ -7,19 +8,19 @@
       "canonical_notes": 5000,
       "duplicate_notes_linked": 100,
       "replacements": {
-        "email": 271,
-        "phone": 432,
-        "identifier": 315,
-        "name": 1018,
+        "email": 212,
+        "phone": 450,
+        "identifier": 344,
+        "name": 1020,
         "long_number": 0,
         "context_name": 0,
         "account_number": 0
       },
       "notes_with_redactions": {
-        "name": 1018,
-        "phone": 432,
-        "identifier": 315,
-        "email": 271
+        "name": 1020,
+        "phone": 450,
+        "email": 212,
+        "identifier": 344
       },
       "language_flags": {
         "en": 5100
@@ -49,19 +50,19 @@
       "canonical_notes": 5000,
       "duplicate_notes_linked": 100,
       "replacements": {
-        "email": 271,
-        "phone": 432,
-        "identifier": 315,
-        "name": 1018,
+        "email": 212,
+        "phone": 450,
+        "identifier": 344,
+        "name": 1020,
         "long_number": 0,
         "context_name": 0,
         "account_number": 0
       },
       "notes_with_redactions": {
-        "name": 1018,
-        "phone": 432,
-        "identifier": 315,
-        "email": 271
+        "name": 1020,
+        "phone": 450,
+        "email": 212,
+        "identifier": 344
       },
       "language_flags": {
         "en": 5100
@@ -91,19 +92,19 @@
       "canonical_notes": 5000,
       "duplicate_notes_linked": 100,
       "replacements": {
-        "email": 271,
-        "phone": 432,
-        "identifier": 315,
-        "name": 1018,
+        "email": 212,
+        "phone": 450,
+        "identifier": 344,
+        "name": 1020,
         "long_number": 0,
         "context_name": 0,
         "account_number": 0
       },
       "notes_with_redactions": {
-        "name": 1018,
-        "phone": 432,
-        "identifier": 315,
-        "email": 271
+        "name": 1020,
+        "phone": 450,
+        "email": 212,
+        "identifier": 344
       },
       "language_flags": {
         "en": 5100
@@ -127,27 +128,29 @@
       ]
     }
   ],
+  "original_ids_and_duplicate_mappings_verified": true,
+  "phone_count_check": {
+    "supplied_expected": 424,
+    "independently_measured": 450,
+    "pattern": "\\b\\d{3}-\\d{3}-\\d{4}\\b",
+    "status": "DISCREPANCY"
+  },
   "sentiment_topic_comparison": {
     "sentiment_validation_scores": {
       "minimal": {
-        "baseline_macro_f1": 0.5295428967578713,
-        "classifier_macro_f1": 0.992456161470246
+        "baseline_macro_f1": 0.5634277524041303,
+        "classifier_macro_f1": 0.9779710144927537
       },
       "lowercase": {
-        "baseline_macro_f1": 0.5295428967578713,
-        "classifier_macro_f1": 0.992456161470246
+        "baseline_macro_f1": 0.5634277524041303,
+        "classifier_macro_f1": 0.9779710144927537
       },
       "tokens": {
-        "baseline_macro_f1": 0.5295428967578713,
-        "classifier_macro_f1": 0.992456161470246
+        "baseline_macro_f1": 0.5634277524041303,
+        "classifier_macro_f1": 0.9779710144927537
       }
     },
     "selected_sentiment_setting": "minimal",
     "topic_quality": "PENDING \u2014 coordinate with Voke"
-  },
-  "phone_count_check": {
-    "supplied_expected": 406,
-    "independently_measured": 432,
-    "status": "SOURCE_DISCREPANCY"
   }
 }

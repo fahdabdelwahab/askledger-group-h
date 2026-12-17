@@ -1,0 +1,3492 @@
+{
+ "n00013": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00015": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00023": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00026": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00030": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00036": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00053": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00058": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00060": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n00071": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00078": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00117": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00151": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00156": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00157": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00160": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00165": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00166": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00181": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fee_dispute"
+  ]
+ },
+ "n00183": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00186": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00189": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00212": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00215": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00226": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00228": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00232": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00248": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00253": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00256": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00262": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00269": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00277": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00288": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00307": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00319": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00333": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n00338": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00340": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00346": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00383": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00386": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00396": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n00398": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00404": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00440": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00460": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00462": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00475": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fee_dispute"
+  ]
+ },
+ "n00482": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00485": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00487": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00496": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00503": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00505": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00506": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00509": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00516": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00523": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00533": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00538": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00550": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00553": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00555": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00565": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00576": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00578": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00586": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n00592": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00597": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n00615": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00623": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00625": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00627": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00628": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00632": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00638": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00660": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00674": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00676": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00705": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00721": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00732": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00742": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00751": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n00760": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00761": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n00806": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00814": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00816": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship",
+   "fraud_concern"
+  ]
+ },
+ "n00832": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00840": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00842": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00851": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00863": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00881": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00889": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00895": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00906": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00911": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00920": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00926": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fee_dispute"
+  ]
+ },
+ "n00929": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00930": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00936": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00944": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00950": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00964": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n00970": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00981": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n00986": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00990": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n00991": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n00992": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01000": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n01006": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01027": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n01034": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01047": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01054": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01060": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01079": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01083": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01089": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n01105": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01142": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "fraud_concern"
+  ]
+ },
+ "n01145": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01153": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01163": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01167": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01168": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01174": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01176": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01177": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "fraud_concern"
+  ]
+ },
+ "n01187": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01209": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n01234": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01256": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01262": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01264": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01274": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01283": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01284": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01289": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01294": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01303": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01304": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01313": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01320": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01325": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01327": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01332": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01345": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n01347": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01348": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01370": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01373": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01380": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01381": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01383": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01397": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01398": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01400": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01404": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01410": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01420": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01428": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01431": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01440": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n01480": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01482": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01484": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01486": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01493": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01496": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01498": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01499": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01506": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01518": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n01523": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01534": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01548": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01567": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01571": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01578": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01583": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01587": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01596": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01601": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01614": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01621": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01633": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01638": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01640": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01649": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01650": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01653": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01719": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01739": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01742": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01745": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01764": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01767": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01772": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01775": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01787": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n01803": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01808": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01812": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01825": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01830": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01831": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n01837": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01840": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01848": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n01869": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01882": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01885": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n01894": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01897": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01907": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n01924": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01949": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n01963": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n01968": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02017": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02026": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02036": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02042": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02048": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02052": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02070": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02096": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02103": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02104": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02134": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02135": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02137": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02148": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02162": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02174": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02190": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02194": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n02195": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02215": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02216": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02239": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02278": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02281": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02294": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02295": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02312": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02349": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02357": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02363": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02364": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02365": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02371": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02383": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02384": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02399": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02405": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n02406": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02440": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02441": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02443": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02466": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02476": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02490": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02493": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n02494": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n02496": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02511": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02512": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship",
+   "fraud_concern"
+  ]
+ },
+ "n02515": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02521": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02522": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02526": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02533": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02562": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02567": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02568": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n02591": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02598": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02601": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02623": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02626": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02629": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02635": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02646": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02654": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02656": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02659": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02660": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02661": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02664": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02665": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02672": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02678": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02687": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02688": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02692": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02697": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02704": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02705": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02720": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02721": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "fraud_concern"
+  ]
+ },
+ "n02727": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02730": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02732": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02744": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02745": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02747": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n02777": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02779": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02784": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02785": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n02786": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02790": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n02792": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02808": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n02810": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n02815": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02850": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02856": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02896": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n02913": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02933": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02936": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02947": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n02951": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n02955": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02961": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02966": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02969": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02982": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02983": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n02986": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n02991": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03001": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03009": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03032": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03038": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03039": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03045": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03056": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03064": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03071": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03074": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "fraud_concern"
+  ]
+ },
+ "n03077": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03081": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n03082": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03098": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03104": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03112": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03117": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03122": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03124": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n03127": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03129": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "fraud_concern"
+  ]
+ },
+ "n03138": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03143": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03154": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03159": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03165": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03174": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03188": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03193": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03196": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03201": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03204": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03206": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03208": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03216": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n03222": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03233": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03246": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03247": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03249": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03254": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03277": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03285": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03304": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03307": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03312": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03321": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03331": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03334": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03339": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03349": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03364": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03386": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03410": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03441": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03442": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fraud_concern"
+  ]
+ },
+ "n03446": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03451": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03454": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03458": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03461": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03462": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03476": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03485": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03494": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03518": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n03560": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03574": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03585": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03589": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03597": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03600": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03609": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03615": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03623": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03626": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n03629": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03633": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03639": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03648": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03651": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03652": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03655": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03656": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03657": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03660": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03669": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03675": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03678": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03679": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03694": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n03710": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03711": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03724": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03726": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03736": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03737": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03743": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03749": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03753": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03754": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03765": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03768": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n03771": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n03773": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03777": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n03786": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03801": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03838": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03839": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03847": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03850": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03851": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03852": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03858": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03865": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03881": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03888": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03897": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03914": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03915": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03919": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03921": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03923": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03925": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03934": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03953": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n03954": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n03964": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n03965": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n03970": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03972": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03989": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n03990": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n03998": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04017": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04026": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04029": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04034": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04036": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04040": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04042": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04049": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04058": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04062": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04074": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n04078": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04088": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04102": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n04103": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04104": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04109": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n04111": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04115": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04133": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04144": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04155": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04185": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04204": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04210": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04224": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04232": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04238": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04244": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04256": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04258": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04273": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04286": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04294": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04306": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04322": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04326": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04327": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04330": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04353": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "financial_hardship"
+  ]
+ },
+ "n04356": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04361": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04369": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04397": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04408": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04419": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04426": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04428": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04443": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04454": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04456": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n04468": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04478": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04486": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04492": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04494": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04495": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute",
+   "financial_hardship"
+  ]
+ },
+ "n04497": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04505": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04508": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04524": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04529": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04534": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04543": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04545": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04548": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04554": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04560": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04568": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04574": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04576": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04578": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n04584": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04594": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04626": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04645": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04653": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04657": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04667": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04670": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04672": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04673": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04674": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04680": {
+  "channel": "email",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04683": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04686": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04689": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n04704": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04714": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04723": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fraud_concern"
+  ]
+ },
+ "n04724": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04732": {
+  "channel": "chat",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04737": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04740": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04761": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04769": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04771": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04787": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04795": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04799": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04810": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk",
+   "fraud_concern"
+  ]
+ },
+ "n04826": {
+  "channel": "email",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship",
+   "fraud_concern"
+  ]
+ },
+ "n04829": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04832": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04833": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04840": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04842": {
+  "channel": "phone",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04849": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "fee_dispute"
+  ]
+ },
+ "n04866": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04867": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04868": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04880": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04885": {
+  "channel": "branch",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04894": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04906": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04916": {
+  "channel": "email",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04919": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04931": {
+  "channel": "branch",
+  "sentiment": "negative",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04933": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": [
+   "attrition_risk"
+  ]
+ },
+ "n04943": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "fraud_concern"
+  ]
+ },
+ "n04954": {
+  "channel": "chat",
+  "sentiment": "negative",
+  "signals": []
+ },
+ "n04962": {
+  "channel": "chat",
+  "sentiment": "positive",
+  "signals": []
+ },
+ "n04969": {
+  "channel": "phone",
+  "sentiment": "negative",
+  "signals": [
+   "financial_hardship"
+  ]
+ },
+ "n04971": {
+  "channel": "branch",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04978": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ },
+ "n04990": {
+  "channel": "phone",
+  "sentiment": "neutral",
+  "signals": []
+ }
+}
