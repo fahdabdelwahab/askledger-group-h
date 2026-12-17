@@ -91,6 +91,7 @@ Resources:
       Name: !Sub "${ProjectPrefix}-${EnvironmentName}"
       Description: AskLedger SQL queries with enforced usage limits.
       State: ENABLED
+      RecursiveDeleteOption: true
       WorkGroupConfiguration:
         EnforceWorkGroupConfiguration: true
         PublishCloudWatchMetricsEnabled: true
@@ -634,6 +635,114 @@ Resources:
       KeyId: !Ref GateApiKey
       KeyType: API_KEY
       UsagePlanId: !Ref GateUsagePlan
+
+  OperationsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub "${ProjectPrefix}-operations-${EnvironmentName}"
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectPrefix
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  OperationsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref OperationsTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudWatchAlarmNotifications
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref OperationsTopic
+            Condition:
+              StringEquals:
+                "aws:SourceAccount": !Ref AWS::AccountId
+              ArnLike:
+                "aws:SourceArn": !Sub "arn:${AWS::Partition}:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:${ProjectPrefix}-*"
+
+  GateLambdaErrorsAlarm:
+    Condition: GateEnabled
+    Type: AWS::CloudWatch::Alarm
+    DependsOn: OperationsTopicPolicy
+    Properties:
+      AlarmName: !Sub "${ProjectPrefix}-lambda-errors-${EnvironmentName}"
+      AlarmDescription: Detect unhandled SQL gate Lambda execution errors.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref SqlGateFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref OperationsTopic
+
+  GateApiServerErrorsAlarm:
+    Condition: GateEnabled
+    Type: AWS::CloudWatch::Alarm
+    DependsOn: OperationsTopicPolicy
+    Properties:
+      AlarmName: !Sub "${ProjectPrefix}-api-server-errors-${EnvironmentName}"
+      AlarmDescription: Detect HTTP 5xx responses from the SQL gate API.
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - Name: ApiName
+          Value: !Sub "${ProjectPrefix}-api-${EnvironmentName}"
+        - Name: Stage
+          Value: !Ref GateStage
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref OperationsTopic
+
+  GateHealthCheckSchedule:
+    Condition: GateEnabled
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "${ProjectPrefix}-gate-health-${EnvironmentName}"
+      Description: >
+        Optional daily role-view query check.
+        Disabled by default to avoid unattended execution.
+      ScheduleExpression: rate(1 day)
+      State: DISABLED
+      Targets:
+        - Id: SqlGateHealthCheck
+          Arn: !GetAtt SqlGateFunction.Arn
+          Input: >-
+            {"body":"{\"question_id\":\"scheduled-health-check\",\"role\":\"analyst\",\"sql\":\"SELECT COUNT(*) AS branch_count FROM branches\"}"}
+          RetryPolicy:
+            MaximumEventAgeInSeconds: 60
+            MaximumRetryAttempts: 0
+
+  GateScheduleInvokePermission:
+    Condition: GateEnabled
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref SqlGateFunction
+      Principal: events.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !GetAtt GateHealthCheckSchedule.Arn
+
+
+
 
 Outputs:
   DataBucketName:

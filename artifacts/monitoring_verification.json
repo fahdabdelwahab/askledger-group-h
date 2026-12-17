@@ -1,0 +1,19 @@
+{
+  "stack_status": "UPDATE_COMPLETE",
+  "sns_topic_verified": true,
+  "alarms": [
+    {
+      "name": "askledger-e-api-server-errors-dev",
+      "state": "OK",
+      "sns_action_verified": true
+    },
+    {
+      "name": "askledger-e-lambda-errors-dev",
+      "state": "OK",
+      "sns_action_verified": true
+    }
+  ],
+  "schedule_state": "DISABLED",
+  "alarm_delivery_tested": false,
+  "passed": true
+}
