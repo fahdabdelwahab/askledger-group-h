@@ -1,0 +1,692 @@
+{
+  "as_of": "2026-11-01",
+  "all_checks_passed": false,
+  "checks": [
+    {
+      "check": "Raw rows: branches",
+      "expected": 13,
+      "actual": 13,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: products",
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: members",
+      "expected": 4877,
+      "actual": 4877,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: staff",
+      "expected": 114,
+      "actual": 114,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: branch_assignments",
+      "expected": 135,
+      "actual": 135,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: accounts",
+      "expected": 6500,
+      "actual": 6500,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: fx_rates",
+      "expected": 1036,
+      "actual": 1036,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: dim_date",
+      "expected": 8400,
+      "actual": 8400,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: transactions",
+      "expected": 119845,
+      "actual": 119845,
+      "passed": true
+    },
+    {
+      "check": "Raw rows: loans",
+      "expected": 1800,
+      "actual": 1800,
+      "passed": true
+    },
+    {
+      "check": "Metric/check as-of agreement",
+      "expected": "2026-11-01",
+      "actual": "2026-11-01",
+      "passed": true
+    },
+    {
+      "check": "Distinct member keys",
+      "expected": 4000,
+      "actual": 4000,
+      "passed": true
+    },
+    {
+      "check": "Current member rows",
+      "expected": 4000,
+      "actual": 4000,
+      "passed": true
+    },
+    {
+      "check": "Current deleted members",
+      "expected": 72,
+      "actual": 72,
+      "passed": true
+    },
+    {
+      "check": "Member keys with two versions",
+      "expected": 877,
+      "actual": 877,
+      "passed": true
+    },
+    {
+      "check": "Repeated current member keys",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Deleted accounts",
+      "expected": 192,
+      "actual": 192,
+      "passed": true
+    },
+    {
+      "check": "Distribution: accounts.status",
+      "expected": {
+        "closed": 1367,
+        "frozen": 269,
+        "open": 4864
+      },
+      "actual": {
+        "closed": 1367,
+        "frozen": 269,
+        "open": 4864
+      },
+      "passed": true
+    },
+    {
+      "check": "Distribution: accounts.currency",
+      "expected": {
+        "CAD": 5820,
+        "USD": 680
+      },
+      "actual": {
+        "CAD": 5820,
+        "USD": 680
+      },
+      "passed": true
+    },
+    {
+      "check": "Distribution: transactions.currency",
+      "expected": {
+        "CAD": 107285,
+        "USD": 12560
+      },
+      "actual": {
+        "CAD": 107285,
+        "USD": 12560
+      },
+      "passed": true
+    },
+    {
+      "check": "Distribution: loans.status",
+      "expected": {
+        "arrears": 174,
+        "current": 1235,
+        "paid_off": 333,
+        "written_off": 58
+      },
+      "actual": {
+        "arrears": 174,
+        "current": 1235,
+        "paid_off": 333,
+        "written_off": 58
+      },
+      "passed": true
+    },
+    {
+      "check": "Distinct transaction IDs",
+      "expected": 119547,
+      "actual": 119547,
+      "passed": true
+    },
+    {
+      "check": "Repeated transaction IDs",
+      "expected": 298,
+      "actual": 298,
+      "passed": true
+    },
+    {
+      "check": "Conflicting records with the same transaction ID",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Exact duplicate transaction rows",
+      "expected": 298,
+      "actual": 298,
+      "passed": true
+    },
+    {
+      "check": "Raw reversed transaction rows",
+      "expected": 1732,
+      "actual": 1732,
+      "passed": true
+    },
+    {
+      "check": "First transaction date",
+      "expected": "2024-04-01",
+      "actual": "2024-04-01",
+      "passed": true
+    },
+    {
+      "check": "Last transaction date",
+      "expected": "2026-10-31",
+      "actual": "2026-10-31",
+      "passed": true
+    },
+    {
+      "check": "Current branch rows",
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "check": "Repeated current branch keys",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: branches",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: branches",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: members",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: members",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: products",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: products",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: staff",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: staff",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: branch_assignments",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: branch_assignments",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: accounts",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: accounts",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: loans",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: loans",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: dim_date",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: dim_date",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing key fields: fx_rates",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Duplicate primary/version keys: fx_rates",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: accounts.member_key",
+      "expected": 48,
+      "actual": 48,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: accounts.branch_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: accounts.product_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: transactions.account_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: loans.member_key",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: loans.branch_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: loans.product_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: members.home_branch_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: branch_assignments.staff_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Orphan rows: branch_assignments.branch_id",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Reversed validity intervals: members",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Reversed validity intervals: branches",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Reversed validity intervals: branch_assignments",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "check": "Integer minor units: accounts.balance_cents",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Integer minor units: transactions.amount_cents",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Integer minor units: loans.principal_cents",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Nonpositive FX rates",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Missing transaction-date/as-of FX rates",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Fiscal calendar mismatches: all date rows",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Fiscal sample: fiscal_year_of_2026-07-15",
+      "expected": 2027,
+      "actual": 2027,
+      "passed": true
+    },
+    {
+      "check": "Fiscal sample: fiscal_quarter_of_2026-07-15",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "check": "Fiscal sample: fiscal_year_of_2026-02-10",
+      "expected": 2026,
+      "actual": 2026,
+      "passed": true
+    },
+    {
+      "check": "Fiscal sample: fiscal_quarter_of_2026-02-10",
+      "expected": 4,
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "check": "Transactions outside the date dimension",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "Curated row count: branches",
+      "expected": 13,
+      "actual": 13,
+      "passed": true
+    },
+    {
+      "check": "Curated flags preserved: branches.is_current",
+      "expected": {
+        "1": 12,
+        "0": 1
+      },
+      "actual": {
+        "1": 12,
+        "0": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "Curated row count: products",
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "check": "Curated row count: members",
+      "expected": 4877,
+      "actual": 4877,
+      "passed": true
+    },
+    {
+      "check": "Curated flags preserved: members.is_current",
+      "expected": {
+        "0": 877,
+        "1": 4000
+      },
+      "actual": {
+        "0": 877,
+        "1": 4000
+      },
+      "passed": true
+    },
+    {
+      "check": "Curated flags preserved: members.is_deleted",
+      "expected": {
+        "0": 4789,
+        "1": 88
+      },
+      "actual": {
+        "0": 4789,
+        "1": 88
+      },
+      "passed": true
+    },
+    {
+      "check": "Curated row count: staff",
+      "expected": 114,
+      "actual": 114,
+      "passed": true
+    },
+    {
+      "check": "Curated row count: branch_assignments",
+      "expected": 135,
+      "actual": 135,
+      "passed": true
+    },
+    {
+      "check": "Curated flags preserved: branch_assignments.is_current",
+      "expected": {
+        "1": 114,
+        "0": 21
+      },
+      "actual": {
+        "1": 114,
+        "0": 21
+      },
+      "passed": true
+    },
+    {
+      "check": "Curated row count: accounts",
+      "expected": 6500,
+      "actual": 6500,
+      "passed": true
+    },
+    {
+      "check": "Curated flags preserved: accounts.is_deleted",
+      "expected": {
+        "0": 6308,
+        "1": 192
+      },
+      "actual": {
+        "0": 6308,
+        "1": 192
+      },
+      "passed": true
+    },
+    {
+      "check": "Curated row count: fx_rates",
+      "expected": 1036,
+      "actual": 1036,
+      "passed": true
+    },
+    {
+      "check": "Curated row count: dim_date",
+      "expected": 8400,
+      "actual": 8400,
+      "passed": true
+    },
+    {
+      "check": "Curated row count: transactions",
+      "expected": 119547,
+      "actual": 119547,
+      "passed": true
+    },
+    {
+      "check": "Curated flags preserved: transactions.is_reversed",
+      "expected": {
+        "0": 117817,
+        "1": 1730
+      },
+      "actual": {
+        "0": 117817,
+        "1": 1730
+      },
+      "passed": true
+    },
+    {
+      "check": "Curated row count: loans",
+      "expected": 1800,
+      "actual": 1800,
+      "passed": true
+    }
+  ],
+  "legacy_balance": {
+    "all_open_accounts": 4864,
+    "all_open_balance_disagreements": 4864,
+    "open_nondeleted_accounts": 4729,
+    "open_nondeleted_balance_disagreements": 4729,
+    "examples_without_identifiers": [
+      {
+        "currency": "CAD",
+        "legacy_dollars": "30718.71",
+        "authoritative_dollars": "25830.91"
+      },
+      {
+        "currency": "USD",
+        "legacy_dollars": "4004.36",
+        "authoritative_dollars": "3448.78"
+      },
+      {
+        "currency": "CAD",
+        "legacy_dollars": "579.32",
+        "authoritative_dollars": "582.48"
+      },
+      {
+        "currency": "CAD",
+        "legacy_dollars": "12257.37",
+        "authoritative_dollars": "11667.15"
+      },
+      {
+        "currency": "CAD",
+        "legacy_dollars": "8830.52",
+        "authoritative_dollars": "7672.25"
+      }
+    ],
+    "action": "Preserve legacy balance for diagnosis. Use balance_cents / 100 with metric-defined FX for official calculations."
+  },
+  "curated_rows": [
+    {
+      "table": "branches",
+      "raw_rows": 13,
+      "curated_rows": 13
+    },
+    {
+      "table": "products",
+      "raw_rows": 14,
+      "curated_rows": 14
+    },
+    {
+      "table": "members",
+      "raw_rows": 4877,
+      "curated_rows": 4877
+    },
+    {
+      "table": "staff",
+      "raw_rows": 114,
+      "curated_rows": 114
+    },
+    {
+      "table": "branch_assignments",
+      "raw_rows": 135,
+      "curated_rows": 135
+    },
+    {
+      "table": "accounts",
+      "raw_rows": 6500,
+      "curated_rows": 6500
+    },
+    {
+      "table": "fx_rates",
+      "raw_rows": 1036,
+      "curated_rows": 1036
+    },
+    {
+      "table": "dim_date",
+      "raw_rows": 8400,
+      "curated_rows": 8400
+    },
+    {
+      "table": "transactions",
+      "raw_rows": 119845,
+      "curated_rows": 119547
+    },
+    {
+      "table": "loans",
+      "raw_rows": 1800,
+      "curated_rows": 1800
+    }
+  ],
+  "findings": [
+    "Expected orphan keys and stale balances are still quality findings.",
+    "History, deleted and reversed flags are preserved.",
+    "Apply metric-specific filters; do not indiscriminately delete history.",
+    "This checks raw/local Parquet, not AWS role views or final answers."
+  ]
+}
