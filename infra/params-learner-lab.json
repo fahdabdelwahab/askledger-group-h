@@ -14,5 +14,9 @@
   {
     "ParameterKey": "ScanLimitBytes",
     "ParameterValue": "104857600"
+  },
+  {
+    "ParameterKey": "GateCodeS3Key",
+    "ParameterValue": "lambda/sql-gate-494a6398db941c9fd3488387ad1ab3acf0cb035cddfd2ba80bb8f49483fc5000.zip"
   }
 ]

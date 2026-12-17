@@ -1,8 +1,9 @@
 AWSTemplateFormatVersion: "2010-09-09"
 
 Description: >
-  AskLedger Group E - initial warehouse infrastructure.
-  Creates S3 storage, a Glue database and an Athena workgroup.
+  AskLedger Group E - warehouse and SQL gate infrastructure.
+  Creates S3 storage, Glue tables, an Athena workgroup,
+  a DynamoDB audit table and the SQL gate Lambda function.
 
 Parameters:
   ProjectPrefix:
@@ -25,14 +26,17 @@ Parameters:
   ExistingRoleArn:
     Type: String
     Description: >
-      Existing Learner Lab role ARN.
-      Used by the Lambda gate in the next infrastructure stage.
+      Existing Learner Lab role ARN used by the SQL gate Lambda function.
 
   ScanLimitBytes:
     Type: Number
     Default: 104857600
     MinValue: 10485760
     Description: Maximum bytes scanned by each Athena query.
+
+  GateCodeS3Key:
+    Type: String
+    Description: S3 object key of the SQL gate Lambda ZIP package.
 
 Resources:
   DataBucket:
@@ -469,7 +473,7 @@ Resources:
             - Name: "days_past_due"
               Type: "bigint"
 
-    # END GENERATED WAREHOUSE TABLES
+  # END GENERATED WAREHOUSE TABLES
 
   AuditTable:
     Type: AWS::DynamoDB::Table
@@ -487,6 +491,122 @@ Resources:
           Value: !Ref ProjectPrefix
         - Key: Environment
           Value: !Ref EnvironmentName
+
+  SqlGateLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ProjectPrefix}-sql-gate-${EnvironmentName}"
+      RetentionInDays: 7
+
+  SqlGateFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: SqlGateLogGroup
+    Properties:
+      FunctionName: !Sub "${ProjectPrefix}-sql-gate-${EnvironmentName}"
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Handler: gate.handler.lambda_handler
+      Role: !Ref ExistingRoleArn
+      MemorySize: 256
+      Timeout: 28
+      Code:
+        S3Bucket: !Ref DataBucket
+        S3Key: !Ref GateCodeS3Key
+      Environment:
+        Variables:
+          AUDIT_TABLE: !Ref AuditTable
+          ATHENA_WORKGROUP: !Ref QueryWorkGroup
+          SCAN_LIMIT_BYTES: !Sub "${ScanLimitBytes}"
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectPrefix
+        - Key: Environment
+          Value: !Ref EnvironmentName
+  GateRestApi:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: !Sub "${ProjectPrefix}-api-${EnvironmentName}"
+      ApiKeySourceType: HEADER
+      EndpointConfiguration:
+        Types:
+          - REGIONAL
+
+  GateSqlResource:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref GateRestApi
+      ParentId: !GetAtt GateRestApi.RootResourceId
+      PathPart: sql
+
+  GatePostMethod:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref GateRestApi
+      ResourceId: !Ref GateSqlResource
+      HttpMethod: POST
+      AuthorizationType: NONE
+      ApiKeyRequired: true
+      Integration:
+        Type: AWS_PROXY
+        IntegrationHttpMethod: POST
+        TimeoutInMillis: 29000
+        Uri: !Sub "arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${SqlGateFunction.Arn}/invocations"
+
+  GateInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref SqlGateFunction
+      Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${GateRestApi}/*/POST/sql"
+
+  GateDeployment:
+    Type: AWS::ApiGateway::Deployment
+    DependsOn: GatePostMethod
+    Properties:
+      RestApiId: !Ref GateRestApi
+
+  GateStage:
+    Type: AWS::ApiGateway::Stage
+    Properties:
+      StageName: !Ref EnvironmentName
+      RestApiId: !Ref GateRestApi
+      DeploymentId: !Ref GateDeployment
+      MethodSettings:
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingRateLimit: 5
+          ThrottlingBurstLimit: 10
+          DataTraceEnabled: false
+
+  GateApiKey:
+    Type: AWS::ApiGateway::ApiKey
+    Properties:
+      Name: !Sub "${ProjectPrefix}-gate-key-${EnvironmentName}"
+      Enabled: true
+
+  GateUsagePlan:
+    Type: AWS::ApiGateway::UsagePlan
+    Properties:
+      UsagePlanName: !Sub "${ProjectPrefix}-gate-plan-${EnvironmentName}"
+      ApiStages:
+        - ApiId: !Ref GateRestApi
+          Stage: !Ref GateStage
+      Throttle:
+        RateLimit: 5
+        BurstLimit: 10
+      Quota:
+        Limit: 2000
+        Period: DAY
+
+  GateUsagePlanKey:
+    Type: AWS::ApiGateway::UsagePlanKey
+    Properties:
+      KeyId: !Ref GateApiKey
+      KeyType: API_KEY
+      UsagePlanId: !Ref GateUsagePlan
 
 Outputs:
   DataBucketName:
@@ -512,3 +632,15 @@ Outputs:
   AuditTableName:
     Description: DynamoDB table for SQL gate audit records.
     Value: !Ref AuditTable
+
+  GateFunctionName:
+    Description: Lambda function that runs the SQL gate.
+    Value: !Ref SqlGateFunction
+    
+  GateUrl:
+    Description: POST endpoint for the SQL gate.
+    Value: !Sub "https://${GateRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/${EnvironmentName}/sql"
+
+  GateApiKeyId:
+    Description: API key identifier, not the secret key value.
+    Value: !Ref GateApiKey
