@@ -1,0 +1,366 @@
+{
+  "branches": [
+    {
+      "name": "branch_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "branch_version",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "branch_name",
+      "arrow_type": "string"
+    },
+    {
+      "name": "region",
+      "arrow_type": "string"
+    },
+    {
+      "name": "city",
+      "arrow_type": "string"
+    },
+    {
+      "name": "opened_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "is_open",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "valid_from",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "valid_to",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "is_current",
+      "arrow_type": "int64"
+    }
+  ],
+  "products": [
+    {
+      "name": "product_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "product_name",
+      "arrow_type": "string"
+    },
+    {
+      "name": "product_type",
+      "arrow_type": "string"
+    },
+    {
+      "name": "currency",
+      "arrow_type": "string"
+    },
+    {
+      "name": "is_loan",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "is_active",
+      "arrow_type": "int64"
+    }
+  ],
+  "members": [
+    {
+      "name": "member_key",
+      "arrow_type": "string"
+    },
+    {
+      "name": "full_name",
+      "arrow_type": "string"
+    },
+    {
+      "name": "email",
+      "arrow_type": "string"
+    },
+    {
+      "name": "phone",
+      "arrow_type": "string"
+    },
+    {
+      "name": "date_of_birth",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "joined_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "home_branch_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "member_status",
+      "arrow_type": "string"
+    },
+    {
+      "name": "is_deleted",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "member_version",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "valid_from",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "valid_to",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "is_current",
+      "arrow_type": "int64"
+    }
+  ],
+  "staff": [
+    {
+      "name": "staff_id",
+      "arrow_type": "string"
+    },
+    {
+      "name": "staff_name",
+      "arrow_type": "string"
+    },
+    {
+      "name": "staff_role",
+      "arrow_type": "string"
+    },
+    {
+      "name": "hired_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "salary_band",
+      "arrow_type": "string"
+    },
+    {
+      "name": "is_active",
+      "arrow_type": "int64"
+    }
+  ],
+  "branch_assignments": [
+    {
+      "name": "assignment_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "staff_id",
+      "arrow_type": "string"
+    },
+    {
+      "name": "branch_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "valid_from",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "valid_to",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "is_current",
+      "arrow_type": "int64"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "account_id",
+      "arrow_type": "string"
+    },
+    {
+      "name": "member_key",
+      "arrow_type": "string"
+    },
+    {
+      "name": "product_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "branch_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "opened_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "closed_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "status",
+      "arrow_type": "string"
+    },
+    {
+      "name": "currency",
+      "arrow_type": "string"
+    },
+    {
+      "name": "balance_cents",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "is_deleted",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "balance",
+      "arrow_type": "decimal128(20, 8)"
+    }
+  ],
+  "fx_rates": [
+    {
+      "name": "rate_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "from_currency",
+      "arrow_type": "string"
+    },
+    {
+      "name": "to_currency",
+      "arrow_type": "string"
+    },
+    {
+      "name": "rate",
+      "arrow_type": "decimal128(20, 8)"
+    }
+  ],
+  "dim_date": [
+    {
+      "name": "date_key",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "year",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "month",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "month_name",
+      "arrow_type": "string"
+    },
+    {
+      "name": "day_of_week",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "is_weekend",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "quarter",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "fiscal_year",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "fiscal_quarter",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "fiscal_month_no",
+      "arrow_type": "int64"
+    }
+  ],
+  "transactions": [
+    {
+      "name": "txn_id",
+      "arrow_type": "string"
+    },
+    {
+      "name": "account_id",
+      "arrow_type": "string"
+    },
+    {
+      "name": "txn_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "txn_type",
+      "arrow_type": "string"
+    },
+    {
+      "name": "amount_cents",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "currency",
+      "arrow_type": "string"
+    },
+    {
+      "name": "channel",
+      "arrow_type": "string"
+    },
+    {
+      "name": "is_reversed",
+      "arrow_type": "int64"
+    }
+  ],
+  "loans": [
+    {
+      "name": "loan_id",
+      "arrow_type": "string"
+    },
+    {
+      "name": "member_key",
+      "arrow_type": "string"
+    },
+    {
+      "name": "branch_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "product_id",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "principal_cents",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "interest_rate_pct",
+      "arrow_type": "decimal128(20, 8)"
+    },
+    {
+      "name": "start_date",
+      "arrow_type": "date32[day]"
+    },
+    {
+      "name": "term_months",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "status",
+      "arrow_type": "string"
+    },
+    {
+      "name": "currency",
+      "arrow_type": "string"
+    },
+    {
+      "name": "days_past_due",
+      "arrow_type": "int64"
+    }
+  ]
+}

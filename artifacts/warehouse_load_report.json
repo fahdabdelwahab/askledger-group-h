@@ -1,0 +1,65 @@
+{
+  "tables": {
+    "branches": {
+      "raw_rows": 13,
+      "parquet_rows": 13,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "products": {
+      "raw_rows": 14,
+      "parquet_rows": 14,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "members": {
+      "raw_rows": 4877,
+      "parquet_rows": 4877,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "staff": {
+      "raw_rows": 114,
+      "parquet_rows": 114,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "branch_assignments": {
+      "raw_rows": 135,
+      "parquet_rows": 135,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "accounts": {
+      "raw_rows": 6500,
+      "parquet_rows": 6500,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "fx_rates": {
+      "raw_rows": 1036,
+      "parquet_rows": 1036,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "dim_date": {
+      "raw_rows": 8400,
+      "parquet_rows": 8400,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    },
+    "transactions": {
+      "raw_rows": 119845,
+      "parquet_rows": 119547,
+      "duplicates_removed": 298,
+      "round_trip": "PASS"
+    },
+    "loans": {
+      "raw_rows": 1800,
+      "parquet_rows": 1800,
+      "duplicates_removed": 0,
+      "round_trip": "PASS"
+    }
+  },
+  "policy": "Remove exact transaction duplicates. Preserve historical, deleted and reversed rows and their flags for explicit view/metric filters. Preserve minor currency units and the legacy balance for diagnosis."
+}
