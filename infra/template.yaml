@@ -1,0 +1,108 @@
+AWSTemplateFormatVersion: "2010-09-09"
+
+Description: >
+  AskLedger Group E - initial warehouse infrastructure.
+  Creates S3 storage, a Glue database and an Athena workgroup.
+
+Parameters:
+  ProjectPrefix:
+    Type: String
+    Default: askledger-e
+    MinLength: 3
+    MaxLength: 20
+    AllowedPattern: "^[a-z][a-z0-9-]*[a-z0-9]$"
+    Description: Prefix used to identify project resources.
+
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - test
+      - prod
+    Description: Deployment environment.
+
+  ExistingRoleArn:
+    Type: String
+    Description: >
+      Existing Learner Lab role ARN.
+      Used by the Lambda gate in the next infrastructure stage.
+
+  ScanLimitBytes:
+    Type: Number
+    Default: 104857600
+    MinValue: 10485760
+    Description: Maximum bytes scanned by each Athena query.
+
+Resources:
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectPrefix}-${EnvironmentName}-${AWS::AccountId}-${AWS::Region}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectPrefix
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  WarehouseDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: !Join
+          - "_"
+          - !Split
+            - "-"
+            - !Sub "${ProjectPrefix}-curated"
+        Description: AskLedger curated warehouse table definitions.
+
+  QueryWorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: !Sub "${ProjectPrefix}-${EnvironmentName}"
+      Description: AskLedger SQL queries with enforced usage limits.
+      State: ENABLED
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        PublishCloudWatchMetricsEnabled: true
+        BytesScannedCutoffPerQuery: !Ref ScanLimitBytes
+        ResultConfiguration:
+          OutputLocation: !Sub "s3://${DataBucket}/athena-results/"
+          EncryptionConfiguration:
+            EncryptionOption: SSE_S3
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectPrefix
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+Outputs:
+  DataBucketName:
+    Description: Bucket for warehouse data and query results.
+    Value: !Ref DataBucket
+
+  WarehouseDatabaseName:
+    Description: Glue database for curated tables.
+    Value: !Ref WarehouseDatabase
+
+  AthenaWorkGroupName:
+    Description: Athena workgroup used by this project.
+    Value: !Ref QueryWorkGroup
+
+  QueryResultsLocation:
+    Description: S3 location for Athena query results.
+    Value: !Sub "s3://${DataBucket}/athena-results/"
+
+  LabRoleArn:
+    Description: Supplied role ARN for the next deployment stage.
+    Value: !Ref ExistingRoleArn

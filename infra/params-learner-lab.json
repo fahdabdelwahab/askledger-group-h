@@ -1,0 +1,18 @@
+[
+  {
+    "ParameterKey": "ProjectPrefix",
+    "ParameterValue": "askledger-e"
+  },
+  {
+    "ParameterKey": "EnvironmentName",
+    "ParameterValue": "dev"
+  },
+  {
+    "ParameterKey": "ExistingRoleArn",
+    "ParameterValue": "arn:aws:iam::381763448368:role/LabRole"
+  },
+  {
+    "ParameterKey": "ScanLimitBytes",
+    "ParameterValue": "104857600"
+  }
+]
