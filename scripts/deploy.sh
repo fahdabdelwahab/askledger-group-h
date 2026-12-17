@@ -12,7 +12,7 @@ mkdir -p out
 
 AWS=(aws --region "$DEPLOY_REGION" --no-cli-pager)
 
-# Pass "-" as the profile when using CloudShell or environment credentials.
+# Use "-" for credentials supplied by the environment or CloudShell.
 if [[ "$DEPLOY_PROFILE" != "-" ]]; then
   AWS+=(--profile "$DEPLOY_PROFILE")
 fi
@@ -22,9 +22,9 @@ if [[ ! -f "$PARAMS_FILE" ]]; then
   exit 1
 fi
 
-# Check parameter structure before making AWS changes.
 python - "$PARAMS_FILE" <<'PY'
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -38,9 +38,15 @@ for row in rows:
     assert isinstance(row["ParameterValue"], str)
     values[key] = row["ParameterValue"]
 
-for key in ("ProjectPrefix", "EnvironmentName", "ExistingRoleArn"):
+for key in ("ProjectPrefix", "EnvironmentName"):
     assert values.get(key), f"Missing parameter: {key}"
 
+assert re.fullmatch(
+    r"[a-z][a-z0-9-]{1,18}[a-z0-9]",
+    values["ProjectPrefix"],
+), "Invalid project prefix."
+
+assert values["EnvironmentName"] in {"dev", "test", "prod"}
 print("Parameter file: PASS")
 PY
 
@@ -59,33 +65,43 @@ ACCOUNT_ID="$("${AWS[@]}" sts get-caller-identity \
 
 BUCKET_NAME="${PROJECT_PREFIX}-${DEPLOY_ENV}-${ACCOUNT_ID}-${DEPLOY_REGION}"
 
-# Prevent deploying with a role belonging to a different account.
-python - "$PARAMS_FILE" "$ACCOUNT_ID" <<'PY'
+# Validate an existing role, or allow role creation outside Learner Lab.
+python - "$PARAMS_FILE" "$ACCOUNT_ID" "$DEPLOY_PROFILE" <<'PY'
 import json
 import sys
 from pathlib import Path
 
+path = Path(sys.argv[1])
 values = {
     row["ParameterKey"]: row["ParameterValue"]
-    for row in json.loads(Path(sys.argv[1]).read_text())
+    for row in json.loads(path.read_text())
 }
-arn = values["ExistingRoleArn"]
-parts = arn.split(":")
-assert len(parts) == 6 and parts[2] == "iam", "Invalid role ARN."
-assert parts[4] == sys.argv[2], "Role ARN belongs to another account."
-assert parts[5].startswith("role/"), "An execution role ARN is required."
-print("AWS account and execution role: PASS")
+arn = values.get("ExistingRoleArn", "")
+
+if arn:
+    parts = arn.split(":")
+    assert len(parts) == 6 and parts[2] == "iam", "Invalid role ARN."
+    assert parts[4] == sys.argv[2], "Role ARN belongs to another account."
+    assert parts[5].startswith("role/"), "An execution role ARN is required."
+    print("AWS account and existing execution role: PASS")
+else:
+    assert path.name != "params-learner-lab.json", (
+        "Learner Lab requires the supplied LabRole ARN."
+    )
+    assert sys.argv[3] != "askledger-lab", (
+        "Do not create IAM roles using the Learner Lab profile."
+    )
+    print("Execution role will be created by CloudFormation.")
 PY
 
 "${AWS[@]}" cloudformation validate-template \
   --template-body file://infra/template.yaml \
   > out/template-validation.json
 
-# Prepare local warehouse files and build the Lambda package.
 python warehouse/load_warehouse.py
 python scripts/package_gate.py
 
-# Make final and bootstrap parameter files.
+# Prepare actual deployment parameters using this build's package key.
 python - "$PARAMS_FILE" <<'PY'
 import json
 import sys
@@ -93,8 +109,12 @@ from pathlib import Path
 
 rows = json.loads(Path(sys.argv[1]).read_text())
 values = {row["ParameterKey"]: row["ParameterValue"] for row in rows}
-manifest = json.loads(Path("out/gate-package-manifest.json").read_text())
 
+manifest = json.loads(
+    Path("out/gate-package-manifest.json").read_text()
+)
+
+values.setdefault("ExistingRoleArn", "")
 values["EnableGate"] = "true"
 values["GateCodeS3Key"] = manifest["s3_key"]
 
@@ -114,7 +134,7 @@ bootstrap["EnableGate"] = "false"
 save("out/bootstrap-parameters.json", bootstrap)
 PY
 
-# Bootstrap only when AWS explicitly reports that the stack does not exist.
+# Only bootstrap when the stack explicitly does not exist.
 if "${AWS[@]}" cloudformation describe-stacks \
   --stack-name "$STACK_NAME" \
   > out/stack-before-deploy.json \
@@ -140,6 +160,7 @@ else
       --template-file infra/template.yaml \
       --stack-name "$STACK_NAME" \
       --parameter-overrides file://out/bootstrap-parameters.json \
+      --capabilities CAPABILITY_IAM \
       --no-fail-on-empty-changeset
   else
     cat out/stack-check-error.txt >&2
@@ -167,6 +188,7 @@ GATE_CODE_KEY="$(python -c \
   --template-file infra/template.yaml \
   --stack-name "$STACK_NAME" \
   --parameter-overrides file://out/deploy-parameters.json \
+  --capabilities CAPABILITY_IAM \
   --no-fail-on-empty-changeset
 
 "${AWS[@]}" cloudformation describe-stacks \
@@ -175,7 +197,7 @@ GATE_CODE_KEY="$(python -c \
   --output json \
   > out/stack-outputs.json
 
-# Keep the supplied parameter file aligned with the successful deployment.
+# Record the parameter values used by the successful deployment.
 python - "$PARAMS_FILE" <<'PY'
 import sys
 from pathlib import Path

@@ -1,11 +1,10 @@
 AWSTemplateFormatVersion: "2010-09-09"
 
 Description: >
-  AskLedger Group E - warehouse and SQL gate infrastructure.
-  Creates S3 storage, Glue tables, an Athena workgroup,
-  a DynamoDB audit table and an optional SQL gate API.
-  For a fresh stack, deploy with EnableGate=false, upload the
-  Lambda package, then update with EnableGate=true.
+  AskLedger Group E - warehouse, SQL gate and monitoring.
+  Supports an existing execution role or a generated personal-account role.
+  For a fresh stack, deploy with EnableGate=false, upload the Lambda
+  package, then update with EnableGate=true.
 
 Parameters:
   ProjectPrefix:
@@ -27,9 +26,11 @@ Parameters:
 
   ExistingRoleArn:
     Type: String
+    Default: ""
     Description: >
-      Existing execution role ARN used by the SQL gate Lambda.
-      Use the supplied LabRole in Learner Lab.
+      Existing Lambda execution role ARN.
+      Supply LabRole in Learner Lab.
+      Leave empty to create a role in a personal account.
 
   ScanLimitBytes:
     Type: Number
@@ -52,8 +53,96 @@ Parameters:
 
 Conditions:
   GateEnabled: !Equals [!Ref EnableGate, "true"]
+  CreateGateRole: !Equals [!Ref ExistingRoleArn, ""]
 
 Resources:
+  GateExecutionRole:
+    Condition: CreateGateRole
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: SqlGateExecution
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: WriteFunctionLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${ProjectPrefix}-sql-gate-${EnvironmentName}:*"
+
+              - Sid: ExecuteQueriesInProjectWorkgroup
+                Effect: Allow
+                Action:
+                  - athena:StartQueryExecution
+                  - athena:GetQueryExecution
+                  - athena:GetQueryResults
+                  - athena:StopQueryExecution
+                  - athena:GetWorkGroup
+                Resource: !Sub "arn:${AWS::Partition}:athena:${AWS::Region}:${AWS::AccountId}:workgroup/${ProjectPrefix}-${EnvironmentName}"
+
+              - Sid: ReadProjectCatalog
+                Effect: Allow
+                Action:
+                  - glue:GetDatabase
+                  - glue:GetTable
+                  - glue:GetTables
+                  - glue:GetPartition
+                  - glue:GetPartitions
+                  - glue:BatchGetPartition
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:catalog"
+                  - !Sub
+                    - "arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:database/${DatabasePrefix}_*"
+                    - DatabasePrefix: !Join ["_", !Split ["-", !Ref ProjectPrefix]]
+                  - !Sub
+                    - "arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:table/${DatabasePrefix}_*/*"
+                    - DatabasePrefix: !Join ["_", !Split ["-", !Ref ProjectPrefix]]
+
+              - Sid: InspectProjectBucket
+                Effect: Allow
+                Action:
+                  - s3:GetBucketLocation
+                  - s3:ListBucket
+                  - s3:ListBucketMultipartUploads
+                Resource: !GetAtt DataBucket.Arn
+
+              - Sid: ReadCuratedWarehouse
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource: !Sub "${DataBucket.Arn}/curated/*"
+
+              - Sid: ManageQueryResults
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:AbortMultipartUpload
+                  - s3:ListMultipartUploadParts
+                Resource: !Sub "${DataBucket.Arn}/athena-results/*"
+
+              - Sid: StoreQueryAudits
+                Effect: Allow
+                Action:
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:GetItem
+                Resource: !GetAtt AuditTable.Arn
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectPrefix
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
   DataBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -127,26 +216,16 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: branch_id
-              Type: bigint
-            - Name: branch_version
-              Type: bigint
-            - Name: branch_name
-              Type: string
-            - Name: region
-              Type: string
-            - Name: city
-              Type: string
-            - Name: opened_date
-              Type: date
-            - Name: is_open
-              Type: bigint
-            - Name: valid_from
-              Type: date
-            - Name: valid_to
-              Type: date
-            - Name: is_current
-              Type: bigint
+            - {Name: branch_id, Type: bigint}
+            - {Name: branch_version, Type: bigint}
+            - {Name: branch_name, Type: string}
+            - {Name: region, Type: string}
+            - {Name: city, Type: string}
+            - {Name: opened_date, Type: date}
+            - {Name: is_open, Type: bigint}
+            - {Name: valid_from, Type: date}
+            - {Name: valid_to, Type: date}
+            - {Name: is_current, Type: bigint}
 
   WarehouseProductsTable:
     Type: AWS::Glue::Table
@@ -168,18 +247,12 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: product_id
-              Type: bigint
-            - Name: product_name
-              Type: string
-            - Name: product_type
-              Type: string
-            - Name: currency
-              Type: string
-            - Name: is_loan
-              Type: bigint
-            - Name: is_active
-              Type: bigint
+            - {Name: product_id, Type: bigint}
+            - {Name: product_name, Type: string}
+            - {Name: product_type, Type: string}
+            - {Name: currency, Type: string}
+            - {Name: is_loan, Type: bigint}
+            - {Name: is_active, Type: bigint}
 
   WarehouseMembersTable:
     Type: AWS::Glue::Table
@@ -201,32 +274,19 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: member_key
-              Type: string
-            - Name: full_name
-              Type: string
-            - Name: email
-              Type: string
-            - Name: phone
-              Type: string
-            - Name: date_of_birth
-              Type: date
-            - Name: joined_date
-              Type: date
-            - Name: home_branch_id
-              Type: bigint
-            - Name: member_status
-              Type: string
-            - Name: is_deleted
-              Type: bigint
-            - Name: member_version
-              Type: bigint
-            - Name: valid_from
-              Type: date
-            - Name: valid_to
-              Type: date
-            - Name: is_current
-              Type: bigint
+            - {Name: member_key, Type: string}
+            - {Name: full_name, Type: string}
+            - {Name: email, Type: string}
+            - {Name: phone, Type: string}
+            - {Name: date_of_birth, Type: date}
+            - {Name: joined_date, Type: date}
+            - {Name: home_branch_id, Type: bigint}
+            - {Name: member_status, Type: string}
+            - {Name: is_deleted, Type: bigint}
+            - {Name: member_version, Type: bigint}
+            - {Name: valid_from, Type: date}
+            - {Name: valid_to, Type: date}
+            - {Name: is_current, Type: bigint}
 
   WarehouseStaffTable:
     Type: AWS::Glue::Table
@@ -248,18 +308,12 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: staff_id
-              Type: string
-            - Name: staff_name
-              Type: string
-            - Name: staff_role
-              Type: string
-            - Name: hired_date
-              Type: date
-            - Name: salary_band
-              Type: string
-            - Name: is_active
-              Type: bigint
+            - {Name: staff_id, Type: string}
+            - {Name: staff_name, Type: string}
+            - {Name: staff_role, Type: string}
+            - {Name: hired_date, Type: date}
+            - {Name: salary_band, Type: string}
+            - {Name: is_active, Type: bigint}
 
   WarehouseBranchAssignmentsTable:
     Type: AWS::Glue::Table
@@ -281,18 +335,12 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: assignment_id
-              Type: bigint
-            - Name: staff_id
-              Type: string
-            - Name: branch_id
-              Type: bigint
-            - Name: valid_from
-              Type: date
-            - Name: valid_to
-              Type: date
-            - Name: is_current
-              Type: bigint
+            - {Name: assignment_id, Type: bigint}
+            - {Name: staff_id, Type: string}
+            - {Name: branch_id, Type: bigint}
+            - {Name: valid_from, Type: date}
+            - {Name: valid_to, Type: date}
+            - {Name: is_current, Type: bigint}
 
   WarehouseAccountsTable:
     Type: AWS::Glue::Table
@@ -314,28 +362,17 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: account_id
-              Type: string
-            - Name: member_key
-              Type: string
-            - Name: product_id
-              Type: bigint
-            - Name: branch_id
-              Type: bigint
-            - Name: opened_date
-              Type: date
-            - Name: closed_date
-              Type: date
-            - Name: status
-              Type: string
-            - Name: currency
-              Type: string
-            - Name: balance_cents
-              Type: bigint
-            - Name: is_deleted
-              Type: bigint
-            - Name: balance
-              Type: "decimal(20,8)"
+            - {Name: account_id, Type: string}
+            - {Name: member_key, Type: string}
+            - {Name: product_id, Type: bigint}
+            - {Name: branch_id, Type: bigint}
+            - {Name: opened_date, Type: date}
+            - {Name: closed_date, Type: date}
+            - {Name: status, Type: string}
+            - {Name: currency, Type: string}
+            - {Name: balance_cents, Type: bigint}
+            - {Name: is_deleted, Type: bigint}
+            - {Name: balance, Type: "decimal(20,8)"}
 
   WarehouseFxRatesTable:
     Type: AWS::Glue::Table
@@ -357,14 +394,10 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: rate_date
-              Type: date
-            - Name: from_currency
-              Type: string
-            - Name: to_currency
-              Type: string
-            - Name: rate
-              Type: "decimal(20,8)"
+            - {Name: rate_date, Type: date}
+            - {Name: from_currency, Type: string}
+            - {Name: to_currency, Type: string}
+            - {Name: rate, Type: "decimal(20,8)"}
 
   WarehouseDimDateTable:
     Type: AWS::Glue::Table
@@ -386,28 +419,17 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: date_key
-              Type: bigint
-            - Name: date
-              Type: date
-            - Name: year
-              Type: bigint
-            - Name: month
-              Type: bigint
-            - Name: month_name
-              Type: string
-            - Name: day_of_week
-              Type: bigint
-            - Name: is_weekend
-              Type: bigint
-            - Name: quarter
-              Type: bigint
-            - Name: fiscal_year
-              Type: bigint
-            - Name: fiscal_quarter
-              Type: bigint
-            - Name: fiscal_month_no
-              Type: bigint
+            - {Name: date_key, Type: bigint}
+            - {Name: date, Type: date}
+            - {Name: year, Type: bigint}
+            - {Name: month, Type: bigint}
+            - {Name: month_name, Type: string}
+            - {Name: day_of_week, Type: bigint}
+            - {Name: is_weekend, Type: bigint}
+            - {Name: quarter, Type: bigint}
+            - {Name: fiscal_year, Type: bigint}
+            - {Name: fiscal_quarter, Type: bigint}
+            - {Name: fiscal_month_no, Type: bigint}
 
   WarehouseTransactionsTable:
     Type: AWS::Glue::Table
@@ -429,22 +451,14 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: txn_id
-              Type: string
-            - Name: account_id
-              Type: string
-            - Name: txn_date
-              Type: date
-            - Name: txn_type
-              Type: string
-            - Name: amount_cents
-              Type: bigint
-            - Name: currency
-              Type: string
-            - Name: channel
-              Type: string
-            - Name: is_reversed
-              Type: bigint
+            - {Name: txn_id, Type: string}
+            - {Name: account_id, Type: string}
+            - {Name: txn_date, Type: date}
+            - {Name: txn_type, Type: string}
+            - {Name: amount_cents, Type: bigint}
+            - {Name: currency, Type: string}
+            - {Name: channel, Type: string}
+            - {Name: is_reversed, Type: bigint}
 
   WarehouseLoansTable:
     Type: AWS::Glue::Table
@@ -466,28 +480,17 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: loan_id
-              Type: string
-            - Name: member_key
-              Type: string
-            - Name: branch_id
-              Type: bigint
-            - Name: product_id
-              Type: bigint
-            - Name: principal_cents
-              Type: bigint
-            - Name: interest_rate_pct
-              Type: "decimal(20,8)"
-            - Name: start_date
-              Type: date
-            - Name: term_months
-              Type: bigint
-            - Name: status
-              Type: string
-            - Name: currency
-              Type: string
-            - Name: days_past_due
-              Type: bigint
+            - {Name: loan_id, Type: string}
+            - {Name: member_key, Type: string}
+            - {Name: branch_id, Type: bigint}
+            - {Name: product_id, Type: bigint}
+            - {Name: principal_cents, Type: bigint}
+            - {Name: interest_rate_pct, Type: "decimal(20,8)"}
+            - {Name: start_date, Type: date}
+            - {Name: term_months, Type: bigint}
+            - {Name: status, Type: string}
+            - {Name: currency, Type: string}
+            - {Name: days_past_due, Type: bigint}
 
   # END GENERATED WAREHOUSE TABLES
 
@@ -525,7 +528,10 @@ Resources:
       Architectures:
         - x86_64
       Handler: gate.handler.lambda_handler
-      Role: !Ref ExistingRoleArn
+      Role: !If
+        - CreateGateRole
+        - !GetAtt GateExecutionRole.Arn
+        - !Ref ExistingRoleArn
       MemorySize: 256
       Timeout: 28
       Code:
@@ -741,9 +747,6 @@ Resources:
       SourceAccount: !Ref AWS::AccountId
       SourceArn: !GetAtt GateHealthCheckSchedule.Arn
 
-
-
-
 Outputs:
   DataBucketName:
     Description: Bucket for warehouse data and query results.
@@ -762,8 +765,11 @@ Outputs:
     Value: !Sub "s3://${DataBucket}/athena-results/"
 
   LabRoleArn:
-    Description: Existing execution role supplied for the SQL gate.
-    Value: !Ref ExistingRoleArn
+    Description: Execution role used by the SQL gate.
+    Value: !If
+      - CreateGateRole
+      - !GetAtt GateExecutionRole.Arn
+      - !Ref ExistingRoleArn
 
   AuditTableName:
     Description: DynamoDB table for SQL gate audit records.

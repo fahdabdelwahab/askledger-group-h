@@ -1,0 +1,26 @@
+[
+  {
+    "ParameterKey": "ProjectPrefix",
+    "ParameterValue": "askledger-e"
+  },
+  {
+    "ParameterKey": "EnvironmentName",
+    "ParameterValue": "dev"
+  },
+  {
+    "ParameterKey": "ExistingRoleArn",
+    "ParameterValue": ""
+  },
+  {
+    "ParameterKey": "ScanLimitBytes",
+    "ParameterValue": "104857600"
+  },
+  {
+    "ParameterKey": "GateCodeS3Key",
+    "ParameterValue": "pending-upload.zip"
+  },
+  {
+    "ParameterKey": "EnableGate",
+    "ParameterValue": "true"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "tool": "cfn-lint",
+  "version": "1.63.0",
+  "template": "infra/template.yaml",
+  "template_sha256": "0d8fb92e917f6e2eef8e9316e134a9e09155382a5a551feb2342587e474626cc",
+  "exit_code": 0,
+  "findings": "",
+  "passed": true
+}
