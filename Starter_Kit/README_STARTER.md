@@ -10,7 +10,7 @@ The scripts in this kit measure the build part of the project (60 marks). The or
 - `llm_client.py`: one interface for Bedrock (personal account), Ollama (local) and a mock for plumbing tests.
 - `textmetrics.py`: the metric code the notes scorer shares with the other projects.
 - `examples/`: a small set of files that shows every format, including a trace and an answers file with deliberate mistakes.
-- Your data pack (the folder named for your group, that is, `group_E`, in the same download as this kit): the warehouse files, `notes/`, `gold/`, `gate_cases_dev.jsonl`, the data dictionary, metrics, glossary, role policies, `dev_checks.json`, `TEAM_CARD.md`. Read the team card first: it names your twist, the as-of date, your teller's branch, the two tables you build from the notes (`advisor_notes`, `note_insights`) and which source wins when the data dictionary and `metrics.yaml` disagree.
+- Your data pack (the folder named for your group, that is, `group_H`, in the same download as this kit): the warehouse files, `notes/`, `gold/`, `gate_cases_dev.jsonl`, the data dictionary, metrics, glossary, role policies, `dev_checks.json`, `TEAM_CARD.md`. Read the team card first: it names your twist, the as-of date, your teller's branch, the two tables you build from the notes (`advisor_notes`, `note_insights`) and which source wins when the data dictionary and `metrics.yaml` disagree.
 
 ## You do not get
 
