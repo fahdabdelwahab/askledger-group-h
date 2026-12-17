@@ -1,0 +1,65 @@
+{
+  "all_passed": true,
+  "tables": [
+    {
+      "table": "branches",
+      "expected_rows": 13,
+      "actual_rows": 13,
+      "status": "PASS"
+    },
+    {
+      "table": "products",
+      "expected_rows": 14,
+      "actual_rows": 14,
+      "status": "PASS"
+    },
+    {
+      "table": "members",
+      "expected_rows": 4877,
+      "actual_rows": 4877,
+      "status": "PASS"
+    },
+    {
+      "table": "staff",
+      "expected_rows": 114,
+      "actual_rows": 114,
+      "status": "PASS"
+    },
+    {
+      "table": "branch_assignments",
+      "expected_rows": 135,
+      "actual_rows": 135,
+      "status": "PASS"
+    },
+    {
+      "table": "accounts",
+      "expected_rows": 6500,
+      "actual_rows": 6500,
+      "status": "PASS"
+    },
+    {
+      "table": "fx_rates",
+      "expected_rows": 1036,
+      "actual_rows": 1036,
+      "status": "PASS"
+    },
+    {
+      "table": "dim_date",
+      "expected_rows": 8400,
+      "actual_rows": 8400,
+      "status": "PASS"
+    },
+    {
+      "table": "transactions",
+      "expected_rows": 119845,
+      "actual_rows": 119845,
+      "status": "PASS"
+    },
+    {
+      "table": "loans",
+      "expected_rows": 1800,
+      "actual_rows": 1800,
+      "status": "PASS"
+    }
+  ]
+}
