@@ -1,0 +1,2036 @@
+{
+ "generated_from": {
+  "schema": "warehouse_manifest.json",
+  "dictionary_sha256": "78770740774d"
+ },
+ "tables": {
+  "accounts": {
+   "description": "Deposit accounts (chequing, savings, investment). Soft deletes in is_deleted. The official balance is balance_cents (minor units); the column balance is a stale legacy dollar column: never use it.",
+   "row_count": 6500,
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "string",
+     "description": "Account identifier (A000001).",
+     "description_source": "dictionary",
+     "distinct": 6500,
+     "null_fraction": 0.0,
+     "samples": [
+      "A000001",
+      "A000002",
+      "A000003",
+      "A000004",
+      "A000005"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "member_key",
+     "type": "string",
+     "description": "Owner of the account; refers to members.member_key.",
+     "description_source": "dictionary",
+     "distinct": 3241,
+     "null_fraction": 0.0,
+     "samples": [
+      "M00002",
+      "M00003",
+      "M00004",
+      "M00005",
+      "M00006"
+     ],
+     "key": "foreign -> members.member_key"
+    },
+    {
+     "name": "product_id",
+     "type": "bigint",
+     "description": "Product; refers to products.product_id.",
+     "description_source": "inferred",
+     "distinct": 10,
+     "null_fraction": 0.0,
+     "values": {
+      "2": 776,
+      "8": 763,
+      "7": 745,
+      "1": 744,
+      "5": 733,
+      "4": 708,
+      "3": 694,
+      "6": 690,
+      "10": 328,
+      "9": 319
+     },
+     "samples": [
+      "2",
+      "8",
+      "7",
+      "1",
+      "5"
+     ],
+     "key": "foreign -> products.product_id"
+    },
+    {
+     "name": "branch_id",
+     "type": "bigint",
+     "description": "Branch that holds the account.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 718,
+      "3": 716,
+      "2": 691,
+      "5": 606,
+      "4": 557,
+      "8": 549,
+      "6": 507,
+      "7": 503,
+      "11": 447,
+      "9": 440,
+      "10": 416,
+      "12": 350
+     },
+     "samples": [
+      "1",
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "key": "foreign -> branches.branch_id",
+     "official_meaning": [
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    },
+    {
+     "name": "opened_date",
+     "type": "date",
+     "description": "Day the account was opened.",
+     "description_source": "dictionary",
+     "distinct": 3386,
+     "null_fraction": 0.0,
+     "samples": [
+      "2010-01-01",
+      "2010-01-02",
+      "2010-01-03",
+      "2010-01-04",
+      "2010-01-05"
+     ],
+     "range": [
+      "2010-01-01",
+      "2026-10-20"
+     ]
+    },
+    {
+     "name": "closed_date",
+     "type": "date",
+     "description": "Day the account was closed; empty while open.",
+     "description_source": "dictionary",
+     "distinct": 947,
+     "null_fraction": 0.7892,
+     "samples": [
+      "2010-03-01",
+      "2010-06-27",
+      "2010-07-02",
+      "2010-07-24",
+      "2010-10-23"
+     ],
+     "range": [
+      "2010-03-01",
+      "2026-10-25"
+     ]
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "description": "open, closed or frozen.",
+     "description_source": "dictionary",
+     "distinct": 3,
+     "null_fraction": 0.0,
+     "values": {
+      "open": 4865,
+      "closed": 1370,
+      "frozen": 265
+     },
+     "samples": [
+      "open",
+      "closed",
+      "frozen"
+     ],
+     "official_meaning": [
+      "active loan: A loan with status current or arrears.",
+      "arrears: A loan that is more than 30 days past due (status arrears)."
+     ]
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "description": "Currency of the row: CAD or USD.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "CAD": 5853,
+      "USD": 647
+     },
+     "samples": [
+      "CAD",
+      "USD"
+     ],
+     "official_meaning": [
+      "amounts: Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+     ]
+    },
+    {
+     "name": "balance_cents",
+     "type": "bigint",
+     "description": "Balance in minor units (cents) in the currency of the account.",
+     "description_source": "dictionary",
+     "distinct": 5121,
+     "null_fraction": 0.0,
+     "samples": [
+      "0",
+      "4478",
+      "5908",
+      "6992",
+      "7131"
+     ],
+     "range": [
+      "0",
+      "16587078"
+     ]
+    },
+    {
+     "name": "is_deleted",
+     "type": "bigint",
+     "description": "1 = row removed in the source system (soft delete). Leave it out of every figure.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "0": 5668,
+      "1": 832
+     },
+     "samples": [
+      "0",
+      "1"
+     ],
+     "official_meaning": [
+      "deleted: is_deleted = 1: the row was removed in the source system. Leave it out of every figure, including the transactions of a deleted account."
+     ]
+    }
+   ]
+  },
+  "branch_assignments": {
+   "description": "Which branch each employee works at, over time (is_current = 1 applies today).",
+   "row_count": 135,
+   "columns": [
+    {
+     "name": "assignment_id",
+     "type": "bigint",
+     "description": "Row identifier.",
+     "description_source": "dictionary",
+     "distinct": 135,
+     "null_fraction": 0.0,
+     "samples": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "range": [
+      "1",
+      "135"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "staff_id",
+     "type": "string",
+     "description": "Employee.",
+     "description_source": "dictionary",
+     "distinct": 114,
+     "null_fraction": 0.0,
+     "samples": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005"
+     ],
+     "key": "foreign -> staff.staff_id"
+    },
+    {
+     "name": "branch_id",
+     "type": "bigint",
+     "description": "Branch the employee works at.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "3": 18,
+      "8": 14,
+      "2": 12,
+      "9": 12,
+      "10": 12,
+      "1": 11,
+      "7": 11,
+      "11": 11,
+      "5": 10,
+      "12": 10,
+      "6": 8,
+      "4": 6
+     },
+     "samples": [
+      "3",
+      "8",
+      "2",
+      "9",
+      "10"
+     ],
+     "key": "foreign -> branches.branch_id",
+     "official_meaning": [
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    },
+    {
+     "name": "valid_from",
+     "type": "date",
+     "description": "First day of the assignment.",
+     "description_source": "dictionary",
+     "distinct": 132,
+     "null_fraction": 0.0,
+     "samples": [
+      "2008-02-23",
+      "2008-03-28",
+      "2008-05-08",
+      "2008-05-28",
+      "2008-07-01"
+     ],
+     "range": [
+      "2008-02-23",
+      "2026-06-29"
+     ]
+    },
+    {
+     "name": "valid_to",
+     "type": "date",
+     "description": "Last day this version applies (9999-12-31 while current).",
+     "description_source": "inferred",
+     "distinct": 22,
+     "null_fraction": 0.0,
+     "samples": [
+      "2023-01-25",
+      "2023-02-26",
+      "2024-03-17",
+      "2024-04-05",
+      "2024-05-04"
+     ],
+     "range": [
+      "2023-01-25",
+      "9999-12-31"
+     ]
+    },
+    {
+     "name": "is_current",
+     "type": "bigint",
+     "description": "1 for the assignment that applies today.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 114,
+      "0": 21
+     },
+     "samples": [
+      "1",
+      "0"
+     ],
+     "official_meaning": [
+      "current version: The row of members or branches with is_current = 1. Older versions stay for history and are never counted as extra members or branches.",
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    }
+   ]
+  },
+  "branches": {
+   "description": "Branches of the credit union. One row per version; 3 branches were renamed (use is_current = 1).",
+   "row_count": 15,
+   "columns": [
+    {
+     "name": "branch_id",
+     "type": "bigint",
+     "description": "Branch identifier; the same across versions.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "2": 2,
+      "5": 2,
+      "9": 2,
+      "1": 1,
+      "3": 1,
+      "4": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1
+     },
+     "samples": [
+      "2",
+      "5",
+      "9",
+      "1",
+      "3"
+     ],
+     "key": "business key: one row per version, unique where is_current = 1",
+     "official_meaning": [
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    },
+    {
+     "name": "branch_version",
+     "type": "bigint",
+     "description": "Version of the branch row.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 12,
+      "2": 3
+     },
+     "samples": [
+      "1",
+      "2"
+     ]
+    },
+    {
+     "name": "branch_name",
+     "type": "string",
+     "description": "Name of the branch.",
+     "description_source": "dictionary",
+     "distinct": 15,
+     "null_fraction": 0.0,
+     "samples": [
+      "Eastport",
+      "Eastport Main",
+      "Fairmont",
+      "Fairmont Main",
+      "Harborview"
+     ]
+    },
+    {
+     "name": "region",
+     "type": "string",
+     "description": "north, south, east or west.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "north": 5,
+      "south": 4,
+      "east": 3,
+      "west": 3
+     },
+     "samples": [
+      "north",
+      "south",
+      "east",
+      "west"
+     ]
+    },
+    {
+     "name": "city",
+     "type": "string",
+     "description": "City of the branch.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "Ironvale": 2,
+      "Elstow": 2,
+      "Brennick": 2,
+      "Farrowby": 1,
+      "Ashford": 1,
+      "Dunmere": 1,
+      "Hollin": 1,
+      "Lowmere": 1,
+      "Garrick Bay": 1,
+      "Kestrel Point": 1,
+      "Colvern": 1,
+      "Marsden": 1
+     },
+     "samples": [
+      "Ironvale",
+      "Elstow",
+      "Brennick",
+      "Farrowby",
+      "Ashford"
+     ]
+    },
+    {
+     "name": "opened_date",
+     "type": "date",
+     "description": "Day the branch opened.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "1972-02-12": 2,
+      "1971-01-07": 2,
+      "1964-03-16": 2,
+      "1985-09-22": 1,
+      "1990-08-21": 1,
+      "2004-04-15": 1,
+      "1963-04-28": 1,
+      "1997-02-22": 1,
+      "2016-04-14": 1,
+      "2002-01-07": 1,
+      "2007-03-27": 1,
+      "1989-06-07": 1
+     },
+     "samples": [
+      "1972-02-12",
+      "1971-01-07",
+      "1964-03-16",
+      "1985-09-22",
+      "1990-08-21"
+     ]
+    },
+    {
+     "name": "is_open",
+     "type": "bigint",
+     "description": "1 if the branch is open.",
+     "description_source": "inferred",
+     "distinct": 1,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 15
+     },
+     "samples": [
+      "1"
+     ]
+    },
+    {
+     "name": "valid_from",
+     "type": "date",
+     "description": "First day this version applies.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1900-01-01": 12,
+      "2025-07-01": 3
+     },
+     "samples": [
+      "1900-01-01",
+      "2025-07-01"
+     ]
+    },
+    {
+     "name": "valid_to",
+     "type": "date",
+     "description": "Last day this version applies.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "9999-12-31": 12,
+      "2025-06-30": 3
+     },
+     "samples": [
+      "9999-12-31",
+      "2025-06-30"
+     ]
+    },
+    {
+     "name": "is_current",
+     "type": "bigint",
+     "description": "1 for the latest version.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 12,
+      "0": 3
+     },
+     "samples": [
+      "1",
+      "0"
+     ],
+     "official_meaning": [
+      "current version: The row of members or branches with is_current = 1. Older versions stay for history and are never counted as extra members or branches.",
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    }
+   ]
+  },
+  "dim_date": {
+   "description": "Calendar with the fiscal calendar (fiscal year starts 1 April, named by the year it ends in).",
+   "row_count": 8400,
+   "columns": [
+    {
+     "name": "date_key",
+     "type": "bigint",
+     "description": "Date as yyyymmdd.",
+     "description_source": "dictionary",
+     "distinct": 8400,
+     "null_fraction": 0.0,
+     "samples": [
+      "20050101",
+      "20050102",
+      "20050103",
+      "20050104",
+      "20050105"
+     ],
+     "range": [
+      "20050101",
+      "20271231"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "date",
+     "type": "date",
+     "description": "Calendar date (ISO text).",
+     "description_source": "dictionary",
+     "distinct": 8400,
+     "null_fraction": 0.0,
+     "samples": [
+      "2005-01-01",
+      "2005-01-02",
+      "2005-01-03",
+      "2005-01-04",
+      "2005-01-05"
+     ],
+     "range": [
+      "2005-01-01",
+      "2027-12-31"
+     ],
+     "official_meaning": [
+      "last fiscal quarter: The most recent complete fiscal quarter before the as-of date. Fiscal year to date runs from the start of the fiscal year to the as-of date.",
+      "as-of date: 2026-11-01. Questions in the present tense refer to this date.",
+      "amounts: Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+     ]
+    },
+    {
+     "name": "year",
+     "type": "bigint",
+     "description": "Calendar year.",
+     "description_source": "dictionary",
+     "distinct": 23,
+     "null_fraction": 0.0,
+     "samples": [
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009"
+     ],
+     "range": [
+      "2005",
+      "2027"
+     ],
+     "official_meaning": [
+      "fiscal year: 1 April to 31 March, named by the calendar year in which it ends. FY2027 runs from 1 April 2026 to 31 March 2027.",
+      "last fiscal quarter: The most recent complete fiscal quarter before the as-of date. Fiscal year to date runs from the start of the fiscal year to the as-of date."
+     ]
+    },
+    {
+     "name": "month",
+     "type": "bigint",
+     "description": "Calendar month 1 to 12.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 713,
+      "3": 713,
+      "5": 713,
+      "7": 713,
+      "8": 713,
+      "10": 713,
+      "12": 713,
+      "4": 690,
+      "6": 690,
+      "9": 690,
+      "11": 690,
+      "2": 649
+     },
+     "samples": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "8"
+     ]
+    },
+    {
+     "name": "month_name",
+     "type": "string",
+     "description": "Name of the month.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "July": 713,
+      "January": 713,
+      "May": 713,
+      "March": 713,
+      "December": 713,
+      "October": 713,
+      "August": 713,
+      "April": 690,
+      "November": 690,
+      "September": 690,
+      "June": 690,
+      "February": 649
+     },
+     "samples": [
+      "July",
+      "January",
+      "May",
+      "March",
+      "December"
+     ]
+    },
+    {
+     "name": "day_of_week",
+     "type": "bigint",
+     "description": "1 Monday to 7 Sunday.",
+     "description_source": "dictionary",
+     "distinct": 7,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 1200,
+      "2": 1200,
+      "3": 1200,
+      "4": 1200,
+      "5": 1200,
+      "6": 1200,
+      "7": 1200
+     },
+     "samples": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "name": "is_weekend",
+     "type": "bigint",
+     "description": "1 for Saturday and Sunday.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "0": 6000,
+      "1": 2400
+     },
+     "samples": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "name": "quarter",
+     "type": "bigint",
+     "description": "Calendar quarter 1 to 4.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "3": 2116,
+      "4": 2116,
+      "2": 2093,
+      "1": 2075
+     },
+     "samples": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "official_meaning": [
+      "fiscal quarter: Q1 April to June, Q2 July to September, Q3 October to December, Q4 January to March. Unless a question says calendar, a quarter means a fiscal quarter.",
+      "last fiscal quarter: The most recent complete fiscal quarter before the as-of date. Fiscal year to date runs from the start of the fiscal year to the as-of date."
+     ]
+    },
+    {
+     "name": "fiscal_year",
+     "type": "bigint",
+     "description": "Fiscal year.",
+     "description_source": "dictionary",
+     "distinct": 24,
+     "null_fraction": 0.0,
+     "samples": [
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009"
+     ],
+     "range": [
+      "2005",
+      "2028"
+     ]
+    },
+    {
+     "name": "fiscal_quarter",
+     "type": "bigint",
+     "description": "Fiscal quarter 1 to 4.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "2": 2116,
+      "3": 2116,
+      "1": 2093,
+      "4": 2075
+     },
+     "samples": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ]
+    },
+    {
+     "name": "fiscal_month_no",
+     "type": "bigint",
+     "description": "Month of the fiscal year, 1 to 12.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "2": 713,
+      "4": 713,
+      "5": 713,
+      "7": 713,
+      "9": 713,
+      "10": 713,
+      "12": 713,
+      "1": 690,
+      "3": 690,
+      "6": 690,
+      "8": 690,
+      "11": 649
+     },
+     "samples": [
+      "2",
+      "4",
+      "5",
+      "7",
+      "9"
+     ]
+    }
+   ]
+  },
+  "fx_rates": {
+   "description": "Daily USD to CAD rates. rate = CAD per 1 USD.",
+   "row_count": 1036,
+   "columns": [
+    {
+     "name": "rate_date",
+     "type": "date",
+     "description": "Day the rate applies.",
+     "description_source": "dictionary",
+     "distinct": 1036,
+     "null_fraction": 0.0,
+     "samples": [
+      "2024-01-01",
+      "2024-01-02",
+      "2024-01-03",
+      "2024-01-04",
+      "2024-01-05"
+     ],
+     "range": [
+      "2024-01-01",
+      "2026-11-01"
+     ]
+    },
+    {
+     "name": "from_currency",
+     "type": "string",
+     "description": "Always USD.",
+     "description_source": "dictionary",
+     "distinct": 1,
+     "null_fraction": 0.0,
+     "values": {
+      "USD": 1036
+     },
+     "samples": [
+      "USD"
+     ]
+    },
+    {
+     "name": "to_currency",
+     "type": "string",
+     "description": "Currency converted to; always CAD.",
+     "description_source": "inferred",
+     "distinct": 1,
+     "null_fraction": 0.0,
+     "values": {
+      "CAD": 1036
+     },
+     "samples": [
+      "CAD"
+     ]
+    },
+    {
+     "name": "rate",
+     "type": "decimal(20,8)",
+     "description": "CAD per one USD.",
+     "description_source": "dictionary",
+     "distinct": 674,
+     "null_fraction": 0.0,
+     "samples": [
+      "1.3382",
+      "1.3394",
+      "1.3395",
+      "1.3404",
+      "1.3412"
+     ],
+     "official_meaning": [
+      "amounts: Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+     ]
+    }
+   ]
+  },
+  "loans": {
+   "description": "Loans with their status and principal in minor units.",
+   "row_count": 1800,
+   "columns": [
+    {
+     "name": "loan_id",
+     "type": "string",
+     "description": "Loan identifier (L00001).",
+     "description_source": "dictionary",
+     "distinct": 1800,
+     "null_fraction": 0.0,
+     "samples": [
+      "L00001",
+      "L00002",
+      "L00003",
+      "L00004",
+      "L00005"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "member_key",
+     "type": "string",
+     "description": "Borrower.",
+     "description_source": "dictionary",
+     "distinct": 1438,
+     "null_fraction": 0.0,
+     "samples": [
+      "M00004",
+      "M00008",
+      "M00010",
+      "M00015",
+      "M00017"
+     ],
+     "key": "foreign -> members.member_key"
+    },
+    {
+     "name": "branch_id",
+     "type": "bigint",
+     "description": "Branch that manages the loan.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 208,
+      "3": 200,
+      "2": 185,
+      "5": 176,
+      "4": 164,
+      "6": 150,
+      "7": 140,
+      "9": 125,
+      "10": 123,
+      "8": 121,
+      "11": 111,
+      "12": 97
+     },
+     "samples": [
+      "1",
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "key": "foreign -> branches.branch_id",
+     "official_meaning": [
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    },
+    {
+     "name": "product_id",
+     "type": "bigint",
+     "description": "Loan product; refers to products.product_id.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "11": 464,
+      "14": 462,
+      "12": 445,
+      "13": 429
+     },
+     "samples": [
+      "11",
+      "14",
+      "12",
+      "13"
+     ],
+     "key": "foreign -> products.product_id"
+    },
+    {
+     "name": "principal_cents",
+     "type": "bigint",
+     "description": "Amount in minor units (cents) in the currency of the row. Divide by 100; convert USD with fx_rates.",
+     "description_source": "inferred",
+     "distinct": 1800,
+     "null_fraction": 0.0,
+     "samples": [
+      "205952",
+      "210414",
+      "210773",
+      "219834",
+      "219917"
+     ],
+     "range": [
+      "205952",
+      "69823009"
+     ]
+    },
+    {
+     "name": "interest_rate_pct",
+     "type": "decimal(20,8)",
+     "description": "Annual interest rate in percent.",
+     "description_source": "dictionary",
+     "distinct": 750,
+     "null_fraction": 0.0,
+     "samples": [
+      "3.2",
+      "3.21",
+      "3.22",
+      "3.23",
+      "3.24"
+     ]
+    },
+    {
+     "name": "start_date",
+     "type": "date",
+     "description": "Day the loan started.",
+     "description_source": "dictionary",
+     "distinct": 1392,
+     "null_fraction": 0.0,
+     "samples": [
+      "2018-01-01",
+      "2018-01-03",
+      "2018-01-04",
+      "2018-01-05",
+      "2018-01-09"
+     ],
+     "range": [
+      "2018-01-01",
+      "2026-10-14"
+     ]
+    },
+    {
+     "name": "term_months",
+     "type": "bigint",
+     "description": "Term in months.",
+     "description_source": "dictionary",
+     "distinct": 7,
+     "null_fraction": 0.0,
+     "values": {
+      "300": 289,
+      "36": 260,
+      "48": 258,
+      "60": 255,
+      "120": 249,
+      "12": 246,
+      "24": 243
+     },
+     "samples": [
+      "300",
+      "36",
+      "48",
+      "60",
+      "120"
+     ]
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "description": "current, arrears, paid_off or written_off.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "current": 1279,
+      "paid_off": 325,
+      "arrears": 144,
+      "written_off": 52
+     },
+     "samples": [
+      "current",
+      "paid_off",
+      "arrears",
+      "written_off"
+     ],
+     "official_meaning": [
+      "active loan: A loan with status current or arrears.",
+      "arrears: A loan that is more than 30 days past due (status arrears)."
+     ]
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "description": "Currency of the row: CAD or USD.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "CAD": 1747,
+      "USD": 53
+     },
+     "samples": [
+      "CAD",
+      "USD"
+     ],
+     "official_meaning": [
+      "amounts: Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+     ]
+    },
+    {
+     "name": "days_past_due",
+     "type": "bigint",
+     "description": "Days past due at the as-of date.",
+     "description_source": "dictionary",
+     "distinct": 91,
+     "null_fraction": 0.0,
+     "samples": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "range": [
+      "0",
+      "120"
+     ]
+    }
+   ]
+  },
+  "members": {
+   "description": "Members (never 'customers'). One row per version (is_current = 1 is the current one); soft deletes in is_deleted.",
+   "row_count": 4828,
+   "columns": [
+    {
+     "name": "member_key",
+     "type": "string",
+     "description": "Member identifier, stable over time (M00001). One member has one row per version.",
+     "description_source": "dictionary",
+     "distinct": 4000,
+     "null_fraction": 0.0,
+     "samples": [
+      "M00001",
+      "M00002",
+      "M00003",
+      "M00004",
+      "M00005"
+     ],
+     "key": "business key: one row per version, unique where is_current = 1"
+    },
+    {
+     "name": "full_name",
+     "type": "string",
+     "description": "Member's full name. Personal data.",
+     "description_source": "dictionary",
+     "distinct": 838,
+     "null_fraction": 0.0,
+     "samples": [
+      "Aaliyah Abbasi",
+      "Aaliyah Beaulieu",
+      "Aaliyah Bergstrom",
+      "Aaliyah Brennan",
+      "Aaliyah Chowdhury"
+     ]
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "description": "E-mail address. Personal data.",
+     "description_source": "inferred",
+     "distinct": 3910,
+     "null_fraction": 0.0,
+     "samples": [
+      "aaliyah.abbasi50@mail.example",
+      "aaliyah.abbasi61@mail.example",
+      "aaliyah.beaulieu21@mail.example",
+      "aaliyah.beaulieu46@mail.example",
+      "aaliyah.beaulieu50@mail.example"
+     ]
+    },
+    {
+     "name": "phone",
+     "type": "string",
+     "description": "Telephone number. Personal data.",
+     "description_source": "dictionary",
+     "distinct": 3999,
+     "null_fraction": 0.0,
+     "samples": [
+      "416-200-7474",
+      "416-200-9500",
+      "416-201-3474",
+      "416-202-1954",
+      "416-202-5128"
+     ]
+    },
+    {
+     "name": "date_of_birth",
+     "type": "date",
+     "description": "Date of birth. Personal data.",
+     "description_source": "dictionary",
+     "distinct": 3680,
+     "null_fraction": 0.0,
+     "samples": [
+      "1940-01-23",
+      "1940-02-08",
+      "1940-02-10",
+      "1940-02-16",
+      "1940-02-18"
+     ]
+    },
+    {
+     "name": "joined_date",
+     "type": "date",
+     "description": "Date the person became a member.",
+     "description_source": "dictionary",
+     "distinct": 2896,
+     "null_fraction": 0.0,
+     "samples": [
+      "2005-01-04",
+      "2005-01-07",
+      "2005-01-17",
+      "2005-01-18",
+      "2005-01-21"
+     ],
+     "range": [
+      "2005-01-04",
+      "2026-10-13"
+     ]
+    },
+    {
+     "name": "home_branch_id",
+     "type": "bigint",
+     "description": "Member's home branch; refers to branches.branch_id.",
+     "description_source": "inferred",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 563,
+      "2": 511,
+      "3": 502,
+      "5": 447,
+      "4": 440,
+      "6": 393,
+      "7": 384,
+      "8": 384,
+      "9": 337,
+      "10": 314,
+      "11": 302,
+      "12": 251
+     },
+     "samples": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "key": "foreign -> branches.branch_id"
+    },
+    {
+     "name": "member_status",
+     "type": "string",
+     "description": "active, inactive or closed.",
+     "description_source": "dictionary",
+     "distinct": 3,
+     "null_fraction": 0.0,
+     "values": {
+      "active": 3339,
+      "dormant": 1018,
+      "closed": 471
+     },
+     "samples": [
+      "active",
+      "dormant",
+      "closed"
+     ],
+     "official_meaning": [
+      "active / dormant / closed member: member_status on the current version of the member."
+     ],
+     "conflicts": [
+      "dictionary lists ['active', 'closed', 'inactive']; data holds ['active', 'closed', 'dormant']"
+     ]
+    },
+    {
+     "name": "is_deleted",
+     "type": "bigint",
+     "description": "Archive flag. Archived members are still members and count in every total.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "0": 4597,
+      "1": 231
+     },
+     "samples": [
+      "0",
+      "1"
+     ],
+     "official_meaning": [
+      "deleted: is_deleted = 1: the row was removed in the source system. Leave it out of every figure, including the transactions of a deleted account."
+     ],
+     "conflicts": [
+      "dictionary says deleted rows still count; glossary and metrics.yaml say leave them out (they win)"
+     ]
+    },
+    {
+     "name": "member_version",
+     "type": "bigint",
+     "description": "Version number of the row; changes when status or home branch changes.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 4000,
+      "2": 828
+     },
+     "samples": [
+      "1",
+      "2"
+     ]
+    },
+    {
+     "name": "valid_from",
+     "type": "date",
+     "description": "First day this version applies.",
+     "description_source": "dictionary",
+     "distinct": 3205,
+     "null_fraction": 0.0,
+     "samples": [
+      "2005-01-04",
+      "2005-01-07",
+      "2005-01-17",
+      "2005-01-18",
+      "2005-01-21"
+     ],
+     "range": [
+      "2005-01-04",
+      "2026-10-13"
+     ]
+    },
+    {
+     "name": "valid_to",
+     "type": "date",
+     "description": "Last day this version applies (9999-12-31 while current).",
+     "description_source": "inferred",
+     "distinct": 707,
+     "null_fraction": 0.0,
+     "samples": [
+      "2006-08-08",
+      "2006-09-30",
+      "2006-10-13",
+      "2007-04-03",
+      "2007-05-04"
+     ],
+     "range": [
+      "2006-08-08",
+      "9999-12-31"
+     ]
+    },
+    {
+     "name": "is_current",
+     "type": "bigint",
+     "description": "1 for the latest version of the member.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 4000,
+      "0": 828
+     },
+     "samples": [
+      "1",
+      "0"
+     ],
+     "official_meaning": [
+      "current version: The row of members or branches with is_current = 1. Older versions stay for history and are never counted as extra members or branches.",
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    }
+   ]
+  },
+  "products": {
+   "description": "Deposit and loan products.",
+   "row_count": 14,
+   "columns": [
+    {
+     "name": "product_id",
+     "type": "bigint",
+     "description": "Product identifier.",
+     "description_source": "dictionary",
+     "distinct": 14,
+     "null_fraction": 0.0,
+     "samples": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "range": [
+      "1",
+      "14"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "product_name",
+     "type": "string",
+     "description": "Product name.",
+     "description_source": "dictionary",
+     "distinct": 14,
+     "null_fraction": 0.0,
+     "samples": [
+      "Auto Loan",
+      "Chequing Plus",
+      "Everyday Chequing",
+      "GIC 1 Year",
+      "GIC 5 Year"
+     ]
+    },
+    {
+     "name": "product_type",
+     "type": "string",
+     "description": "chequing, savings, investment, credit or mortgage.",
+     "description_source": "dictionary",
+     "distinct": 5,
+     "null_fraction": 0.0,
+     "values": {
+      "investment": 4,
+      "credit": 3,
+      "savings": 3,
+      "chequing": 3,
+      "mortgage": 1
+     },
+     "samples": [
+      "investment",
+      "credit",
+      "savings",
+      "chequing",
+      "mortgage"
+     ]
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "description": "Currency of the row: CAD or USD.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "CAD": 12,
+      "USD": 2
+     },
+     "samples": [
+      "CAD",
+      "USD"
+     ],
+     "official_meaning": [
+      "amounts: Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+     ]
+    },
+    {
+     "name": "is_loan",
+     "type": "bigint",
+     "description": "1 if the product is a loan product.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "0": 10,
+      "1": 4
+     },
+     "samples": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "name": "is_active",
+     "type": "bigint",
+     "description": "1 if the product is sold today.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 13,
+      "0": 1
+     },
+     "samples": [
+      "1",
+      "0"
+     ]
+    }
+   ]
+  },
+  "staff": {
+   "description": "Employees. Names and salary bands are restricted.",
+   "row_count": 114,
+   "columns": [
+    {
+     "name": "staff_id",
+     "type": "string",
+     "description": "Staff identifier (S001).",
+     "description_source": "dictionary",
+     "distinct": 114,
+     "null_fraction": 0.0,
+     "samples": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "staff_name",
+     "type": "string",
+     "description": "Name of the employee. Personal data.",
+     "description_source": "dictionary",
+     "distinct": 105,
+     "null_fraction": 0.0,
+     "samples": [
+      "Aaliyah Brennan",
+      "Aaliyah Duarte",
+      "Aaliyah Haddad",
+      "Aaliyah Hartley",
+      "Aaliyah Kaplan"
+     ]
+    },
+    {
+     "name": "staff_role",
+     "type": "string",
+     "description": "teller, advisor, manager, analyst or compliance_officer.",
+     "description_source": "dictionary",
+     "distinct": 5,
+     "null_fraction": 0.0,
+     "values": {
+      "teller": 46,
+      "advisor": 42,
+      "manager": 12,
+      "analyst": 8,
+      "compliance_officer": 6
+     },
+     "samples": [
+      "teller",
+      "advisor",
+      "manager",
+      "analyst",
+      "compliance_officer"
+     ]
+    },
+    {
+     "name": "hired_date",
+     "type": "date",
+     "description": "Date of hire.",
+     "description_source": "dictionary",
+     "distinct": 111,
+     "null_fraction": 0.0,
+     "samples": [
+      "2008-02-23",
+      "2008-03-28",
+      "2008-05-08",
+      "2008-05-28",
+      "2008-07-01"
+     ],
+     "range": [
+      "2008-02-23",
+      "2026-06-29"
+     ]
+    },
+    {
+     "name": "salary_band",
+     "type": "string",
+     "description": "Salary band A to E. Restricted.",
+     "description_source": "dictionary",
+     "distinct": 5,
+     "null_fraction": 0.0,
+     "values": {
+      "D": 28,
+      "A": 24,
+      "B": 23,
+      "C": 23,
+      "E": 16
+     },
+     "samples": [
+      "D",
+      "A",
+      "B",
+      "C",
+      "E"
+     ]
+    },
+    {
+     "name": "is_active",
+     "type": "bigint",
+     "description": "1 if active today.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 109,
+      "0": 5
+     },
+     "samples": [
+      "1",
+      "0"
+     ]
+    }
+   ]
+  },
+  "transactions": {
+   "description": "Account transactions in minor units. Repeated rows removed; reversed rows flagged by is_reversed.",
+   "row_count": 119490,
+   "columns": [
+    {
+     "name": "txn_id",
+     "type": "string",
+     "description": "Transaction identifier (T00000001).",
+     "description_source": "dictionary",
+     "distinct": 119490,
+     "null_fraction": 0.0,
+     "samples": [
+      "T00000001",
+      "T00000002",
+      "T00000003",
+      "T00000004",
+      "T00000005"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "account_id",
+     "type": "string",
+     "description": "Account the transaction belongs to.",
+     "description_source": "dictionary",
+     "distinct": 5893,
+     "null_fraction": 0.0,
+     "samples": [
+      "A000001",
+      "A000002",
+      "A000003",
+      "A000004",
+      "A000005"
+     ],
+     "key": "foreign -> accounts.account_id"
+    },
+    {
+     "name": "txn_date",
+     "type": "date",
+     "description": "Posting date.",
+     "description_source": "dictionary",
+     "distinct": 944,
+     "null_fraction": 0.0,
+     "samples": [
+      "2024-04-01",
+      "2024-04-02",
+      "2024-04-03",
+      "2024-04-04",
+      "2024-04-05"
+     ],
+     "range": [
+      "2024-04-01",
+      "2026-10-31"
+     ]
+    },
+    {
+     "name": "txn_type",
+     "type": "string",
+     "description": "deposit, withdrawal, fee or interest.",
+     "description_source": "dictionary",
+     "distinct": 6,
+     "null_fraction": 0.0,
+     "values": {
+      "deposit": 40543,
+      "withdrawal": 35707,
+      "payment": 16755,
+      "transfer": 11902,
+      "fee": 7391,
+      "interest": 7192
+     },
+     "samples": [
+      "deposit",
+      "withdrawal",
+      "payment",
+      "transfer",
+      "fee"
+     ],
+     "conflicts": [
+      "dictionary lists ['deposit', 'fee', 'interest', 'withdrawal']; data holds ['deposit', 'fee', 'interest', 'payment', 'transfer', 'withdrawal']"
+     ]
+    },
+    {
+     "name": "amount_cents",
+     "type": "bigint",
+     "description": "Amount in minor units (cents), always positive, in the currency of the row.",
+     "description_source": "dictionary",
+     "distinct": 85221,
+     "null_fraction": 0.0,
+     "samples": [
+      "101",
+      "102",
+      "104",
+      "106",
+      "107"
+     ],
+     "range": [
+      "101",
+      "6532005"
+     ]
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "description": "Currency of the row: CAD or USD.",
+     "description_source": "inferred",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "CAD": 107812,
+      "USD": 11678
+     },
+     "samples": [
+      "CAD",
+      "USD"
+     ],
+     "official_meaning": [
+      "amounts: Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+     ]
+    },
+    {
+     "name": "channel",
+     "type": "string",
+     "description": "branch, online, atm or mobile.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "online": 40544,
+      "mobile": 35659,
+      "branch": 24123,
+      "atm": 19164
+     },
+     "samples": [
+      "online",
+      "mobile",
+      "branch",
+      "atm"
+     ]
+    },
+    {
+     "name": "is_reversed",
+     "type": "bigint",
+     "description": "1 if the transaction was cancelled afterwards.",
+     "description_source": "dictionary",
+     "distinct": 2,
+     "null_fraction": 0.0,
+     "values": {
+      "0": 117638,
+      "1": 1852
+     },
+     "samples": [
+      "0",
+      "1"
+     ],
+     "official_meaning": [
+      "reversed transaction: is_reversed = 1: cancelled afterwards. Leave it out of counts and totals."
+     ]
+    }
+   ]
+  },
+  "advisor_notes": {
+   "description": "Advisor notes with free text. Text contains personal data: compliance only.",
+   "row_count": 5100,
+   "columns": [
+    {
+     "name": "note_id",
+     "type": "string",
+     "description": "Note identifier.",
+     "description_source": "dictionary",
+     "distinct": 5100,
+     "null_fraction": 0.0,
+     "samples": [
+      "n00001",
+      "n00002",
+      "n00003",
+      "n00004",
+      "n00005"
+     ],
+     "key": "primary"
+    },
+    {
+     "name": "member_key",
+     "type": "string",
+     "description": "Member the note is about.",
+     "description_source": "dictionary",
+     "distinct": 2598,
+     "null_fraction": 0.0,
+     "samples": [
+      "M00001",
+      "M00003",
+      "M00004",
+      "M00005",
+      "M00007"
+     ],
+     "key": "foreign -> members.member_key"
+    },
+    {
+     "name": "branch_id",
+     "type": "bigint",
+     "description": "Branch of the author.",
+     "description_source": "dictionary",
+     "distinct": 12,
+     "null_fraction": 0.0,
+     "values": {
+      "1": 581,
+      "2": 543,
+      "3": 540,
+      "5": 455,
+      "8": 444,
+      "4": 441,
+      "6": 409,
+      "7": 391,
+      "9": 383,
+      "10": 333,
+      "11": 316,
+      "12": 264
+     },
+     "samples": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "8"
+     ],
+     "key": "foreign -> branches.branch_id",
+     "official_meaning": [
+      "branch rename: Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+     ]
+    },
+    {
+     "name": "note_date",
+     "type": "date",
+     "description": "Day of the note.",
+     "description_source": "dictionary",
+     "distinct": 940,
+     "null_fraction": 0.0,
+     "samples": [
+      "2024-04-01",
+      "2024-04-02",
+      "2024-04-03",
+      "2024-04-04",
+      "2024-04-05"
+     ],
+     "range": [
+      "2024-04-01",
+      "2026-10-31"
+     ]
+    },
+    {
+     "name": "channel",
+     "type": "string",
+     "description": "phone, branch, chat or email.",
+     "description_source": "dictionary",
+     "distinct": 4,
+     "null_fraction": 0.0,
+     "values": {
+      "phone": 2060,
+      "branch": 1369,
+      "chat": 879,
+      "email": 792
+     },
+     "samples": [
+      "phone",
+      "branch",
+      "chat",
+      "email"
+     ]
+    },
+    {
+     "name": "author_role",
+     "type": "string",
+     "description": "advisor, teller or manager.",
+     "description_source": "dictionary",
+     "distinct": 3,
+     "null_fraction": 0.0,
+     "values": {
+      "advisor": 3584,
+      "teller": 1008,
+      "manager": 508
+     },
+     "samples": [
+      "advisor",
+      "teller",
+      "manager"
+     ]
+    },
+    {
+     "name": "note_text",
+     "type": "string",
+     "description": "Free text written by staff. Contains personal data.",
+     "description_source": "dictionary",
+     "distinct": 4532,
+     "null_fraction": 0.0,
+     "samples": [
+      "ATM fee reversed as a courtesy, member said thanks to the team. Document saved to the file.",
+      "ATM fee reversed as a courtesy, member thanked the team. Member's hardship ended last year and payments are normal. Explained how a GIC ladder works and sent the rate sheet.",
+      "Aaliyah Hartley visited the branch. mbr praised the teller who helped with the acct transfer. Document saved to the file.",
+      "Aaliyah Kowalski visited the branch. Updated the member's address & phone number on request.",
+      "Aaliyah Lindqvist visited the branch. Fraud team recovered the funds & the mbr is reassured & grateful."
+     ]
+    }
+   ]
+  },
+  "note_insights": {
+   "description": "One row per distinct advisor note: sentiment, topic and four 0/1 signals. No text.",
+   "row_count": 0,
+   "status": "not built yet",
+   "columns": [
+    {
+     "name": "note_id",
+     "type": "string",
+     "description": "Identifier.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "member_key",
+     "type": "string",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "branch_id",
+     "type": "bigint",
+     "description": "Identifier.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "note_date",
+     "type": "date",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "channel",
+     "type": "string",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "sentiment",
+     "type": "string",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "fee_dispute",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "fraud_concern",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "financial_hardship",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "attrition_risk",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "topic",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "topic_name",
+     "type": "string",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    }
+   ]
+  },
+  "topic_terms": {
+   "description": "Top terms of each discovered note topic.",
+   "row_count": 0,
+   "status": "not built yet",
+   "columns": [
+    {
+     "name": "topic",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "topic_name",
+     "type": "string",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "term_rank",
+     "type": "bigint",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "term",
+     "type": "string",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    },
+    {
+     "name": "weight",
+     "type": "double",
+     "description": "No description in the data dictionary; see sample values.",
+     "description_source": "inferred"
+    }
+   ]
+  }
+ }
+}

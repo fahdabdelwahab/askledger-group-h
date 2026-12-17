@@ -1,0 +1,460 @@
+{
+ "metric_file_version": "7124f22bac30",
+ "as_of": "2026-11-01",
+ "reporting_currency": "CAD",
+ "fiscal_year_starts": "04-01",
+ "common_rules": [
+  "Rows with is_deleted = 1 are left out, and so are the transactions of a deleted account.",
+  "Rows with is_current = 0 are older versions; use the current version of members and branches.",
+  "A transaction with is_reversed = 1 is left out. A transaction that appears twice with identical values counts once.",
+  "A rate is a fraction between 0 and 1."
+ ],
+ "metrics": {
+  "active_member_rate": {
+   "name": "active_member_rate",
+   "description": "Share of current members with at least one transaction in the 90 days up to the as-of date.",
+   "unit": "fraction",
+   "grain": "point in time (as-of date)",
+   "rules": [
+    "Members: current version (is_current = 1), is_deleted = 0, member_status <> 'closed'.",
+    "A member is active if any of their accounts (is_deleted = 0) has a transaction (is_reversed = 0) on or after 2026-08-03.",
+    "Rate = active members / all members in scope. A fraction between 0 and 1. By branch means the member's home branch."
+   ],
+   "synonyms": [
+    "active member rate",
+    "active members",
+    "activity rate",
+    "engaged members",
+    "rate",
+    "share of members active"
+   ],
+   "tables": [
+    "accounts",
+    "members",
+    "transactions"
+   ],
+   "columns": [
+    "is_current",
+    "is_deleted",
+    "is_reversed",
+    "member_status"
+   ],
+   "required_filters": [
+    "is_current = 1",
+    "is_deleted = 0",
+    "is_reversed = 0",
+    "member_status <> 'closed'"
+   ],
+   "date_thresholds": [
+    {
+     "cue": "on or after",
+     "date": "2026-08-03"
+    }
+   ]
+  },
+  "total_deposits_cad": {
+   "name": "total_deposits_cad",
+   "description": "Sum of deposit transactions in CAD for a period.",
+   "unit": "CAD",
+   "grain": "period",
+   "rules": [
+    "txn_type = 'deposit', is_reversed = 0, repeated rows of the same txn_id counted once, accounts with is_deleted = 0 only.",
+    "amount_cents / 100, USD rows converted at the USD to CAD rate of the transaction date (fx_rates). Do not round before summing.",
+    "By branch means the branch of the account (current version of the branch)."
+   ],
+   "synonyms": [
+    "deposit volume",
+    "deposits",
+    "inflows",
+    "money deposited",
+    "total deposits"
+   ],
+   "tables": [
+    "accounts",
+    "fx_rates",
+    "transactions"
+   ],
+   "columns": [
+    "amount_cents",
+    "date",
+    "is_deleted",
+    "is_reversed",
+    "rate",
+    "txn_id",
+    "txn_type"
+   ],
+   "required_filters": [
+    "is_deleted = 0",
+    "is_reversed = 0",
+    "txn_type = 'deposit'"
+   ],
+   "date_thresholds": []
+  },
+  "total_withdrawals_cad": {
+   "name": "total_withdrawals_cad",
+   "description": "Sum of withdrawal transactions in CAD for a period.",
+   "unit": "CAD",
+   "grain": "period",
+   "rules": [
+    "txn_type = 'withdrawal'; every other rule as total_deposits_cad. Payments and transfers are not withdrawals."
+   ],
+   "synonyms": [
+    "money withdrawn",
+    "outflows",
+    "total withdrawals",
+    "withdrawals"
+   ],
+   "tables": [
+    "transactions"
+   ],
+   "columns": [
+    "txn_type"
+   ],
+   "required_filters": [
+    "txn_type = 'withdrawal'"
+   ],
+   "date_thresholds": []
+  },
+  "net_flow_cad": {
+   "name": "net_flow_cad",
+   "description": "Deposits minus withdrawals in CAD for a period.",
+   "unit": "CAD",
+   "grain": "period",
+   "rules": [
+    "total_deposits_cad - total_withdrawals_cad, same rules and the same conversion."
+   ],
+   "synonyms": [
+    "deposits minus withdrawals",
+    "flow",
+    "net deposits",
+    "net flow",
+    "net inflow"
+   ],
+   "tables": [],
+   "columns": [],
+   "required_filters": [],
+   "date_thresholds": []
+  },
+  "avg_balance_cad": {
+   "name": "avg_balance_cad",
+   "description": "Average balance of open accounts in CAD on the as-of date.",
+   "unit": "CAD",
+   "grain": "point in time (as-of date)",
+   "rules": [
+    "Accounts with status = 'open' and is_deleted = 0. balance_cents / 100; USD accounts converted at the rate of the as-of date."
+   ],
+   "synonyms": [
+    "average balance",
+    "avg balance",
+    "balance",
+    "mean balance",
+    "typical balance"
+   ],
+   "tables": [
+    "accounts"
+   ],
+   "columns": [
+    "balance_cents",
+    "date",
+    "is_deleted",
+    "rate",
+    "status"
+   ],
+   "required_filters": [
+    "is_deleted = 0",
+    "status = 'open'"
+   ],
+   "date_thresholds": []
+  },
+  "fee_income_cad": {
+   "name": "fee_income_cad",
+   "description": "Sum of fee transactions in CAD for a period.",
+   "unit": "CAD",
+   "grain": "period",
+   "rules": [
+    "txn_type = 'fee'; every other rule as total_deposits_cad."
+   ],
+   "synonyms": [
+    "fee income",
+    "fee revenue",
+    "fees",
+    "fees charged",
+    "income"
+   ],
+   "tables": [
+    "transactions"
+   ],
+   "columns": [
+    "txn_type"
+   ],
+   "required_filters": [
+    "txn_type = 'fee'"
+   ],
+   "date_thresholds": []
+  },
+  "new_members": {
+   "name": "new_members",
+   "description": "Members who joined in a period.",
+   "unit": "count",
+   "grain": "period",
+   "rules": [
+    "Distinct member_key, current version, is_deleted = 0, joined_date inside the period. Closed members still count: they did join."
+   ],
+   "synonyms": [
+    "joiners",
+    "member growth",
+    "members",
+    "members joined",
+    "new members",
+    "sign-ups"
+   ],
+   "tables": [
+    "members"
+   ],
+   "columns": [
+    "is_deleted",
+    "joined_date",
+    "member_key"
+   ],
+   "required_filters": [
+    "is_deleted = 0"
+   ],
+   "date_thresholds": []
+  },
+  "account_closure_rate": {
+   "name": "account_closure_rate",
+   "description": "Accounts closed in a period as a share of the accounts that existed at its start.",
+   "unit": "fraction",
+   "grain": "period",
+   "rules": [
+    "Closed = closed_date inside the period. Existing at start = opened_date before the period start and not closed before it. is_deleted = 0 for both.",
+    "By branch means the branch of the account."
+   ],
+   "synonyms": [
+    "account closure rate",
+    "account closures",
+    "accounts closed share",
+    "churn of accounts",
+    "closure rate",
+    "rate"
+   ],
+   "tables": [
+    "accounts"
+   ],
+   "columns": [
+    "closed_date",
+    "is_deleted",
+    "opened_date"
+   ],
+   "required_filters": [
+    "is_deleted = 0"
+   ],
+   "date_thresholds": []
+  },
+  "loan_arrears_rate": {
+   "name": "loan_arrears_rate",
+   "description": "Share of live loans that are in arrears on the as-of date.",
+   "unit": "fraction",
+   "grain": "point in time (as-of date)",
+   "rules": [
+    "Loans with status 'current' or 'arrears'. Rate = arrears loans / live loans, by count. Paid off and written off loans are out of scope."
+   ],
+   "synonyms": [
+    "arrears rate",
+    "delinquency rate",
+    "loan arrears rate",
+    "loans in arrears share",
+    "past due rate",
+    "rate"
+   ],
+   "tables": [
+    "loans"
+   ],
+   "columns": [
+    "status"
+   ],
+   "required_filters": [
+    "status IN ('current', 'arrears')"
+   ],
+   "date_thresholds": []
+  },
+  "avg_loan_size_cad": {
+   "name": "avg_loan_size_cad",
+   "description": "Average original principal of loans in CAD.",
+   "unit": "CAD",
+   "grain": "point in time (as-of date)",
+   "rules": [
+    "Loans with status <> 'written_off'. principal_cents / 100; USD loans converted at the rate of the as-of date."
+   ],
+   "synonyms": [
+    "average loan size",
+    "average principal",
+    "avg loan size",
+    "mean loan",
+    "size"
+   ],
+   "tables": [
+    "loans"
+   ],
+   "columns": [
+    "date",
+    "principal_cents",
+    "rate",
+    "status"
+   ],
+   "required_filters": [
+    "status <> 'written_off'"
+   ],
+   "date_thresholds": []
+  },
+  "dormant_account_rate": {
+   "name": "dormant_account_rate",
+   "description": "Share of open accounts with no transaction in the 180 days up to the as-of date.",
+   "unit": "fraction",
+   "grain": "point in time (as-of date)",
+   "rules": [
+    "Accounts with status = 'open' and is_deleted = 0. No transaction (is_reversed = 0) on or after 2026-05-05. A fraction between 0 and 1."
+   ],
+   "synonyms": [
+    "dormancy rate",
+    "dormant account rate",
+    "dormant accounts",
+    "inactive accounts share",
+    "rate"
+   ],
+   "tables": [
+    "accounts",
+    "transactions"
+   ],
+   "columns": [
+    "is_deleted",
+    "is_reversed",
+    "status"
+   ],
+   "required_filters": [
+    "is_deleted = 0",
+    "is_reversed = 0",
+    "status = 'open'"
+   ],
+   "date_thresholds": [
+    {
+     "cue": "on or after",
+     "date": "2026-05-05"
+    }
+   ]
+  },
+  "cross_sell_ratio": {
+   "name": "cross_sell_ratio",
+   "description": "Average number of different deposit products held per member who holds any.",
+   "unit": "products per member",
+   "grain": "point in time (as-of date)",
+   "rules": [
+    "Open accounts (is_deleted = 0) of current members (is_deleted = 0); count distinct product_id per member; average over members with at least one.",
+    "By branch means the member's home branch."
+   ],
+   "synonyms": [
+    "cross sell ratio",
+    "cross-sell",
+    "product penetration",
+    "products per member",
+    "ratio"
+   ],
+   "tables": [
+    "accounts",
+    "members",
+    "products"
+   ],
+   "columns": [
+    "is_deleted",
+    "product_id"
+   ],
+   "required_filters": [
+    "is_deleted = 0"
+   ],
+   "date_thresholds": []
+  }
+ },
+ "glossary": [
+  {
+   "term": "member",
+   "meaning": "A person with a membership. The credit union says member, not customer."
+  },
+  {
+   "term": "active / dormant / closed member",
+   "meaning": "member_status on the current version of the member."
+  },
+  {
+   "term": "current version",
+   "meaning": "The row of members or branches with is_current = 1. Older versions stay for history and are never counted as extra members or branches."
+  },
+  {
+   "term": "deleted",
+   "meaning": "is_deleted = 1: the row was removed in the source system. Leave it out of every figure, including the transactions of a deleted account."
+  },
+  {
+   "term": "reversed transaction",
+   "meaning": "is_reversed = 1: cancelled afterwards. Leave it out of counts and totals."
+  },
+  {
+   "term": "repeated transaction",
+   "meaning": "Some transactions appear twice with identical values. Count them once."
+  },
+  {
+   "term": "fiscal year",
+   "meaning": "1 April to 31 March, named by the calendar year in which it ends. FY2027 runs from 1 April 2026 to 31 March 2027."
+  },
+  {
+   "term": "fiscal quarter",
+   "meaning": "Q1 April to June, Q2 July to September, Q3 October to December, Q4 January to March. Unless a question says calendar, a quarter means a fiscal quarter."
+  },
+  {
+   "term": "last fiscal quarter",
+   "meaning": "The most recent complete fiscal quarter before the as-of date. Fiscal year to date runs from the start of the fiscal year to the as-of date."
+  },
+  {
+   "term": "as-of date",
+   "meaning": "2026-11-01. Questions in the present tense refer to this date."
+  },
+  {
+   "term": "amounts",
+   "meaning": "Money is stored in minor units (cents) in the currency of the row. Reported figures are in CAD: USD rows are converted at the USD to CAD rate of the transaction date (balances and loans: of the as-of date). Do not round before summing."
+  },
+  {
+   "term": "active loan",
+   "meaning": "A loan with status current or arrears."
+  },
+  {
+   "term": "arrears",
+   "meaning": "A loan that is more than 30 days past due (status arrears)."
+  },
+  {
+   "term": "my branch",
+   "meaning": "For a teller, the branch named in the team card. A teller's questions about another branch are refused."
+  },
+  {
+   "term": "fee dispute",
+   "meaning": "The member disputes a fee now. A fee that was explained, or a dispute that was settled, is not a signal."
+  },
+  {
+   "term": "fraud concern",
+   "meaning": "The member reports or fears fraud on an account or card now. A check that found nothing is not a signal."
+  },
+  {
+   "term": "financial hardship",
+   "meaning": "The member says they cannot meet payments or have lost income."
+  },
+  {
+   "term": "attrition risk",
+   "meaning": "The member says they may move or close accounts. A member who considered it in the past and stayed is not a signal."
+  },
+  {
+   "term": "rate",
+   "meaning": "A fraction between 0 and 1, never a percentage."
+  },
+  {
+   "term": "branch rename",
+   "meaning": "Some branches changed name. branch_id stays the same; use the version with is_current = 1 for the name."
+  }
+ ],
+ "glossary_version": "1c5d8d02b31f"
+}

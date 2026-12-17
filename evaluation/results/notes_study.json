@@ -1,0 +1,109 @@
+{
+ "settings": [
+  {
+   "setting": 1,
+   "description": "raw: lower-case only",
+   "sentiment_lr_macro_f1": 0.976,
+   "sentiment_wordlist_macro_f1": 0.916,
+   "topic_coherence_k30": 0.44,
+   "topic_stability_k30": 0.96,
+   "topic_outside_nmi": 0.306,
+   "vocabulary": 1514,
+   "seconds": 5.1
+  },
+  {
+   "setting": 2,
+   "description": "clean: personal data placeholders, prefixes and administrative sentences removed, abbreviations expanded",
+   "sentiment_lr_macro_f1": 0.982,
+   "sentiment_wordlist_macro_f1": 0.916,
+   "topic_coherence_k30": 0.554,
+   "topic_stability_k30": 0.961,
+   "topic_outside_nmi": 0.52,
+   "vocabulary": 801,
+   "seconds": 4.2
+  },
+  {
+   "setting": 3,
+   "description": "clean + typo repair (rare word -> frequent word one edit away) + light stemming",
+   "sentiment_lr_macro_f1": 0.982,
+   "sentiment_wordlist_macro_f1": 0.705,
+   "topic_coherence_k30": 0.586,
+   "topic_stability_k30": 0.944,
+   "topic_outside_nmi": 0.506,
+   "vocabulary": 730,
+   "seconds": 3.8
+  }
+ ],
+ "k_choice": [
+  {
+   "k": 10,
+   "coherence": 0.397,
+   "stability": 0.939,
+   "outside_nmi": 0.318,
+   "reconstruction_error": 71.46
+  },
+  {
+   "k": 14,
+   "coherence": 0.555,
+   "stability": 0.929,
+   "outside_nmi": 0.316,
+   "reconstruction_error": 66.61
+  },
+  {
+   "k": 18,
+   "coherence": 0.515,
+   "stability": 0.928,
+   "outside_nmi": 0.388,
+   "reconstruction_error": 63.17
+  },
+  {
+   "k": 22,
+   "coherence": 0.548,
+   "stability": 0.919,
+   "outside_nmi": 0.427,
+   "reconstruction_error": 59.86
+  },
+  {
+   "k": 26,
+   "coherence": 0.604,
+   "stability": 0.936,
+   "outside_nmi": 0.468,
+   "reconstruction_error": 56.84
+  },
+  {
+   "k": 28,
+   "coherence": 0.554,
+   "stability": 0.938,
+   "outside_nmi": 0.495,
+   "reconstruction_error": 55.4
+  },
+  {
+   "k": 30,
+   "coherence": 0.554,
+   "stability": 0.961,
+   "outside_nmi": 0.52,
+   "reconstruction_error": 54.0
+  },
+  {
+   "k": 32,
+   "coherence": 0.512,
+   "stability": 0.956,
+   "outside_nmi": 0.527,
+   "reconstruction_error": 52.56
+  },
+  {
+   "k": 34,
+   "coherence": 0.523,
+   "stability": 0.971,
+   "outside_nmi": 0.545,
+   "reconstruction_error": 51.22
+  },
+  {
+   "k": 38,
+   "coherence": 0.506,
+   "stability": 0.942,
+   "outside_nmi": 0.529,
+   "reconstruction_error": 48.78
+  }
+ ]
+}

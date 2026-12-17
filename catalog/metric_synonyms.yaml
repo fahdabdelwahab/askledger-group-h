@@ -1,0 +1,16 @@
+# Team-maintained synonyms that help retrieval find a metric from everyday words.
+# Definitions are NOT here: they come only from catalog/metrics.yaml, so a changed
+# definition changes the answer with no change to this file or to code.
+# A metric missing from this file still gets synonyms generated from its name.
+active_member_rate: [active members, activity rate, engaged members, share of members active]
+total_deposits_cad: [deposits, money deposited, deposit volume, inflows]
+total_withdrawals_cad: [withdrawals, money withdrawn, outflows]
+net_flow_cad: [net flow, net deposits, deposits minus withdrawals, net inflow]
+avg_balance_cad: [average balance, mean balance, typical balance]
+fee_income_cad: [fee income, fees, fee revenue, fees charged]
+new_members: [new members, members joined, joiners, sign-ups, member growth]
+account_closure_rate: [closure rate, account closures, accounts closed share, churn of accounts]
+loan_arrears_rate: [arrears rate, delinquency rate, loans in arrears share, past due rate]
+avg_loan_size_cad: [average loan size, average principal, mean loan]
+dormant_account_rate: [dormant accounts, inactive accounts share, dormancy rate]
+cross_sell_ratio: [cross-sell, products per member, product penetration]

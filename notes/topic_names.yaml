@@ -1,0 +1,34 @@
+# Human names for the K=30 NMF topics (fitted on the dev notes, seed 0). A name is applied only if
+# `top_term` is still among the topic's top 3 terms, so a refit that reorders topics falls back to
+# automatic names instead of mislabelling. Named by the team after reading each topic's top terms
+# and its most common first sentences. "mixed" marks topics that join two sentence families.
+0:  {top_term: seen, name: "savings rate too low vs advertised elsewhere"}
+1:  {top_term: hours holidays, name: "branch opening hours"}
+2:  {top_term: address, name: "contact details updated"}
+3:  {top_term: room, name: "TFSA contributions and transfers"}
+4:  {top_term: rates comparison, name: "savings rates for comparison"}
+5:  {top_term: agreement, name: "account agreement / walked out unserved (mixed)"}
+6:  {top_term: fee covers, name: "question about what a fee covers"}
+7:  {top_term: rrsp, name: "RRSP deadlines vs TFSA"}
+8:  {top_term: set, name: "budget review and follow-up"}
+9:  {top_term: works sent, name: "GIC ladder explained"}
+10: {top_term: mortgage renewal, name: "mortgage renewal options"}
+11: {top_term: fees, name: "fee package review"}
+12: {top_term: process, name: "line of credit limit review"}
+13: {top_term: approval, name: "auto loan pre-approval"}
+14: {top_term: tips, name: "phishing awareness tips"}
+15: {top_term: line minimums, name: "hardship: medical leave, credit line minimums"}
+16: {top_term: stay rate, name: "retained after rate review (GIC renewed)"}
+17: {top_term: explanation, name: "personal loan declined"}
+18: {top_term: cover, name: "hardship: behind on mortgage payments"}
+19: {top_term: opened, name: "new savings account / branch wait and competitor nearby (mixed)"}
+20: {top_term: help, name: "online banking login problems"}
+21: {top_term: fee, name: "fee calculation explained"}
+22: {top_term: fraud, name: "fraud case resolved"}
+23: {top_term: happy, name: "satisfied with advice or approval"}
+24: {top_term: track, name: "back at work, payment plan on track"}
+25: {top_term: hardship, name: "hardship programme / payment holiday"}
+26: {top_term: teller, name: "complaint about a teller"}
+27: {top_term: card, name: "card blocked or skimmed"}
+28: {top_term: union, name: "moving accounts / retention offer vs competitor"}
+29: {top_term: twice, name: "fee charged twice / statement fee dispute"}

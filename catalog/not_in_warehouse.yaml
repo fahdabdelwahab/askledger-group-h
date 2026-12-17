@@ -1,0 +1,14 @@
+# Things the warehouse does not hold (Voke). A question that needs one of these is refused as "cannot answer"
+# instead of letting the model guess. Written from the catalogue: no table or column stores these facts.
+# Reviewed against artifacts/schema_catalog.json; add a line when a new gap is found.
+- {pattern: "\\b(household|personal|members?'?s?|their) (income|salary|salaries|earnings|wages?)\\b|\\b(income|salary|earnings) of (our |the )?members\\b", reason: "No member income or salary data is held.", unless: "fee income|staff|advisor|employee|salary band"}
+- {pattern: "\\bmembers? (who )?(live|living|reside|residing)\\b|\\bmember'?s? (home )?(address|city|postal code|postcode|province)\\b|\\bwhere (do )?(our )?members live\\b", reason: "Member addresses are not held (only branches have a city)."}
+- {pattern: "\\batms?\\b.*\\b(how many|number|count|locations?|have)\\b|\\b(how many|number of) atms?\\b", reason: "The warehouse has no list of ATMs; it only records the channel of each transaction."}
+- {pattern: "\\b(mobile app|app usage|used the app|website|web visits|logins?|log ?ins?|online banking usage|page views)\\b", reason: "No app, website or online-banking usage logs are held."}
+- {pattern: "\\binterest rates? (do we|we) (pay|offer|give)\\b|\\b(deposit|savings) (interest )?rates?\\b.*\\b(products?|accounts?)\\b|\\brate on each deposit product\\b", reason: "Products carry no deposit interest rate; only loans hold an interest rate."}
+- {pattern: "\\b(credit scores?|fico|credit ratings?)\\b", reason: "No credit scores are held."}
+- {pattern: "\\b(satisfaction|nps|net promoter|survey)\\b", reason: "No satisfaction or survey data is held."}
+- {pattern: "\\b(profit|profitability|margin|expenses?|costs? of|revenue by product)\\b", reason: "No cost, expense or profit data is held."}
+- {pattern: "\\b(opening hours|foot traffic|visitors|queue|wait times?)\\b", reason: "No branch traffic or opening-hours data is held."}
+- {pattern: "\\b(performance (rating|review)s?|sales targets?|commission)\\b", reason: "No staff performance or sales-target data is held."}
+- {pattern: "\\b(competitors?'? rates?|market share|stock price)\\b", reason: "No market or competitor data is held."}

@@ -18,4 +18,6 @@ __pycache__/
 
 # Generated working outputs
 out/
-.pytest_cache/
+.pytest_cache/artifacts/published/
+artifacts/models/
+.venv/
