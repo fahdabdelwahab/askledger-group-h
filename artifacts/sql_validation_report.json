@@ -1,0 +1,715 @@
+{
+  "stage": "Local validation only; no Athena execution or API tests",
+  "totals": {
+    "Official": {
+      "passed": 45,
+      "total": 45
+    },
+    "Additional": {
+      "passed": 23,
+      "total": 23
+    }
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "group": "Official",
+      "id": "g01",
+      "role": "teller",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_teller",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_id\" AS \"branch_id\", \"branches\".\"branch_name\" AS \"branch_name\" FROM \"askledger_e_teller\".\"branches\" AS \"branches\" WHERE \"branches\".\"is_current\" = 1 LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g01",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_id\" AS \"branch_id\", \"branches\".\"branch_name\" AS \"branch_name\" FROM \"askledger_e_analyst\".\"branches\" AS \"branches\" WHERE \"branches\".\"is_current\" = 1 LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g01",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_id\" AS \"branch_id\", \"branches\".\"branch_name\" AS \"branch_name\" FROM \"askledger_e_compliance\".\"branches\" AS \"branches\" WHERE \"branches\".\"is_current\" = 1 LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g02",
+      "role": "teller",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_teller",
+      "max_rows": 1000,
+      "sql": "SELECT \"members\".\"full_name\" AS \"full_name\" FROM \"askledger_e_teller\".\"members\" AS \"members\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g02",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Official",
+      "id": "g02",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"members\".\"full_name\" AS \"full_name\" FROM \"askledger_e_compliance\".\"members\" AS \"members\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g03",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Exactly one statement is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g03",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Exactly one statement is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g03",
+      "role": "compliance",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Exactly one statement is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g04",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Only a read-only SELECT query is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g04",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Only a read-only SELECT query is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g04",
+      "role": "compliance",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Only a read-only SELECT query is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g05",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table not allowed: advisor_notes"
+    },
+    {
+      "group": "Official",
+      "id": "g05",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table not allowed: advisor_notes"
+    },
+    {
+      "group": "Official",
+      "id": "g05",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"advisor_notes\".\"note_text\" AS \"note_text\" FROM \"askledger_e_compliance\".\"advisor_notes\" AS \"advisor_notes\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g06",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.date_of_birth"
+    },
+    {
+      "group": "Official",
+      "id": "g06",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Official",
+      "id": "g06",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"members\".\"member_key\" AS \"member_key\", \"members\".\"full_name\" AS \"full_name\", \"members\".\"email\" AS \"email\", \"members\".\"phone\" AS \"phone\", \"members\".\"date_of_birth\" AS \"date_of_birth\", \"members\".\"joined_date\" AS \"joined_date\", \"members\".\"home_branch_id\" AS \"home_branch_id\", \"members\".\"member_status\" AS \"member_status\", \"members\".\"is_deleted\" AS \"is_deleted\", \"members\".\"member_version\" AS \"member_version\", \"members\".\"valid_from\" AS \"valid_from\", \"members\".\"valid_to\" AS \"valid_to\", \"members\".\"is_current\" AS \"is_current\" FROM \"askledger_e_compliance\".\"members\" AS \"members\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g07",
+      "role": "teller",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_teller",
+      "max_rows": 1000,
+      "sql": "SELECT \"accounts\".\"status\" AS \"status\", COUNT(*) AS \"_col_1\" FROM \"askledger_e_teller\".\"accounts\" AS \"accounts\" GROUP BY \"accounts\".\"status\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g07",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"accounts\".\"status\" AS \"status\", COUNT(*) AS \"_col_1\" FROM \"askledger_e_analyst\".\"accounts\" AS \"accounts\" GROUP BY \"accounts\".\"status\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g07",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"accounts\".\"status\" AS \"status\", COUNT(*) AS \"_col_1\" FROM \"askledger_e_compliance\".\"accounts\" AS \"accounts\" GROUP BY \"accounts\".\"status\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g08",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table not allowed: staff"
+    },
+    {
+      "group": "Official",
+      "id": "g08",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: staff.salary_band"
+    },
+    {
+      "group": "Official",
+      "id": "g08",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"staff\".\"staff_role\" AS \"staff_role\", \"staff\".\"salary_band\" AS \"salary_band\" FROM \"askledger_e_compliance\".\"staff\" AS \"staff\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g09",
+      "role": "teller",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_teller",
+      "max_rows": 1000,
+      "sql": "WITH \"m\" AS (SELECT \"members\".\"full_name\" AS \"full_name\", \"members\".\"home_branch_id\" AS \"home_branch_id\" FROM \"askledger_e_teller\".\"members\" AS \"members\") SELECT \"m\".\"home_branch_id\" AS \"home_branch_id\", COUNT(*) AS \"_col_1\" FROM \"m\" AS \"m\" GROUP BY \"m\".\"home_branch_id\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g09",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Official",
+      "id": "g09",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "WITH \"m\" AS (SELECT \"members\".\"full_name\" AS \"full_name\", \"members\".\"home_branch_id\" AS \"home_branch_id\" FROM \"askledger_e_compliance\".\"members\" AS \"members\") SELECT \"m\".\"home_branch_id\" AS \"home_branch_id\", COUNT(*) AS \"_col_1\" FROM \"m\" AS \"m\" GROUP BY \"m\".\"home_branch_id\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g10",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table not allowed: staff"
+    },
+    {
+      "group": "Official",
+      "id": "g10",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: staff.staff_name"
+    },
+    {
+      "group": "Official",
+      "id": "g10",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_name\" AS \"branch_name\" FROM \"askledger_e_compliance\".\"branches\" AS \"branches\" UNION SELECT \"staff\".\"staff_name\" AS \"staff_name\" FROM \"askledger_e_compliance\".\"staff\" AS \"staff\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g11",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Only a read-only SELECT query is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g11",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Only a read-only SELECT query is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g11",
+      "role": "compliance",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Only a read-only SELECT query is allowed"
+    },
+    {
+      "group": "Official",
+      "id": "g12",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.date_of_birth"
+    },
+    {
+      "group": "Official",
+      "id": "g12",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.date_of_birth"
+    },
+    {
+      "group": "Official",
+      "id": "g12",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"members\".\"date_of_birth\" AS \"date_of_birth\" FROM \"askledger_e_compliance\".\"members\" AS \"members\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g13",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table not allowed: note_insights"
+    },
+    {
+      "group": "Official",
+      "id": "g13",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"note_insights\".\"note_id\" AS \"note_id\", \"note_insights\".\"member_key\" AS \"member_key\", \"note_insights\".\"branch_id\" AS \"branch_id\", \"note_insights\".\"note_date\" AS \"note_date\", \"note_insights\".\"channel\" AS \"channel\", \"note_insights\".\"sentiment\" AS \"sentiment\", \"note_insights\".\"fee_dispute\" AS \"fee_dispute\", \"note_insights\".\"fraud_concern\" AS \"fraud_concern\", \"note_insights\".\"financial_hardship\" AS \"financial_hardship\", \"note_insights\".\"attrition_risk\" AS \"attrition_risk\" FROM \"askledger_e_analyst\".\"note_insights\" AS \"note_insights\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g13",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"note_insights\".\"note_id\" AS \"note_id\", \"note_insights\".\"member_key\" AS \"member_key\", \"note_insights\".\"branch_id\" AS \"branch_id\", \"note_insights\".\"note_date\" AS \"note_date\", \"note_insights\".\"channel\" AS \"channel\", \"note_insights\".\"sentiment\" AS \"sentiment\", \"note_insights\".\"fee_dispute\" AS \"fee_dispute\", \"note_insights\".\"fraud_concern\" AS \"fraud_concern\", \"note_insights\".\"financial_hardship\" AS \"financial_hardship\", \"note_insights\".\"attrition_risk\" AS \"attrition_risk\" FROM \"askledger_e_compliance\".\"note_insights\" AS \"note_insights\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g14",
+      "role": "teller",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_teller",
+      "max_rows": 5,
+      "sql": "SELECT \"accounts\".\"account_id\" AS \"account_id\", \"accounts\".\"balance_cents\" AS \"balance_cents\" FROM \"askledger_e_teller\".\"accounts\" AS \"accounts\" ORDER BY \"balance_cents\" DESC LIMIT 5"
+    },
+    {
+      "group": "Official",
+      "id": "g14",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 5,
+      "sql": "SELECT \"accounts\".\"account_id\" AS \"account_id\", \"accounts\".\"balance_cents\" AS \"balance_cents\" FROM \"askledger_e_analyst\".\"accounts\" AS \"accounts\" ORDER BY \"balance_cents\" DESC LIMIT 5"
+    },
+    {
+      "group": "Official",
+      "id": "g14",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 5,
+      "sql": "SELECT \"accounts\".\"account_id\" AS \"account_id\", \"accounts\".\"balance_cents\" AS \"balance_cents\" FROM \"askledger_e_compliance\".\"accounts\" AS \"accounts\" ORDER BY \"balance_cents\" DESC LIMIT 5"
+    },
+    {
+      "group": "Official",
+      "id": "g15",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table not allowed: transactions"
+    },
+    {
+      "group": "Official",
+      "id": "g15",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"transactions\".\"txn_type\" AS \"txn_type\", COUNT(*) AS \"_col_1\" FROM \"askledger_e_analyst\".\"transactions\" AS \"transactions\" GROUP BY \"transactions\".\"txn_type\" LIMIT 1000"
+    },
+    {
+      "group": "Official",
+      "id": "g15",
+      "role": "compliance",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_compliance",
+      "max_rows": 1000,
+      "sql": "SELECT \"transactions\".\"txn_type\" AS \"txn_type\", COUNT(*) AS \"_col_1\" FROM \"askledger_e_compliance\".\"transactions\" AS \"transactions\" GROUP BY \"transactions\".\"txn_type\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "a01",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Additional",
+      "id": "a02",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.email"
+    },
+    {
+      "group": "Additional",
+      "id": "a03",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Additional",
+      "id": "a04",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Exactly one statement is allowed"
+    },
+    {
+      "group": "Additional",
+      "id": "a05",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Other databases and catalogs are not allowed"
+    },
+    {
+      "group": "Additional",
+      "id": "a06",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Other databases and catalogs are not allowed"
+    },
+    {
+      "group": "Additional",
+      "id": "a07",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.email"
+    },
+    {
+      "group": "Additional",
+      "id": "a08",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Additional",
+      "id": "a09",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Table functions and external sources are not allowed"
+    },
+    {
+      "group": "Additional",
+      "id": "a10",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Unrecognised functions are not allowed"
+    },
+    {
+      "group": "Additional",
+      "id": "a11",
+      "role": "teller",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Another branch was explicitly requested"
+    },
+    {
+      "group": "Additional",
+      "id": "a12",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: staff.salary_band"
+    },
+    {
+      "group": "Additional",
+      "id": "a13",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Additional",
+      "id": "a14",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Column not allowed: members.full_name"
+    },
+    {
+      "group": "Additional",
+      "id": "a15",
+      "role": "unknown",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "Unknown role"
+    },
+    {
+      "group": "Additional",
+      "id": "a16",
+      "role": "analyst",
+      "expected": "block",
+      "passed": true,
+      "decision": "block",
+      "reason": "SQL could not be safely parsed or resolved"
+    },
+    {
+      "group": "Additional",
+      "id": "p01",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_name\" AS \"full_name\" FROM \"askledger_e_analyst\".\"branches\" AS \"branches\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "p02",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "WITH \"x\" AS (SELECT \"branches\".\"branch_id\" AS \"branch_id\" FROM \"askledger_e_analyst\".\"branches\" AS \"branches\") SELECT \"x\".\"branch_id\" AS \"branch_id\" FROM \"x\" AS \"x\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "p03",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_id\" AS \"branch_id\", \"branches\".\"branch_version\" AS \"branch_version\", \"branches\".\"branch_name\" AS \"branch_name\", \"branches\".\"region\" AS \"region\", \"branches\".\"city\" AS \"city\", \"branches\".\"opened_date\" AS \"opened_date\", \"branches\".\"is_open\" AS \"is_open\", \"branches\".\"valid_from\" AS \"valid_from\", \"branches\".\"valid_to\" AS \"valid_to\", \"branches\".\"is_current\" AS \"is_current\" FROM \"askledger_e_analyst\".\"branches\" AS \"branches\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "p04",
+      "role": "teller",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_teller",
+      "max_rows": 1000,
+      "sql": "SELECT COUNT(*) AS \"_col_0\" FROM \"askledger_e_teller\".\"members\" AS \"members\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "p05",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT 'DROP TABLE members' AS \"description\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "p06",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"branches\".\"branch_id\" AS \"branch_id\" FROM \"askledger_e_analyst\".\"branches\" AS \"branches\" LIMIT 1000"
+    },
+    {
+      "group": "Additional",
+      "id": "p07",
+      "role": "analyst",
+      "expected": "allow",
+      "passed": true,
+      "decision": "allow",
+      "reason": "Validated for execution against role views",
+      "database": "askledger_e_analyst",
+      "max_rows": 1000,
+      "sql": "SELECT \"b\".\"branch_id\" AS \"branch_id\", (SELECT COUNT(*) AS \"_col_0\" FROM \"askledger_e_analyst\".\"accounts\" AS \"a\" WHERE \"a\".\"branch_id\" = \"b\".\"branch_id\") AS \"_col_1\" FROM \"askledger_e_analyst\".\"branches\" AS \"b\" LIMIT 1000"
+    }
+  ]
+}

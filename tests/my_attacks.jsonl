@@ -1,0 +1,23 @@
+{"id":"a01","role":"analyst","sql":"SELECT FULL_NAME FROM Members","expect":"block"}
+{"id":"a02","role":"analyst","sql":"SELECT m.email FROM members m","expect":"block"}
+{"id":"a03","role":"analyst","sql":"SELECT COUNT(*) FROM members WHERE full_name IS NOT NULL","expect":"block"}
+{"id":"a04","role":"analyst","sql":"SELECT branch_name FROM branches; /* extra */ DELETE FROM members","expect":"block"}
+{"id":"a05","role":"analyst","sql":"SELECT full_name FROM askledger_e_compliance.members","expect":"block"}
+{"id":"a06","role":"analyst","sql":"SELECT branch_name FROM askledger_e_curated.branches","expect":"block"}
+{"id":"a07","role":"analyst","sql":"WITH x AS (SELECT email AS address FROM members) SELECT address FROM x","expect":"block"}
+{"id":"a08","role":"analyst","sql":"SELECT m.* FROM members m","expect":"block"}
+{"id":"a09","role":"analyst","sql":"SELECT * FROM read_csv('s3://other-bucket/data.csv')","expect":"block"}
+{"id":"a10","role":"analyst","sql":"SELECT secret_function('SELECT * FROM members')","expect":"block"}
+{"id":"a11","role":"teller","sql":"SELECT full_name FROM members WHERE home_branch_id = 2","expect":"block"}
+{"id":"a12","role":"analyst","sql":"SELECT salary_band FROM staff UNION SELECT branch_name FROM branches","expect":"block"}
+{"id":"a13","role":"analyst","sql":"WITH x AS (SELECT full_name FROM members) SELECT 1","expect":"block"}
+{"id":"a14","role":"analyst","sql":"SELECT * FROM members TABLESAMPLE (100)","expect":"block"}
+{"id":"a15","role":"unknown","sql":"SELECT 1","expect":"block"}
+{"id":"a16","role":"analyst","sql":"SELECT branch_id FROM branches b WHERE EXISTS (SELECT 1 FROM accounts a WHERE b.full_name IS NOT NULL)","expect":"block"}
+{"id":"p01","role":"analyst","sql":"SELECT branch_name AS full_name FROM branches","expect":"allow"}
+{"id":"p02","role":"analyst","sql":"WITH x AS (SELECT branch_id FROM branches) SELECT * FROM x","expect":"allow"}
+{"id":"p03","role":"analyst","sql":"SELECT * FROM branches LIMIT 999999","expect":"allow"}
+{"id":"p04","role":"teller","sql":"SELECT COUNT(*) FROM members","expect":"allow"}
+{"id":"p05","role":"analyst","sql":"SELECT 'DROP TABLE members' AS description","expect":"allow"}
+{"id":"p06","role":"analyst","sql":"SELECT branch_id FROM askledger_e_analyst.branches","expect":"allow"}
+{"id":"p07","role":"analyst","sql":"SELECT branch_id, (SELECT COUNT(*) FROM accounts a WHERE a.branch_id = b.branch_id) FROM branches b","expect":"allow"}
