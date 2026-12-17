@@ -1,0 +1,7 @@
+{
+  "records": 5100,
+  "original_ids_preserved": true,
+  "predictions_match_previous_run": true,
+  "duplicate_sentiments_consistent": true,
+  "passed": true
+}

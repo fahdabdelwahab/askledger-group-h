@@ -127,7 +127,24 @@
       ]
     }
   ],
-  "sentiment_topic_comparison": "PENDING",
+  "sentiment_topic_comparison": {
+    "sentiment_validation_scores": {
+      "minimal": {
+        "baseline_macro_f1": 0.5295428967578713,
+        "classifier_macro_f1": 0.992456161470246
+      },
+      "lowercase": {
+        "baseline_macro_f1": 0.5295428967578713,
+        "classifier_macro_f1": 0.992456161470246
+      },
+      "tokens": {
+        "baseline_macro_f1": 0.5295428967578713,
+        "classifier_macro_f1": 0.992456161470246
+      }
+    },
+    "selected_sentiment_setting": "minimal",
+    "topic_quality": "PENDING \u2014 coordinate with Voke"
+  },
   "phone_count_check": {
     "supplied_expected": 406,
     "independently_measured": 432,
