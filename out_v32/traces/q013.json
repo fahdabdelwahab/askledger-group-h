@@ -1,0 +1,90 @@
+{
+ "id": "q013",
+ "question": "What is the active member rate?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What is the active member rate?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "What is the active member rate?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "members",
+     "transactions",
+     "loans",
+     "fx_rates",
+     "staff"
+    ],
+    "metrics": [
+     "active_member_rate",
+     "loan_arrears_rate",
+     "account_closure_rate",
+     "dormant_account_rate",
+     "new_members"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "active_member_rate"
+   },
+   "output": {
+    "rules": 3
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "loan_arrears_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0), t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date), active_members AS (\n  SELECT DISTINCT m.member_key\n  FROM m\n  JOIN ac ON ac.member_key = m.member_key\n  JOIN t ON t.account_id = ac.account_id AND t.txn_date >= DATE '2026-08-03'\n),\nall_members AS (\n  SELECT DISTINCT m.member_key\n  FROM m\n  JOIN ac ON ac.member_key = m.member_key\n)\nSELECT CAST(COUNT(active_members.member_key) AS DECIMAL(10, 2)) / COUNT(all_members.member_key) AS active_member_rate\nFROM active_members, all_members",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "active_member_rate"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The active member rate is 1.0.: 1.0 (1 rows). Metric: active_member_rate (Share of current members with at least one transaction in the 90 days up to the as-of date. Rules: Members: current version (is_current = 1), is_deleted = 0, member_status <> 'closed'. A member is active if any of their accounts (is_deleted = 0) has a transaction (is_reversed = 0) on or after 2026-08-03. Rate = active members / all members in scope. A fraction between 0 and 1. By branch means the member's home branch.) Period: as of 2026-11-01. SQL: WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0), t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date), active_members AS (\n  SELECT DISTINCT m.member_key\n  FROM m\n  JOIN ac ON ac.member_key = m.member_key\n  JOIN t ON t.account_id = ac.account_id AND t.txn_date >= DATE '2026-08-03'\n),\nall_members AS (\n  SELECT DISTINCT m.member_key\n  FROM m\n  JOIN ac ON ac.member_key = m.member_key\n)\nSELECT CAST(COUNT(active_members.member_key) AS DECIMAL(10, 2)) / COUNT(all_members.member_key) AS active_member_rate\nFROM active_members, all_members. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 9121,
+ "latency_s": 16.3
+}

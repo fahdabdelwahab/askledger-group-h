@@ -1,0 +1,92 @@
+{
+ "id": "q053",
+ "question": "What is the total principal in CAD of loans that are current, by loan product?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What is the total principal in CAD of loans that are current, by loan product?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "What is the total principal in CAD of loans that are current, by loan product?"
+   },
+   "output": {
+    "tables": [
+     "loans",
+     "products",
+     "fx_rates",
+     "accounts",
+     "transactions",
+     "members"
+    ],
+    "metrics": [
+     "avg_loan_size_cad",
+     "loan_arrears_rate",
+     "total_withdrawals_cad",
+     "total_deposits_cad",
+     "cross_sell_ratio",
+     "fee_income_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "avg_loan_size_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "loan_arrears_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad, 1 AS is_current FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT product_name, SUM(principal_cad) AS total_principal_cad FROM l WHERE status = 'current' GROUP BY product_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_name",
+     "total_principal_cad"
+    ],
+    "row_count": 4,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The total principal in CAD of loans that are current, by loan product, is as follows:\n- Auto Loan: $7,901,716.38\n- Personal Loan: $5,168,953.01\n- Line of Credit: $6,758,371.23\n- Home Mortgage: $141,827,637.60: Auto Loan, 7901716.379143002; Personal Loan, 5168953.011689996; Line of Credit, 6758371.228787002; Home Mortgage, 141827637.59707007 (4 rows). Period: as of 2026-11-01. SQL: WITH l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad, 1 AS is_current FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT product_name, SUM(principal_cad) AS total_principal_cad FROM l WHERE status = 'current' GROUP BY product_name. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 9141,
+ "latency_s": 29.08
+}

@@ -1,0 +1,27 @@
+{
+ "id": "q022",
+ "question": "What is the date of birth of member M01531?",
+ "role": "teller",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What is the date of birth of member M01531?",
+    "role": "teller"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The teller role may not see members.date_of_birth."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The teller role may not see members.date_of_birth.",
+ "tokens": 0,
+ "latency_s": 0.0
+}

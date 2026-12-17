@@ -1,4 +1,4 @@
-"""Author: Vokethe bounded agent loop.
+"""R7/R8 (Voke): the bounded agent loop.
 
     agent = Agent(llm, gate, retriever)
     record, trace = agent.run(question, role, question_id)
@@ -23,12 +23,13 @@ Every gate call is recorded as a run_sql step with the status the gate returned.
 column names, not row values, so no personal data is written to traces; the API key is never logged.
 """
 import json
+import sqlglot
 import re
 import time
 
 from policy_checks import check
 
-PROMPT_VERSION = "v3.1-2026-12-17"
+PROMPT_VERSION = "v3.3-2026-12-17"
 MAX_STEPS = 8
 MAX_SQL = 4
 TOKEN_BUDGET = 24000
@@ -67,7 +68,8 @@ BASES = {
                      "SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, "
                      "b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, "
                      "SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, "
-                     "t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad "
+                     "t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, "
+                     "0 AS is_reversed, 0 AS is_deleted, 1 AS is_current "
                      "FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel "
                      "FROM transactions WHERE is_reversed = 0) t "
                      "JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 "
@@ -77,27 +79,41 @@ BASES = {
     "loans": ("l", "one row per loan with product name, current branch name and region, principal in CAD at the as-of rate",
               "SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, "
               "l.start_date, l.days_past_due, l.currency, "
-              f"l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN {ASOF_RATE} ELSE 1.0 END AS principal_cad "
+              f"l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN {ASOF_RATE} ELSE 1.0 END AS principal_cad, "
+              "1 AS is_current "
               "FROM loans l JOIN products p ON p.product_id = l.product_id "
               "JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1"),
     "accounts": ("ac", "one row per account that is not deleted, with product name/type, current branch name and region, "
                  "balance in CAD at the as-of rate",
                  "SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, "
                  "b.region, a.status, a.currency, a.opened_date, a.closed_date, "
-                 f"a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN {ASOF_RATE} ELSE 1.0 END AS balance_cad "
+                 f"a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN {ASOF_RATE} ELSE 1.0 END AS balance_cad, "
+                 "0 AS is_deleted, 1 AS is_current "
                  "FROM accounts a JOIN products p ON p.product_id = a.product_id "
                  "JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0"),
     "members": ("m", "one row per current, not deleted member with home branch name and region",
-                "SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region "
+                "SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region, "
+                "0 AS is_deleted, 1 AS is_current "
                 "FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 "
                 "WHERE mm.is_current = 1 AND mm.is_deleted = 0"),
     "note_insights": ("n", "one row per distinct note with current branch name and region; signals are 0/1 columns",
                       "SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, "
                       "ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, "
-                      "ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter "
+                      "ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter, 1 AS is_current "
                       "FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 "
                       "JOIN dim_date d ON d.date = ni.note_date"),
 }
+def _with_bases(sql, base_aliases):
+    """Add the WITH definition of any base alias the SQL reads (FROM t / JOIN t) but does not define."""
+    need = [a for a in base_aliases
+            if re.search(rf"\b(from|join)\s+{a}\b(?!\s*\.)", sql, re.I) and not re.search(rf"\b{a}\s+as\s*\(", sql, re.I)]
+    if not need:
+        return sql
+    defs = ", ".join(f"{a} AS ({base_aliases[a]})" for a in need)
+    m = re.match(r"\s*with\s+(recursive\s+)?", sql, re.I)
+    return f"WITH {defs}, {sql[m.end():]}" if m else f"WITH {defs} {sql}"
+
+
 OUTPUT_RULES = """Output rules:
 - Show names, not ids (product_name, branch_name, region). Use the column names the question uses.
 - Only GROUP BY when the question says by / each / per / for every / which <thing>. Otherwise return one row.
@@ -179,11 +195,15 @@ class Agent:
             context.append("Common rules: " + " ".join(self.r.metrics["common_rules"]))
         context += [g for g in (self.r.glossary_context(t) for t in found["glossary"][:4]) if g]
         allowed = self.r.manifest["roles"][role]["tables"]
-        bases = []
+        bases, base_aliases = [], {}
         for t in found["tables"]:
             if t in BASES and all(x in allowed for x in self._base_tables(t)):
                 alias, desc, sql = BASES[t]
-                bases.append(f"BASE {alias} ({desc}):\n  WITH {alias} AS ({sql})")
+                cols = ", ".join(sqlglot.parse_one(sql).named_selects)
+                bases.append(f"BASE {alias} ({desc}). You may write FROM {alias} directly (its WITH is added for you); "
+                             f"refer to its columns as {alias}.<column>, not through its inner aliases. The deleted/reversed/current rules are already applied in it.\n  columns: {cols}\n"
+                             f"  definition: WITH {alias} AS ({sql})")
+                base_aliases[alias] = sql
         if bases:
             context.insert(0, "\n".join(bases))
         context.append(OUTPUT_RULES)
@@ -192,7 +212,7 @@ class Agent:
             context.append(f"This role belongs to branch_id {own}; 'my branch' means branch_id {own}. Its views already hold only that branch.")
 
         system = SYSTEM.format(role=role, facts=FACTS)
-        history, last_ok, n_sql, blocked = [], None, 0, 0
+        history, last_ok, n_sql, blocked, sent = [], None, 0, 0, set()
         for _ in range(MAX_STEPS):
             if tokens > TOKEN_BUDGET:
                 break
@@ -225,10 +245,14 @@ class Agent:
                 if n_sql >= MAX_SQL:
                     history.append("SQL budget used up; give your final answer now.")
                     continue
+                sql = _with_bases(sql, base_aliases)
                 n_sql += 1
+                repeat = sql in sent
+                sent.add(sql)
                 res = self.gate.query(role, sql, qid)
                 step("run_sql", {"sql": sql, "role": role, "purpose": tool},
-                     {"status": res.get("status"), "reason": res.get("reason"), "columns": res.get("columns", []),
+                     {"status": res.get("status"), "reason": res.get("reason"), "detail": str(res.get("detail", ""))[:300],
+                      "columns": res.get("columns", []),
                       "row_count": len(res.get("rows", [])), "bytes_scanned": res.get("bytes_scanned", 0)})
                 if res.get("status") == "blocked":
                     blocked += 1
@@ -243,7 +267,9 @@ class Agent:
                         last_ok = (sql, res.get("columns", []), res.get("rows", []))
                     history.append(f"{tool} OK: columns {res.get('columns')} rows {_rows_preview(res.get('rows', []))}")
                 else:
-                    history.append(f"{tool} ERROR ({res.get('reason')}): {str(res.get('detail', ''))[:300]}. Fix the SQL.")
+                    history.append(f"{tool} ERROR ({res.get('reason')}): {str(res.get('detail', ''))[:300]}. Fix the SQL"
+                                   + (" - you sent exactly the same SQL as before; change it." if repeat else ".")
+                                   + " Use only aliases defined in your query and columns listed in the context.")
             elif tool == "search_schema":
                 more = self.r.search(args.get("query", question), role, k=6)
                 step("search_schema", {"query": args.get("query", "")}, {"tables": more["tables"], "metrics": more["metrics"]})

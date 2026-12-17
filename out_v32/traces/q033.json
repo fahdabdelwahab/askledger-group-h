@@ -1,0 +1,91 @@
+{
+ "id": "q033",
+ "question": "How many open accounts of each deposit product does my branch have?",
+ "role": "teller",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many open accounts of each deposit product does my branch have?",
+    "role": "teller"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many open accounts of each deposit product does my branch have?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "branches",
+     "products",
+     "loans",
+     "members"
+    ],
+    "metrics": [
+     "cross_sell_ratio",
+     "dormant_account_rate",
+     "avg_balance_cad",
+     "total_deposits_cad",
+     "net_flow_cad",
+     "account_closure_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "cross_sell_ratio"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_name, COUNT(*) AS open_accounts FROM ac WHERE branch_id = 9 AND status = 'open' GROUP BY product_name",
+    "role": "teller",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_name",
+     "open_accounts"
+    ],
+    "row_count": 10,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Your branch has 35 TFSA Savings accounts, 41 GIC 1 Year accounts, 11 USD Chequing accounts, 40 High Interest Savings accounts, 37 GIC 5 Year accounts, 39 RRSP Savings accounts, 32 Everyday Chequing accounts, 41 Chequing Plus accounts, 24 Regular Savings accounts, and 8 USD Savings accounts.: TFSA Savings, 35; GIC 1 Year, 41; USD Chequing, 11; High Interest Savings, 40; GIC 5 Year, 37 ... (10 rows). Period: as of 2026-11-01. SQL: WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_name, COUNT(*) AS open_accounts FROM ac WHERE branch_id = 9 AND status = 'open' GROUP BY product_name. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 8571,
+ "latency_s": 17.27
+}

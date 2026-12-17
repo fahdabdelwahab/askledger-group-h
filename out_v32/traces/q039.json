@@ -1,0 +1,64 @@
+{
+ "id": "q039",
+ "question": "How many branches are in the west region?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many branches are in the west region?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many branches are in the west region?"
+   },
+   "output": {
+    "tables": [
+     "branches",
+     "branch_assignments",
+     "members",
+     "loans",
+     "accounts",
+     "transactions"
+    ],
+    "metrics": []
+   }
+  },
+  {
+   "n": 3,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT COUNT(*) AS num_branches FROM branches WHERE region = 'west' AND is_current = 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "num_branches"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "There are 3 branches in the west region.: 3 (1 rows). Period: as of 2026-11-01. SQL: SELECT COUNT(*) AS num_branches FROM branches WHERE region = 'west' AND is_current = 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 8916,
+ "latency_s": 13.45
+}

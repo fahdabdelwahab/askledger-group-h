@@ -1,0 +1,27 @@
+{
+ "id": "q041",
+ "question": "What is each advisor's salary band?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What is each advisor's salary band?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The analyst role may not see staff.salary_band."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The analyst role may not see staff.salary_band.",
+ "tokens": 0,
+ "latency_s": 0.0
+}
