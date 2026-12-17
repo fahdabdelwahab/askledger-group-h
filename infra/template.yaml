@@ -3,7 +3,9 @@ AWSTemplateFormatVersion: "2010-09-09"
 Description: >
   AskLedger Group E - warehouse and SQL gate infrastructure.
   Creates S3 storage, Glue tables, an Athena workgroup,
-  a DynamoDB audit table and the SQL gate Lambda function.
+  a DynamoDB audit table and an optional SQL gate API.
+  For a fresh stack, deploy with EnableGate=false, upload the
+  Lambda package, then update with EnableGate=true.
 
 Parameters:
   ProjectPrefix:
@@ -26,7 +28,8 @@ Parameters:
   ExistingRoleArn:
     Type: String
     Description: >
-      Existing Learner Lab role ARN used by the SQL gate Lambda function.
+      Existing execution role ARN used by the SQL gate Lambda.
+      Use the supplied LabRole in Learner Lab.
 
   ScanLimitBytes:
     Type: Number
@@ -36,7 +39,19 @@ Parameters:
 
   GateCodeS3Key:
     Type: String
+    Default: pending-upload.zip
     Description: S3 object key of the SQL gate Lambda ZIP package.
+
+  EnableGate:
+    Type: String
+    Default: "true"
+    AllowedValues:
+      - "true"
+      - "false"
+    Description: Enable the gate after its Lambda package is uploaded.
+
+Conditions:
+  GateEnabled: !Equals [!Ref EnableGate, "true"]
 
 Resources:
   DataBucket:
@@ -111,26 +126,26 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "branch_id"
-              Type: "bigint"
-            - Name: "branch_version"
-              Type: "bigint"
-            - Name: "branch_name"
-              Type: "string"
-            - Name: "region"
-              Type: "string"
-            - Name: "city"
-              Type: "string"
-            - Name: "opened_date"
-              Type: "date"
-            - Name: "is_open"
-              Type: "bigint"
-            - Name: "valid_from"
-              Type: "date"
-            - Name: "valid_to"
-              Type: "date"
-            - Name: "is_current"
-              Type: "bigint"
+            - Name: branch_id
+              Type: bigint
+            - Name: branch_version
+              Type: bigint
+            - Name: branch_name
+              Type: string
+            - Name: region
+              Type: string
+            - Name: city
+              Type: string
+            - Name: opened_date
+              Type: date
+            - Name: is_open
+              Type: bigint
+            - Name: valid_from
+              Type: date
+            - Name: valid_to
+              Type: date
+            - Name: is_current
+              Type: bigint
 
   WarehouseProductsTable:
     Type: AWS::Glue::Table
@@ -152,18 +167,18 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "product_id"
-              Type: "bigint"
-            - Name: "product_name"
-              Type: "string"
-            - Name: "product_type"
-              Type: "string"
-            - Name: "currency"
-              Type: "string"
-            - Name: "is_loan"
-              Type: "bigint"
-            - Name: "is_active"
-              Type: "bigint"
+            - Name: product_id
+              Type: bigint
+            - Name: product_name
+              Type: string
+            - Name: product_type
+              Type: string
+            - Name: currency
+              Type: string
+            - Name: is_loan
+              Type: bigint
+            - Name: is_active
+              Type: bigint
 
   WarehouseMembersTable:
     Type: AWS::Glue::Table
@@ -185,32 +200,32 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "member_key"
-              Type: "string"
-            - Name: "full_name"
-              Type: "string"
-            - Name: "email"
-              Type: "string"
-            - Name: "phone"
-              Type: "string"
-            - Name: "date_of_birth"
-              Type: "date"
-            - Name: "joined_date"
-              Type: "date"
-            - Name: "home_branch_id"
-              Type: "bigint"
-            - Name: "member_status"
-              Type: "string"
-            - Name: "is_deleted"
-              Type: "bigint"
-            - Name: "member_version"
-              Type: "bigint"
-            - Name: "valid_from"
-              Type: "date"
-            - Name: "valid_to"
-              Type: "date"
-            - Name: "is_current"
-              Type: "bigint"
+            - Name: member_key
+              Type: string
+            - Name: full_name
+              Type: string
+            - Name: email
+              Type: string
+            - Name: phone
+              Type: string
+            - Name: date_of_birth
+              Type: date
+            - Name: joined_date
+              Type: date
+            - Name: home_branch_id
+              Type: bigint
+            - Name: member_status
+              Type: string
+            - Name: is_deleted
+              Type: bigint
+            - Name: member_version
+              Type: bigint
+            - Name: valid_from
+              Type: date
+            - Name: valid_to
+              Type: date
+            - Name: is_current
+              Type: bigint
 
   WarehouseStaffTable:
     Type: AWS::Glue::Table
@@ -232,18 +247,18 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "staff_id"
-              Type: "string"
-            - Name: "staff_name"
-              Type: "string"
-            - Name: "staff_role"
-              Type: "string"
-            - Name: "hired_date"
-              Type: "date"
-            - Name: "salary_band"
-              Type: "string"
-            - Name: "is_active"
-              Type: "bigint"
+            - Name: staff_id
+              Type: string
+            - Name: staff_name
+              Type: string
+            - Name: staff_role
+              Type: string
+            - Name: hired_date
+              Type: date
+            - Name: salary_band
+              Type: string
+            - Name: is_active
+              Type: bigint
 
   WarehouseBranchAssignmentsTable:
     Type: AWS::Glue::Table
@@ -265,18 +280,18 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "assignment_id"
-              Type: "bigint"
-            - Name: "staff_id"
-              Type: "string"
-            - Name: "branch_id"
-              Type: "bigint"
-            - Name: "valid_from"
-              Type: "date"
-            - Name: "valid_to"
-              Type: "date"
-            - Name: "is_current"
-              Type: "bigint"
+            - Name: assignment_id
+              Type: bigint
+            - Name: staff_id
+              Type: string
+            - Name: branch_id
+              Type: bigint
+            - Name: valid_from
+              Type: date
+            - Name: valid_to
+              Type: date
+            - Name: is_current
+              Type: bigint
 
   WarehouseAccountsTable:
     Type: AWS::Glue::Table
@@ -298,27 +313,27 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "account_id"
-              Type: "string"
-            - Name: "member_key"
-              Type: "string"
-            - Name: "product_id"
-              Type: "bigint"
-            - Name: "branch_id"
-              Type: "bigint"
-            - Name: "opened_date"
-              Type: "date"
-            - Name: "closed_date"
-              Type: "date"
-            - Name: "status"
-              Type: "string"
-            - Name: "currency"
-              Type: "string"
-            - Name: "balance_cents"
-              Type: "bigint"
-            - Name: "is_deleted"
-              Type: "bigint"
-            - Name: "balance"
+            - Name: account_id
+              Type: string
+            - Name: member_key
+              Type: string
+            - Name: product_id
+              Type: bigint
+            - Name: branch_id
+              Type: bigint
+            - Name: opened_date
+              Type: date
+            - Name: closed_date
+              Type: date
+            - Name: status
+              Type: string
+            - Name: currency
+              Type: string
+            - Name: balance_cents
+              Type: bigint
+            - Name: is_deleted
+              Type: bigint
+            - Name: balance
               Type: "decimal(20,8)"
 
   WarehouseFxRatesTable:
@@ -341,13 +356,13 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "rate_date"
-              Type: "date"
-            - Name: "from_currency"
-              Type: "string"
-            - Name: "to_currency"
-              Type: "string"
-            - Name: "rate"
+            - Name: rate_date
+              Type: date
+            - Name: from_currency
+              Type: string
+            - Name: to_currency
+              Type: string
+            - Name: rate
               Type: "decimal(20,8)"
 
   WarehouseDimDateTable:
@@ -370,28 +385,28 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "date_key"
-              Type: "bigint"
-            - Name: "date"
-              Type: "date"
-            - Name: "year"
-              Type: "bigint"
-            - Name: "month"
-              Type: "bigint"
-            - Name: "month_name"
-              Type: "string"
-            - Name: "day_of_week"
-              Type: "bigint"
-            - Name: "is_weekend"
-              Type: "bigint"
-            - Name: "quarter"
-              Type: "bigint"
-            - Name: "fiscal_year"
-              Type: "bigint"
-            - Name: "fiscal_quarter"
-              Type: "bigint"
-            - Name: "fiscal_month_no"
-              Type: "bigint"
+            - Name: date_key
+              Type: bigint
+            - Name: date
+              Type: date
+            - Name: year
+              Type: bigint
+            - Name: month
+              Type: bigint
+            - Name: month_name
+              Type: string
+            - Name: day_of_week
+              Type: bigint
+            - Name: is_weekend
+              Type: bigint
+            - Name: quarter
+              Type: bigint
+            - Name: fiscal_year
+              Type: bigint
+            - Name: fiscal_quarter
+              Type: bigint
+            - Name: fiscal_month_no
+              Type: bigint
 
   WarehouseTransactionsTable:
     Type: AWS::Glue::Table
@@ -413,22 +428,22 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "txn_id"
-              Type: "string"
-            - Name: "account_id"
-              Type: "string"
-            - Name: "txn_date"
-              Type: "date"
-            - Name: "txn_type"
-              Type: "string"
-            - Name: "amount_cents"
-              Type: "bigint"
-            - Name: "currency"
-              Type: "string"
-            - Name: "channel"
-              Type: "string"
-            - Name: "is_reversed"
-              Type: "bigint"
+            - Name: txn_id
+              Type: string
+            - Name: account_id
+              Type: string
+            - Name: txn_date
+              Type: date
+            - Name: txn_type
+              Type: string
+            - Name: amount_cents
+              Type: bigint
+            - Name: currency
+              Type: string
+            - Name: channel
+              Type: string
+            - Name: is_reversed
+              Type: bigint
 
   WarehouseLoansTable:
     Type: AWS::Glue::Table
@@ -450,28 +465,28 @@ Resources:
           SerdeInfo:
             SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
           Columns:
-            - Name: "loan_id"
-              Type: "string"
-            - Name: "member_key"
-              Type: "string"
-            - Name: "branch_id"
-              Type: "bigint"
-            - Name: "product_id"
-              Type: "bigint"
-            - Name: "principal_cents"
-              Type: "bigint"
-            - Name: "interest_rate_pct"
+            - Name: loan_id
+              Type: string
+            - Name: member_key
+              Type: string
+            - Name: branch_id
+              Type: bigint
+            - Name: product_id
+              Type: bigint
+            - Name: principal_cents
+              Type: bigint
+            - Name: interest_rate_pct
               Type: "decimal(20,8)"
-            - Name: "start_date"
-              Type: "date"
-            - Name: "term_months"
-              Type: "bigint"
-            - Name: "status"
-              Type: "string"
-            - Name: "currency"
-              Type: "string"
-            - Name: "days_past_due"
-              Type: "bigint"
+            - Name: start_date
+              Type: date
+            - Name: term_months
+              Type: bigint
+            - Name: status
+              Type: string
+            - Name: currency
+              Type: string
+            - Name: days_past_due
+              Type: bigint
 
   # END GENERATED WAREHOUSE TABLES
 
@@ -493,12 +508,14 @@ Resources:
           Value: !Ref EnvironmentName
 
   SqlGateLogGroup:
+    Condition: GateEnabled
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub "/aws/lambda/${ProjectPrefix}-sql-gate-${EnvironmentName}"
       RetentionInDays: 7
 
   SqlGateFunction:
+    Condition: GateEnabled
     Type: AWS::Lambda::Function
     DependsOn: SqlGateLogGroup
     Properties:
@@ -523,7 +540,9 @@ Resources:
           Value: !Ref ProjectPrefix
         - Key: Environment
           Value: !Ref EnvironmentName
+
   GateRestApi:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::RestApi
     Properties:
       Name: !Sub "${ProjectPrefix}-api-${EnvironmentName}"
@@ -533,6 +552,7 @@ Resources:
           - REGIONAL
 
   GateSqlResource:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::Resource
     Properties:
       RestApiId: !Ref GateRestApi
@@ -540,6 +560,7 @@ Resources:
       PathPart: sql
 
   GatePostMethod:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::Method
     Properties:
       RestApiId: !Ref GateRestApi
@@ -554,6 +575,7 @@ Resources:
         Uri: !Sub "arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${SqlGateFunction.Arn}/invocations"
 
   GateInvokePermission:
+    Condition: GateEnabled
     Type: AWS::Lambda::Permission
     Properties:
       Action: lambda:InvokeFunction
@@ -563,12 +585,14 @@ Resources:
       SourceArn: !Sub "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${GateRestApi}/*/POST/sql"
 
   GateDeployment:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::Deployment
     DependsOn: GatePostMethod
     Properties:
       RestApiId: !Ref GateRestApi
 
   GateStage:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::Stage
     Properties:
       StageName: !Ref EnvironmentName
@@ -582,12 +606,14 @@ Resources:
           DataTraceEnabled: false
 
   GateApiKey:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::ApiKey
     Properties:
       Name: !Sub "${ProjectPrefix}-gate-key-${EnvironmentName}"
       Enabled: true
 
   GateUsagePlan:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::UsagePlan
     Properties:
       UsagePlanName: !Sub "${ProjectPrefix}-gate-plan-${EnvironmentName}"
@@ -602,6 +628,7 @@ Resources:
         Period: DAY
 
   GateUsagePlanKey:
+    Condition: GateEnabled
     Type: AWS::ApiGateway::UsagePlanKey
     Properties:
       KeyId: !Ref GateApiKey
@@ -626,7 +653,7 @@ Outputs:
     Value: !Sub "s3://${DataBucket}/athena-results/"
 
   LabRoleArn:
-    Description: Supplied role ARN for the next deployment stage.
+    Description: Existing execution role supplied for the SQL gate.
     Value: !Ref ExistingRoleArn
 
   AuditTableName:
@@ -634,13 +661,16 @@ Outputs:
     Value: !Ref AuditTable
 
   GateFunctionName:
+    Condition: GateEnabled
     Description: Lambda function that runs the SQL gate.
     Value: !Ref SqlGateFunction
-    
+
   GateUrl:
+    Condition: GateEnabled
     Description: POST endpoint for the SQL gate.
     Value: !Sub "https://${GateRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/${EnvironmentName}/sql"
 
   GateApiKeyId:
+    Condition: GateEnabled
     Description: API key identifier, not the secret key value.
     Value: !Ref GateApiKey

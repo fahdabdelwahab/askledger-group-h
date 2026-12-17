@@ -1,0 +1,192 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+
+PARAMS_FILE="${1:-infra/params-learner-lab.json}"
+DEPLOY_PROFILE="${2:-askledger-lab}"
+DEPLOY_REGION="${3:-us-east-1}"
+
+mkdir -p out
+
+AWS=(aws --region "$DEPLOY_REGION" --no-cli-pager)
+
+# Pass "-" as the profile when using CloudShell or environment credentials.
+if [[ "$DEPLOY_PROFILE" != "-" ]]; then
+  AWS+=(--profile "$DEPLOY_PROFILE")
+fi
+
+if [[ ! -f "$PARAMS_FILE" ]]; then
+  echo "Missing parameter file: $PARAMS_FILE"
+  exit 1
+fi
+
+# Check parameter structure before making AWS changes.
+python - "$PARAMS_FILE" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+rows = json.loads(Path(sys.argv[1]).read_text())
+assert isinstance(rows, list), "Parameters must be a JSON list."
+
+values = {}
+for row in rows:
+    key = row["ParameterKey"]
+    assert key not in values, f"Duplicate parameter: {key}"
+    assert isinstance(row["ParameterValue"], str)
+    values[key] = row["ParameterValue"]
+
+for key in ("ProjectPrefix", "EnvironmentName", "ExistingRoleArn"):
+    assert values.get(key), f"Missing parameter: {key}"
+
+print("Parameter file: PASS")
+PY
+
+PROJECT_PREFIX="$(python -c \
+  'import json,sys; print(dict((r["ParameterKey"],r["ParameterValue"]) for r in json.load(open(sys.argv[1])))["ProjectPrefix"])' \
+  "$PARAMS_FILE")"
+
+DEPLOY_ENV="$(python -c \
+  'import json,sys; print(dict((r["ParameterKey"],r["ParameterValue"]) for r in json.load(open(sys.argv[1])))["EnvironmentName"])' \
+  "$PARAMS_FILE")"
+
+STACK_NAME="${PROJECT_PREFIX}-${DEPLOY_ENV}"
+
+ACCOUNT_ID="$("${AWS[@]}" sts get-caller-identity \
+  --query Account --output text)"
+
+BUCKET_NAME="${PROJECT_PREFIX}-${DEPLOY_ENV}-${ACCOUNT_ID}-${DEPLOY_REGION}"
+
+# Prevent deploying with a role belonging to a different account.
+python - "$PARAMS_FILE" "$ACCOUNT_ID" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+values = {
+    row["ParameterKey"]: row["ParameterValue"]
+    for row in json.loads(Path(sys.argv[1]).read_text())
+}
+arn = values["ExistingRoleArn"]
+parts = arn.split(":")
+assert len(parts) == 6 and parts[2] == "iam", "Invalid role ARN."
+assert parts[4] == sys.argv[2], "Role ARN belongs to another account."
+assert parts[5].startswith("role/"), "An execution role ARN is required."
+print("AWS account and execution role: PASS")
+PY
+
+"${AWS[@]}" cloudformation validate-template \
+  --template-body file://infra/template.yaml \
+  > out/template-validation.json
+
+# Prepare local warehouse files and build the Lambda package.
+python warehouse/load_warehouse.py
+python scripts/package_gate.py
+
+# Make final and bootstrap parameter files.
+python - "$PARAMS_FILE" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+rows = json.loads(Path(sys.argv[1]).read_text())
+values = {row["ParameterKey"]: row["ParameterValue"] for row in rows}
+manifest = json.loads(Path("out/gate-package-manifest.json").read_text())
+
+values["EnableGate"] = "true"
+values["GateCodeS3Key"] = manifest["s3_key"]
+
+def save(path, parameters):
+    Path(path).write_text(
+        json.dumps([
+            {"ParameterKey": key, "ParameterValue": value}
+            for key, value in parameters.items()
+        ], indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+save("out/deploy-parameters.json", values)
+
+bootstrap = dict(values)
+bootstrap["EnableGate"] = "false"
+save("out/bootstrap-parameters.json", bootstrap)
+PY
+
+# Bootstrap only when AWS explicitly reports that the stack does not exist.
+if "${AWS[@]}" cloudformation describe-stacks \
+  --stack-name "$STACK_NAME" \
+  > out/stack-before-deploy.json \
+  2> out/stack-check-error.txt; then
+
+  STACK_STATUS="$(python -c \
+    'import json; print(json.load(open("out/stack-before-deploy.json"))["Stacks"][0]["StackStatus"])')"
+
+  case "$STACK_STATUS" in
+    CREATE_COMPLETE|UPDATE_COMPLETE|UPDATE_ROLLBACK_COMPLETE)
+      echo "Updating existing stack: $STACK_NAME"
+      ;;
+    *)
+      echo "Stack needs attention before deployment: $STACK_STATUS"
+      exit 1
+      ;;
+  esac
+else
+  if grep -q "does not exist" out/stack-check-error.txt; then
+    echo "Creating warehouse infrastructure: $STACK_NAME"
+
+    "${AWS[@]}" cloudformation deploy \
+      --template-file infra/template.yaml \
+      --stack-name "$STACK_NAME" \
+      --parameter-overrides file://out/bootstrap-parameters.json \
+      --no-fail-on-empty-changeset
+  else
+    cat out/stack-check-error.txt >&2
+    exit 1
+  fi
+fi
+
+GATE_CODE_KEY="$(python -c \
+  'import json; print(json.load(open("out/gate-package-manifest.json"))["s3_key"])')"
+
+"${AWS[@]}" s3 cp out/gate-lambda.zip \
+  "s3://${BUCKET_NAME}/${GATE_CODE_KEY}"
+
+"${AWS[@]}" s3 sync group_E/warehouse/ \
+  "s3://${BUCKET_NAME}/raw/warehouse/" \
+  --exclude "*" \
+  --include "*.csv"
+
+"${AWS[@]}" s3 sync out/warehouse/ \
+  "s3://${BUCKET_NAME}/curated/" \
+  --exclude "*" \
+  --include "*.parquet"
+
+"${AWS[@]}" cloudformation deploy \
+  --template-file infra/template.yaml \
+  --stack-name "$STACK_NAME" \
+  --parameter-overrides file://out/deploy-parameters.json \
+  --no-fail-on-empty-changeset
+
+"${AWS[@]}" cloudformation describe-stacks \
+  --stack-name "$STACK_NAME" \
+  --query 'Stacks[0].Outputs' \
+  --output json \
+  > out/stack-outputs.json
+
+# Keep the supplied parameter file aligned with the successful deployment.
+python - "$PARAMS_FILE" <<'PY'
+import sys
+from pathlib import Path
+
+Path(sys.argv[1]).write_text(
+    Path("out/deploy-parameters.json").read_text(),
+    encoding="utf-8",
+)
+PY
+
+echo "Deployment complete: $STACK_NAME"
+echo "Outputs saved: out/stack-outputs.json"
+echo "Parameter file updated: $PARAMS_FILE"
+echo "Role views and assistant integration are separate steps."

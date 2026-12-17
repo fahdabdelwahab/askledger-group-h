@@ -1,0 +1,12 @@
+{
+  "stack": "askledger-e-dev",
+  "stack_status": "UPDATE_COMPLETE",
+  "package_sha256": "9b43a43e1c494f55be282216341390421533a60e388eb1e581dc03dda5fde42c",
+  "http_status": 200,
+  "forbidden_query_blocked": true,
+  "audit_record_verified": true,
+  "audit_id": "78e8e483-e360-421b-bc77-712d2ead7a25",
+  "fresh_stack_creation_tested": false,
+  "allowed_role_query_tested": false,
+  "passed": true
+}
