@@ -1,4 +1,4 @@
-"""R7/R8 (Voke): the bounded agent loop.
+"""Author: Vokethe bounded agent loop.
 
     agent = Agent(llm, gate, retriever)
     record, trace = agent.run(question, role, question_id)
