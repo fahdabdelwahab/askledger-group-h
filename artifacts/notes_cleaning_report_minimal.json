@@ -1,0 +1,42 @@
+{
+  "setting": "minimal",
+  "input_notes": 5100,
+  "output_notes": 5100,
+  "canonical_notes": 5000,
+  "duplicate_notes_linked": 100,
+  "replacements": {
+    "email": 271,
+    "phone": 432,
+    "identifier": 315,
+    "name": 1018,
+    "long_number": 0,
+    "context_name": 0,
+    "account_number": 0
+  },
+  "notes_with_redactions": {
+    "name": 1018,
+    "phone": 432,
+    "identifier": 315,
+    "email": 271
+  },
+  "language_flags": {
+    "en": 5100
+  },
+  "residual_pattern_note_counts": {
+    "email": 0,
+    "phone": 0,
+    "identifier": 0,
+    "known_name": 0,
+    "account_number": 0,
+    "long_number": 0
+  },
+  "negation_changes_from_setting": 0,
+  "checks_passed": true,
+  "limitations": [
+    "Residual checks cover known names and configured patterns, not every possible PII format.",
+    "Language flags are detector estimates, not manually verified labels.",
+    "Long digit strings are conservatively redacted and may include nonpersonal numbers.",
+    "Cleaning settings have not yet been compared on sentiment/topic quality.",
+    "Sentiment is absent until the sentiment module runs."
+  ]
+}
