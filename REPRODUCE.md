@@ -119,7 +119,7 @@ python analyze_notes.py --notes group_H/notes/notes_dev.jsonl --cleaned artifact
 python policy/build_role_views.py --athena
 ```
 
-The team reported 29 statements executed. The builder skipped `advisor_notes` because that source table was absent.
+Athena executed 32 SQL statements during the role-view build. The builder skipped `advisor_notes` because that source table was absent.
 
 ## 6. Evaluate development questions
 

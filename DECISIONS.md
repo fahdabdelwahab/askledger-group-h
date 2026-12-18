@@ -21,7 +21,7 @@ When definitions conflict, we follow `metrics.yaml` and `glossary.csv` as direct
 | Save decisions in DynamoDB | Keep only terminal output | We can match the audit ID, question ID, role and decision after a request. |
 | Retrieve business rules and reuse base queries | Generate every calculation from scratch | This keeps common rules in one place. The assistant can ask for clarification or refuse a request before querying. |
 
-We published `note_insights` and `topic_terms` to `askledger_e_curated`. The role-view builder ran 29 statements. It skipped the planned view for `advisor_notes` because the source table was missing.
+We published `note_insights` and `topic_terms` to `askledger_e_curated`. The role-view builder generated 30 planned views and executed 32 SQL statements in Athena. It skipped the planned view for `advisor_notes` because the source table was missing.
 
 An analyst query returned 119,490 transactions. The gate blocked a teller’s cross-branch request and rejected a request without an API key.
 

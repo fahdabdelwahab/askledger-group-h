@@ -40,6 +40,7 @@ On December 18, 2026, we ran Group H’s hidden set once using commit `f113e7d` 
 - [Design decisions](DECISIONS.md)
 - [AI usage log](AI_USE_LOG.md)
 - [Warehouse quality findings](docs/WAREHOUSE_QUALITY_FINDINGS.md)
-- [Testing screenshots](docs/screenshots/)
+- [Fahd — Warehouse, security and sentiment screenshots](docs/screenshots/)
+- [Voke — Assistant, AWS integration and evaluation screenshots](docs/screenshots/Voke/INDEX.md)
 
 The project uses `group_H/`. We kept the existing AWS resource names so the team could continue using the same connections.

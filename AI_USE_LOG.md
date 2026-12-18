@@ -7,7 +7,7 @@ We used Claude and ChatGPT to help plan the project, write and debug code, and p
 | Date | Tool | Purpose | Output used | How we checked it |
 |---|---|---|---|---|
 | 2026-11-28 | Claude | Review the brief and divide the work | Initial project plan | Compared the plan with the brief and later team guides. |
-| 2026-12-17 | Claude | Build role views and business definitions | Scripts in `policy/` and `catalog/` | Checked the generated views. The live build ran 29 statements and skipped the missing `advisor_notes` source. |
+| 2026-12-17 | Claude | Build role views and business definitions | Scripts in `policy/` and `catalog/` | Checked the generated views. The live build executed 32 SQL statements in Athena and skipped the missing `advisor_notes` source. |
 | 2026-12-17 | Claude | Build retrieval, policy checks, the assistant and evaluation scripts | `assistant/`, `answer_questions.py` and `evaluation/` | All 16 policy checks passed. Recall at five was 0.939 for tables and 1.0 for metrics. Local development scores rose from 0.637 to 0.810 across revisions. |
 | 2026-12-17 | Claude | Analyse notes and publish insights | Topic, signal and publication scripts | Compared topic settings and checked the notes scorer. Each signal scored 1.00 F1 on development examples that also informed the rules. |
 | 2026-12-17 | Claude | Draft the technical report | Report text and figures | Compared the figures with generated results and reviewed the report as a team. |
