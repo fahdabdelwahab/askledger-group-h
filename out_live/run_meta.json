@@ -1,0 +1,11 @@
+{
+ "questions": "group_H/gold/dev_questions.json",
+ "n": 60,
+ "model": "qwen2.5-coder:7b",
+ "provider": "ollama",
+ "prompt_version": "v3.3-2026-12-17",
+ "gate": "https://hzrtgugdtg.execute-api.us-east-1.amazonaws.com/dev/sql",
+ "seconds": 1321.8,
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c"
+}

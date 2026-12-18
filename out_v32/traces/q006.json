@@ -1,0 +1,89 @@
+{
+ "id": "q006",
+ "question": "Which branch closed the most accounts in 2024?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which branch closed the most accounts in 2024?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which branch closed the most accounts in 2024?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "branches",
+     "transactions",
+     "members",
+     "branch_assignments",
+     "loans"
+    ],
+    "metrics": [
+     "account_closure_rate",
+     "dormant_account_rate",
+     "avg_balance_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "account_closure_rate"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(ac.account_id) AS accounts_closed FROM accounts ac JOIN branches b ON b.branch_id = ac.branch_id WHERE ac.closed_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' AND ac.is_deleted = 0 GROUP BY b.branch_name ORDER BY accounts_closed DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "accounts_closed"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Eastport branch closed the most accounts in 2024 with 27 closed accounts.: Eastport, 27 (1 rows). Period: 2024. SQL: SELECT b.branch_name, COUNT(ac.account_id) AS accounts_closed FROM accounts ac JOIN branches b ON b.branch_id = ac.branch_id WHERE ac.closed_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' AND ac.is_deleted = 0 GROUP BY b.branch_name ORDER BY accounts_closed DESC LIMIT 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 9530,
+ "latency_s": 13.68
+}

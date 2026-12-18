@@ -1,0 +1,91 @@
+{
+ "id": "q003",
+ "question": "Which fiscal quarter of FY2026 had the highest total withdrawals in CAD?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which fiscal quarter of FY2026 had the highest total withdrawals in CAD?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which fiscal quarter of FY2026 had the highest total withdrawals in CAD?"
+   },
+   "output": {
+    "tables": [
+     "transactions",
+     "dim_date",
+     "fx_rates",
+     "products",
+     "loans",
+     "accounts"
+    ],
+    "metrics": [
+     "total_withdrawals_cad",
+     "net_flow_cad",
+     "total_deposits_cad",
+     "fee_income_cad",
+     "avg_balance_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "total_withdrawals_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "net_flow_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, 0 AS is_reversed, 0 AS is_deleted, 1 AS is_current FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date) SELECT fiscal_quarter, SUM(amount_cad) AS total_withdrawals_cad FROM t WHERE txn_type = 'withdrawal' AND fiscal_year = 2026 GROUP BY fiscal_quarter ORDER BY total_withdrawals_cad DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "fiscal_quarter",
+     "total_withdrawals_cad"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 2063032
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The fiscal quarter of FY2026 with the highest total withdrawals in CAD was Q4, with a total of $3,413,697.92.: 4, 3413697.915724001 (1 rows). Metric: total_withdrawals_cad (Sum of withdrawal transactions in CAD for a period. Rules: txn_type = 'withdrawal'; every other rule as total_deposits_cad. Payments and transfers are not withdrawals.) Period: FY2026. SQL: WITH t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, 0 AS is_reversed, 0 AS is_deleted, 1 AS is_current FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date) SELECT fiscal_quarter, SUM(amount_cad) AS total_withdrawals_cad FROM t WHERE txn_type = 'withdrawal' AND fiscal_year = 2026 GROUP BY fiscal_quarter ORDER BY total_withdrawals_cad DESC LIMIT 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 8941,
+ "latency_s": 16.3
+}

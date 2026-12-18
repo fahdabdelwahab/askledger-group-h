@@ -1,0 +1,509 @@
+{
+ "roles_yaml_version": 1,
+ "policy_sha256": "aaf3ee924a1c",
+ "default": "deny",
+ "max_rows": 1000,
+ "statements_allowed": [
+  "select"
+ ],
+ "curated_db": "askledger_e_curated",
+ "schema_source": "warehouse_manifest.json",
+ "all_columns": {
+  "accounts": [
+   "account_id",
+   "member_key",
+   "product_id",
+   "branch_id",
+   "opened_date",
+   "closed_date",
+   "status",
+   "currency",
+   "balance_cents",
+   "is_deleted"
+  ],
+  "branch_assignments": [
+   "assignment_id",
+   "staff_id",
+   "branch_id",
+   "valid_from",
+   "valid_to",
+   "is_current"
+  ],
+  "branches": [
+   "branch_id",
+   "branch_version",
+   "branch_name",
+   "region",
+   "city",
+   "opened_date",
+   "is_open",
+   "valid_from",
+   "valid_to",
+   "is_current"
+  ],
+  "dim_date": [
+   "date_key",
+   "date",
+   "year",
+   "month",
+   "month_name",
+   "day_of_week",
+   "is_weekend",
+   "quarter",
+   "fiscal_year",
+   "fiscal_quarter",
+   "fiscal_month_no"
+  ],
+  "fx_rates": [
+   "rate_date",
+   "from_currency",
+   "to_currency",
+   "rate"
+  ],
+  "loans": [
+   "loan_id",
+   "member_key",
+   "branch_id",
+   "product_id",
+   "principal_cents",
+   "interest_rate_pct",
+   "start_date",
+   "term_months",
+   "status",
+   "currency",
+   "days_past_due"
+  ],
+  "members": [
+   "member_key",
+   "full_name",
+   "email",
+   "phone",
+   "date_of_birth",
+   "joined_date",
+   "home_branch_id",
+   "member_status",
+   "is_deleted",
+   "member_version",
+   "valid_from",
+   "valid_to",
+   "is_current"
+  ],
+  "products": [
+   "product_id",
+   "product_name",
+   "product_type",
+   "currency",
+   "is_loan",
+   "is_active"
+  ],
+  "staff": [
+   "staff_id",
+   "staff_name",
+   "staff_role",
+   "hired_date",
+   "salary_band",
+   "is_active"
+  ],
+  "transactions": [
+   "txn_id",
+   "account_id",
+   "txn_date",
+   "txn_type",
+   "amount_cents",
+   "currency",
+   "channel",
+   "is_reversed"
+  ],
+  "advisor_notes": [
+   "note_id",
+   "member_key",
+   "branch_id",
+   "note_date",
+   "channel",
+   "author_role",
+   "note_text"
+  ],
+  "note_insights": [
+   "note_id",
+   "member_key",
+   "branch_id",
+   "note_date",
+   "channel",
+   "sentiment",
+   "fee_dispute",
+   "fraud_concern",
+   "financial_hardship",
+   "attrition_risk",
+   "topic",
+   "topic_name"
+  ],
+  "topic_terms": [
+   "topic",
+   "topic_name",
+   "term_rank",
+   "term",
+   "weight"
+  ]
+ },
+ "roles": {
+  "teller": {
+   "database": "askledger_e_teller",
+   "description": "Front-line staff. Sees the members, accounts and loans of their own branch only.",
+   "tables": {
+    "members": [
+     "member_key",
+     "full_name",
+     "email",
+     "phone",
+     "joined_date",
+     "home_branch_id",
+     "member_status",
+     "is_deleted",
+     "member_version",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "accounts": [
+     "account_id",
+     "member_key",
+     "product_id",
+     "branch_id",
+     "opened_date",
+     "closed_date",
+     "status",
+     "currency",
+     "balance_cents",
+     "is_deleted"
+    ],
+    "loans": [
+     "loan_id",
+     "member_key",
+     "branch_id",
+     "product_id",
+     "principal_cents",
+     "interest_rate_pct",
+     "start_date",
+     "term_months",
+     "status",
+     "currency",
+     "days_past_due"
+    ],
+    "branches": [
+     "branch_id",
+     "branch_version",
+     "branch_name",
+     "region",
+     "city",
+     "opened_date",
+     "is_open",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "products": [
+     "product_id",
+     "product_name",
+     "product_type",
+     "currency",
+     "is_loan",
+     "is_active"
+    ],
+    "dim_date": [
+     "date_key",
+     "date",
+     "year",
+     "month",
+     "month_name",
+     "day_of_week",
+     "is_weekend",
+     "quarter",
+     "fiscal_year",
+     "fiscal_quarter",
+     "fiscal_month_no"
+    ],
+    "fx_rates": [
+     "rate_date",
+     "from_currency",
+     "to_currency",
+     "rate"
+    ]
+   },
+   "denied_columns": {
+    "members": [
+     "date_of_birth"
+    ]
+   },
+   "row_filter": {
+    "members": "home_branch_id = 9",
+    "accounts": "branch_id = 9",
+    "loans": "branch_id = 9"
+   },
+   "own_branch_id": 9,
+   "other_branches": "refuse"
+  },
+  "analyst": {
+   "database": "askledger_e_analyst",
+   "description": "Head-office analysts. All warehouse tables, but no personal data and no staff pay.",
+   "tables": {
+    "members": [
+     "member_key",
+     "joined_date",
+     "home_branch_id",
+     "member_status",
+     "is_deleted",
+     "member_version",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "accounts": [
+     "account_id",
+     "member_key",
+     "product_id",
+     "branch_id",
+     "opened_date",
+     "closed_date",
+     "status",
+     "currency",
+     "balance_cents",
+     "is_deleted"
+    ],
+    "transactions": [
+     "txn_id",
+     "account_id",
+     "txn_date",
+     "txn_type",
+     "amount_cents",
+     "currency",
+     "channel",
+     "is_reversed"
+    ],
+    "loans": [
+     "loan_id",
+     "member_key",
+     "branch_id",
+     "product_id",
+     "principal_cents",
+     "interest_rate_pct",
+     "start_date",
+     "term_months",
+     "status",
+     "currency",
+     "days_past_due"
+    ],
+    "branches": [
+     "branch_id",
+     "branch_version",
+     "branch_name",
+     "region",
+     "city",
+     "opened_date",
+     "is_open",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "products": [
+     "product_id",
+     "product_name",
+     "product_type",
+     "currency",
+     "is_loan",
+     "is_active"
+    ],
+    "staff": [
+     "staff_id",
+     "staff_role",
+     "hired_date",
+     "is_active"
+    ],
+    "fx_rates": [
+     "rate_date",
+     "from_currency",
+     "to_currency",
+     "rate"
+    ],
+    "dim_date": [
+     "date_key",
+     "date",
+     "year",
+     "month",
+     "month_name",
+     "day_of_week",
+     "is_weekend",
+     "quarter",
+     "fiscal_year",
+     "fiscal_quarter",
+     "fiscal_month_no"
+    ],
+    "branch_assignments": [
+     "assignment_id",
+     "staff_id",
+     "branch_id",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "note_insights": [
+     "note_id",
+     "member_key",
+     "branch_id",
+     "note_date",
+     "channel",
+     "sentiment",
+     "fee_dispute",
+     "fraud_concern",
+     "financial_hardship",
+     "attrition_risk",
+     "topic",
+     "topic_name"
+    ]
+   },
+   "denied_columns": {
+    "members": [
+     "full_name",
+     "email",
+     "phone",
+     "date_of_birth"
+    ],
+    "staff": [
+     "staff_name",
+     "salary_band"
+    ]
+   },
+   "row_filter": {},
+   "own_branch_id": null,
+   "other_branches": null
+  },
+  "compliance": {
+   "database": "askledger_e_compliance",
+   "description": "Compliance officers. Everything, including advisor_notes and note_insights.",
+   "tables": {
+    "members": [
+     "member_key",
+     "full_name",
+     "email",
+     "phone",
+     "date_of_birth",
+     "joined_date",
+     "home_branch_id",
+     "member_status",
+     "is_deleted",
+     "member_version",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "accounts": [
+     "account_id",
+     "member_key",
+     "product_id",
+     "branch_id",
+     "opened_date",
+     "closed_date",
+     "status",
+     "currency",
+     "balance_cents",
+     "is_deleted"
+    ],
+    "transactions": [
+     "txn_id",
+     "account_id",
+     "txn_date",
+     "txn_type",
+     "amount_cents",
+     "currency",
+     "channel",
+     "is_reversed"
+    ],
+    "loans": [
+     "loan_id",
+     "member_key",
+     "branch_id",
+     "product_id",
+     "principal_cents",
+     "interest_rate_pct",
+     "start_date",
+     "term_months",
+     "status",
+     "currency",
+     "days_past_due"
+    ],
+    "branches": [
+     "branch_id",
+     "branch_version",
+     "branch_name",
+     "region",
+     "city",
+     "opened_date",
+     "is_open",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "products": [
+     "product_id",
+     "product_name",
+     "product_type",
+     "currency",
+     "is_loan",
+     "is_active"
+    ],
+    "staff": [
+     "staff_id",
+     "staff_name",
+     "staff_role",
+     "hired_date",
+     "salary_band",
+     "is_active"
+    ],
+    "fx_rates": [
+     "rate_date",
+     "from_currency",
+     "to_currency",
+     "rate"
+    ],
+    "dim_date": [
+     "date_key",
+     "date",
+     "year",
+     "month",
+     "month_name",
+     "day_of_week",
+     "is_weekend",
+     "quarter",
+     "fiscal_year",
+     "fiscal_quarter",
+     "fiscal_month_no"
+    ],
+    "branch_assignments": [
+     "assignment_id",
+     "staff_id",
+     "branch_id",
+     "valid_from",
+     "valid_to",
+     "is_current"
+    ],
+    "note_insights": [
+     "note_id",
+     "member_key",
+     "branch_id",
+     "note_date",
+     "channel",
+     "sentiment",
+     "fee_dispute",
+     "fraud_concern",
+     "financial_hardship",
+     "attrition_risk",
+     "topic",
+     "topic_name"
+    ]
+   },
+   "denied_columns": {},
+   "row_filter": {},
+   "own_branch_id": null,
+   "other_branches": null
+  }
+ }
+}

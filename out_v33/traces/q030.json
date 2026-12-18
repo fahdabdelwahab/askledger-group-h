@@ -1,0 +1,146 @@
+{
+ "id": "q030",
+ "question": "Show the number of new members for each branch in August 2026.",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Show the number of new members for each branch in August 2026.",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Show the number of new members for each branch in August 2026."
+   },
+   "output": {
+    "tables": [
+     "members",
+     "branches",
+     "transactions",
+     "dim_date",
+     "branch_assignments",
+     "accounts"
+    ],
+    "metrics": [
+     "new_members",
+     "cross_sell_ratio",
+     "active_member_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "new_members"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "cross_sell_ratio"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region, 0 AS is_deleted, 1 AS is_current FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0) SELECT b.branch_name, COUNT(DISTINCT m.member_key) AS new_members FROM m JOIN dim_date d ON d.date = m.joined_date WHERE m.joined_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' GROUP BY b.branch_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Column 'branch_name' could not be resolved for table: 'b'. Line: 1, Col: 299",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region, 0 AS is_deleted, 1 AS is_current FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0) SELECT m.home_branch_id, COUNT(DISTINCT m.member_key) AS new_members FROM m WHERE m.joined_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' GROUP BY m.home_branch_id",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "home_branch_id",
+     "new_members"
+    ],
+    "row_count": 11,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region, 0 AS is_deleted, 1 AS is_current FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0) SELECT m.home_branch_id, COUNT(DISTINCT m.member_key) AS new_members FROM m WHERE m.joined_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' GROUP BY m.home_branch_id",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "home_branch_id",
+     "new_members"
+    ],
+    "row_count": 11,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 8,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT home_branch_id, COUNT(DISTINCT member_key) AS new_members FROM members WHERE joined_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' AND is_current = 1 AND is_deleted = 0 GROUP BY home_branch_id",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "home_branch_id",
+     "new_members"
+    ],
+    "row_count": 11,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Result: 1, 2; 2, 8; 3, 5; 4, 2; 5, 1 ... (11 rows). Metric: new_members (Members who joined in a period. Rules: Distinct member_key, current version, is_deleted = 0, joined_date inside the period. Closed members still count: they did join.) Period: August, 2026. SQL: SELECT home_branch_id, COUNT(DISTINCT member_key) AS new_members FROM members WHERE joined_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' AND is_current = 1 AND is_deleted = 0 GROUP BY home_branch_id. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 24374,
+ "latency_s": 33.25
+}

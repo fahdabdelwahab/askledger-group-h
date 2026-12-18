@@ -1,0 +1,125 @@
+{
+ "id": "q007",
+ "question": "Which 5 branches have the highest cross-sell ratio?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which 5 branches have the highest cross-sell ratio?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which 5 branches have the highest cross-sell ratio?"
+   },
+   "output": {
+    "tables": [
+     "branches",
+     "members",
+     "accounts",
+     "products",
+     "branch_assignments",
+     "loans"
+    ],
+    "metrics": [
+     "cross_sell_ratio"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "cross_sell_ratio"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 4,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0), ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), cross_sell AS (\n  SELECT\n    m.home_branch_id,\n    m.region,\n    COUNT(DISTINCT a.product_id) AS product_count\n  FROM\n    m\n  JOIN\n    ac ON ac.member_key = m.member_key AND ac.is_deleted = 0\n  GROUP BY\n    m.home_branch_id,\n    m.region\n)\nSELECT\n  branch_name,\n  region,\n  product_count,\n  RANK() OVER (PARTITION BY region ORDER BY product_count DESC) AS rank\nFROM\n  cross_sell\nJOIN\n  branches b ON b.branch_id = cross_sell.home_branch_id AND b.is_current = 1\nORDER BY\n  region,\n  rank\nLIMIT 5",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Unknown column: is_deleted",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0), ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT b.branch_name, AVG(DISTINCT p.product_name) AS cross_sell_ratio FROM m JOIN ac ON m.member_key = ac.member_key JOIN l ON m.member_key = l.member_key JOIN branches b ON m.home_branch_id = b.branch_id WHERE m.is_current = 1 AND ac.is_current = 1 AND l.is_current = 1 GROUP BY b.branch_name ORDER BY cross_sell_ratio DESC LIMIT 5",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Unknown column: is_current",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0), ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT b.branch_name, AVG(DISTINCT p.product_name) AS cross_sell_ratio FROM m JOIN ac ON m.member_key = ac.member_key JOIN l ON m.member_key = l.member_key JOIN branches b ON m.home_branch_id = b.branch_id WHERE m.is_current = 1 AND ac.is_current = 1 AND l.is_current = 1 GROUP BY b.branch_name ORDER BY cross_sell_ratio DESC LIMIT 5",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Unknown column: is_current",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH m AS (SELECT mm.member_key, mm.joined_date, mm.home_branch_id, mm.member_status, b.branch_name, b.region FROM members mm JOIN branches b ON b.branch_id = mm.home_branch_id AND b.is_current = 1 WHERE mm.is_current = 1 AND mm.is_deleted = 0), ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT b.branch_name, AVG(DISTINCT p.product_name) AS cross_sell_ratio FROM m JOIN ac ON m.member_key = ac.member_key JOIN products p ON ac.product_id = p.product_id JOIN branches b ON m.home_branch_id = b.branch_id WHERE m.is_current = 1 AND ac.is_current = 1 AND p.is_current = 1 AND b.is_current = 1 GROUP BY b.branch_name ORDER BY cross_sell_ratio DESC LIMIT 5",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Unknown column: is_current",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "I could not produce a valid query within the step budget.",
+ "tokens": 26098,
+ "latency_s": 40.41
+}

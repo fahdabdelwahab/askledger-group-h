@@ -1,0 +1,27 @@
+{
+ "id": "q054",
+ "question": "How many members used the mobile app last week?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many members used the mobile app last week?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The data cannot answer this: No app, website or online-banking usage logs are held."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The data cannot answer this: No app, website or online-banking usage logs are held.",
+ "tokens": 0,
+ "latency_s": 0.0
+}

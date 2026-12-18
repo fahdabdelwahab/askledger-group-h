@@ -1,0 +1,125 @@
+{
+ "id": "q048",
+ "question": "How many tellers work at each branch?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many tellers work at each branch?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many tellers work at each branch?"
+   },
+   "output": {
+    "tables": [
+     "branches",
+     "branch_assignments",
+     "staff",
+     "transactions",
+     "accounts",
+     "members"
+    ],
+    "metrics": []
+   }
+  },
+  {
+   "n": 3,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(DISTINCT ba.staff_id) AS teller_count FROM branches b JOIN branch_assignments ba ON b.branch_id = ba.branch_id WHERE ba.is_current = 1 AND b.is_current = 1 GROUP BY b.branch_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "teller_count"
+    ],
+    "row_count": 12,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 4,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(DISTINCT ba.staff_id) AS teller_count FROM branches b JOIN branch_assignments ba ON b.branch_id = ba.branch_id WHERE ba.is_current = 1 GROUP BY b.branch_name ORDER BY teller_count DESC LIMIT 10",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "teller_count"
+    ],
+    "row_count": 10,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(DISTINCT ba.staff_id) AS teller_count FROM branches b JOIN branch_assignments ba ON b.branch_id = ba.branch_id WHERE ba.is_current = 1 AND b.is_current = 1 GROUP BY b.branch_name ORDER BY teller_count DESC LIMIT 10",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "teller_count"
+    ],
+    "row_count": 10,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(DISTINCT ba.staff_id) AS teller_count FROM branches b JOIN branch_assignments ba ON b.branch_id = ba.branch_id WHERE ba.is_current = 1 GROUP BY b.branch_name ORDER BY teller_count DESC LIMIT 10",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "teller_count"
+    ],
+    "row_count": 10,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The branches with the most tellers are Northgate and Hillcrest, each with 13 tellers.: Hillcrest, 13; Northgate, 13; Pinecrest, 11; Fairmont, 11; Fairmont Main, 11 ... (10 rows). Period: as of 2026-11-01. SQL: SELECT b.branch_name, COUNT(DISTINCT ba.staff_id) AS teller_count FROM branches b JOIN branch_assignments ba ON b.branch_id = ba.branch_id WHERE ba.is_current = 1 GROUP BY b.branch_name ORDER BY teller_count DESC LIMIT 10. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 25535,
+ "latency_s": 33.92
+}

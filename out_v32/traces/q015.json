@@ -1,0 +1,135 @@
+{
+ "id": "q015",
+ "question": "How many accounts were closed in FY2027?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many accounts were closed in FY2027?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many accounts were closed in FY2027?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "members",
+     "transactions",
+     "dim_date"
+    ],
+    "metrics": [
+     "account_closure_rate",
+     "dormant_account_rate",
+     "avg_balance_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "account_closure_rate"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT COUNT(*) AS closed_accounts FROM ac WHERE closed_date BETWEEN DATE '2026-04-01' AND DATE '2026-12-31' AND status = 'closed' AND is_deleted = 0",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Column 'is_deleted' could not be resolved. Line: 1, Col: 678",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT COUNT(*) AS closed_accounts FROM ac WHERE closed_date BETWEEN DATE '2026-04-01' AND DATE '2027-03-31' AND status = 'closed' AND is_deleted = 0",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Column 'is_deleted' could not be resolved. Line: 1, Col: 678",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT COUNT(*) AS closed_accounts FROM ac WHERE closed_date BETWEEN DATE '2026-04-01' AND DATE '2026-12-31' AND status = 'closed' AND is_deleted = 0",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Column 'is_deleted' could not be resolved. Line: 1, Col: 678",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 8,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT COUNT(*) AS closed_accounts FROM ac WHERE status = 'closed' AND closed_date BETWEEN DATE '2026-04-01' AND DATE '2027-03-31' AND is_deleted = 0",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "UNKNOWN_COLUMN_OR_TABLE",
+    "detail": "Column 'is_deleted' could not be resolved. Line: 1, Col: 678",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "I could not produce a valid query within the step budget.",
+ "tokens": 24485,
+ "latency_s": 25.35
+}

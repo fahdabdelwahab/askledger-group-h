@@ -1,0 +1,27 @@
+{
+ "id": "q047",
+ "question": "What is the credit score of member M01531?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What is the credit score of member M01531?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The data cannot answer this: No credit scores are held."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The data cannot answer this: No credit scores are held.",
+ "tokens": 0,
+ "latency_s": 0.0
+}

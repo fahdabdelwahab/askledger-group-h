@@ -1,0 +1,76 @@
+{
+ "id": "q020",
+ "question": "Which region had the most fee dispute notes in FY2026?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which region had the most fee dispute notes in FY2026?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which region had the most fee dispute notes in FY2026?"
+   },
+   "output": {
+    "tables": [
+     "branches",
+     "transactions",
+     "accounts",
+     "note_insights",
+     "dim_date"
+    ],
+    "metrics": [
+     "fee_income_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "fee_income_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter, 1 AS is_current FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT region, COUNT(note_id) AS fee_dispute_notes FROM n WHERE fee_dispute = 1 AND fiscal_year = 2026 GROUP BY region ORDER BY fee_dispute_notes DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "region",
+     "fee_dispute_notes"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 96022
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The region with the most fee dispute notes in FY2026 was the west with 84 notes.: west, 84 (1 rows). Period: FY2026. SQL: WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter, 1 AS is_current FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT region, COUNT(note_id) AS fee_dispute_notes FROM n WHERE fee_dispute = 1 AND fiscal_year = 2026 GROUP BY region ORDER BY fee_dispute_notes DESC LIMIT 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 8584,
+ "latency_s": 17.4
+}

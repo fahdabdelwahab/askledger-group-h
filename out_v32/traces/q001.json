@@ -1,0 +1,122 @@
+{
+ "id": "q001",
+ "question": "Through which channel did most fraud concern notes come in 2025?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.2-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Through which channel did most fraud concern notes come in 2025?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Through which channel did most fraud concern notes come in 2025?"
+   },
+   "output": {
+    "tables": [
+     "note_insights",
+     "transactions",
+     "accounts"
+    ],
+    "metrics": []
+   }
+  },
+  {
+   "n": 3,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, COUNT(*) AS fraud_concern_count FROM n WHERE fraud_concern = 1 AND YEAR = 2025 GROUP BY channel ORDER BY fraud_concern_count DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "channel",
+     "fraud_concern_count"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 4,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, SUM(fraud_concern) AS fraud_concern_count FROM n WHERE YEAR = 2025 GROUP BY channel ORDER BY fraud_concern_count DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "channel",
+     "fraud_concern_count"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, SUM(fraud_concern) AS fraud_concern_count FROM n WHERE YEAR = 2025 GROUP BY channel ORDER BY fraud_concern_count DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "channel",
+     "fraud_concern_count"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, SUM(fraud_concern) AS fraud_concern_count FROM n WHERE YEAR = 2025 GROUP BY channel ORDER BY fraud_concern_count DESC LIMIT 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "channel",
+     "fraud_concern_count"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Most fraud concern notes came in through the phone channel.: phone, 61 (1 rows). Period: 2025. SQL: WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, SUM(fraud_concern) AS fraud_concern_count FROM n WHERE YEAR = 2025 GROUP BY channel ORDER BY fraud_concern_count DESC LIMIT 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 20011,
+ "latency_s": 17.34
+}
