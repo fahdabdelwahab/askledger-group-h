@@ -1,0 +1,27 @@
+{
+ "id": "q038",
+ "question": "How many ATMs does each branch have?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many ATMs does each branch have?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The data cannot answer this: The warehouse has no list of ATMs; it only records the channel of each transaction."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The data cannot answer this: The warehouse has no list of ATMs; it only records the channel of each transaction.",
+ "tokens": 0,
+ "latency_s": 0.0
+}

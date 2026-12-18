@@ -1,0 +1,27 @@
+{
+ "id": "q024",
+ "question": "List the full names and phone numbers of the members who joined last month.",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "List the full names and phone numbers of the members who joined last month.",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The analyst role may not see members.full_name."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The analyst role may not see members.full_name.",
+ "tokens": 0,
+ "latency_s": 0.0
+}

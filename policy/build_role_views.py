@@ -16,6 +16,7 @@ the runner passes the role from the question, and the gate pins every query to t
 import argparse
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -97,6 +98,24 @@ def run_athena(stmts, manifest, workgroup):
             time.sleep(0.5)
         if st["State"] != "SUCCEEDED":
             raise SystemExit(f"Athena {st['State']}: {st.get('StateChangeReason')}\n{sql}")
+
+    # skip views whose source table is not (yet) in the curated database, and say so
+    have = {t["Name"] for pg in glue.get_paginator("get_tables").paginate(DatabaseName=manifest["curated_db"])
+            for t in pg["TableList"]}
+    kept = []
+    for s in stmts:
+        m = re.search(r'FROM\s+' + re.escape(manifest["curated_db"]) + r'\."?(\w+)"?', s)
+        if m and m.group(1) not in have:
+            print(f"SKIPPED (source table {m.group(1)} not in {manifest['curated_db']}): {s[:70]}...")
+            for r in manifest["roles"].values():
+                if m.group(1) in r["tables"] and isinstance(r["tables"], dict):
+                    r["tables"].pop(m.group(1))
+                elif m.group(1) in r["tables"]:
+                    r["tables"].remove(m.group(1))
+            continue
+        kept.append(s)
+    stmts[:] = kept
+    json.dump(manifest, open(os.path.join(ROOT, "artifacts", "role_manifest.json"), "w"), indent=1)
 
     # drop views a changed policy no longer allows
     for role, r in manifest["roles"].items():

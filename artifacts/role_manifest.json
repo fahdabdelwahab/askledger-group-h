@@ -485,15 +485,6 @@
      "valid_to",
      "is_current"
     ],
-    "advisor_notes": [
-     "note_id",
-     "member_key",
-     "branch_id",
-     "note_date",
-     "channel",
-     "author_role",
-     "note_text"
-    ],
     "note_insights": [
      "note_id",
      "member_key",

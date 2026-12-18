@@ -1,0 +1,37 @@
+{
+ "id": "q050",
+ "question": "How many customers left recently?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many customers left recently?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "clarify",
+    "reason": "Which period do you mean by 'recently' (for example the last fiscal quarter, or since a date)?"
+   }
+  },
+  {
+   "n": 2,
+   "tool": "ask_user",
+   "input": {
+    "question": "Which period do you mean by 'recently' (for example the last fiscal quarter, or since a date)?"
+   },
+   "output": {
+    "status": "asked"
+   }
+  }
+ ],
+ "action": "clarify",
+ "answer": "Which period do you mean by 'recently' (for example the last fiscal quarter, or since a date)?",
+ "tokens": 0,
+ "latency_s": 0.0
+}
