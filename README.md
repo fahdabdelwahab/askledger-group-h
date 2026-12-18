@@ -26,11 +26,15 @@ Fahd Ibrahim Abdelwahab built the warehouse, infrastructure, SQL gate, audit che
 
 The live score predates the date correction in commit `839215a`. A new live score has yet to be confirmed. These results cover development data only.
 
-## Start here
+## Project Documentation
 
-- [Reproduction guide](REPRODUCE.md) covers setup, deployment, development checks and submission outputs.
-- [Design decisions](DECISIONS.md) explains the business rules and known limitations.
-- [AI usage log](AI_USE_LOG.md) records both contributors’ use of AI.
-- [Warehouse findings](docs/WAREHOUSE_QUALITY_FINDINGS.md) and [screenshots](docs/screenshots/) document the checks.
+- [Setup and reproduction guide](REPRODUCE.md)
+- [Technical design decisions](DECISIONS.md)
+- [AI usage log](AI_USE_LOG.md)
+- [Warehouse quality findings](docs/WAREHOUSE_QUALITY_FINDINGS.md)
+- [Testing evidence](docs/screenshots/)
 
-Use `group_H/` for all inputs. The existing AWS identifiers retain `askledger-e` and `askledger_e` so the shared connections keep working. Keep credentials, API keys and private connection files out of Git and the submission ZIP.
+## Configuration
+
+The project uses the Group H dataset. Existing AWS resource
+identifiers are preserved for deployment compatibility.
