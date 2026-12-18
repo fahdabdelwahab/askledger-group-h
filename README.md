@@ -1,40 +1,45 @@
-# AskLedger • Group H
+# AskLedger | Group H
 
-AskLedger answers banking questions for the fictional Fenwick-Alder Credit Union. A teller at Fairmont can ask about branch 9. If the teller requests accounts at branch 1, the SQL gate blocks the request and records the decision in DynamoDB.
+AskLedger lets staff at the fictional Fenwick-Alder Credit Union ask banking questions in everyday language. Staff can also ask about patterns in customer notes, such as fee disputes or fraud concerns.
+
+A teller at Fairmont, for example, can ask about branch 9. When we tested a request for branch 1, the SQL gate blocked it before Athena scanned any data. We matched the audit ID in the response to the record in DynamoDB.
 
 ## How it works
 
-1. The warehouse pipeline converts ten Group H CSV tables into Parquet for S3, Glue and Athena. It removes exact transaction duplicates and preserves history, reversals and soft deletes.
-2. The runner supplies the role. The assistant retrieves business rules and can clarify or refuse a request. SQL goes through API Gateway and Lambda before Athena queries role views.
-3. The notes pipeline masks personal details, links duplicates and predicts sentiment. It adds topics and four signals for queries about customer concerns.
-
-Fahd Ibrahim Abdelwahab built the warehouse, infrastructure, SQL gate, audit checks, cleaning and sentiment pipeline. Voke Akatugba built the role views, catalogue, assistant, topics, signals, publication and evaluation runners.
+- We converted ten Group H tables to Parquet, stored them in S3 and registered them in AWS Glue.
+- The assistant checks the request against the user’s role and looks up the relevant business rules. It can ask for clarification, refuse the request or send SQL through the gate to Athena.
+- The notes pipeline masks personal details, links duplicate notes and identifies sentiment, topics and four customer concerns.
 
 ## Development results
 
 | Check | Result |
 |---|---|
-| Transactions | 119,788 raw rows, 119,490 after removing 298 duplicates |
-| Warehouse quality | 88/89 checks passed. Two historical branch assignments have reversed dates. |
-| Local SQL validation | 45 official and 23 additional cases passed |
-| Live gate | Analyst count returned 119,490. Cross-branch access was blocked and logged. A request without a key was rejected. |
-| Assistant v3.3, 60 development questions | 0.810 locally and 0.605 through AWS, with zero reported safety violations in both runs |
-| Notes | 5,100 IDs, 5,000 distinct notes |
-| Sentiment macro-F1 | 0.9927 on 121 held-out examples. The score across all 600 development labels was 0.997 and includes training examples. |
-| Four signals | Each scored 1.00 F1 on development data. Development examples informed the rules. |
-| Privacy checks | No contact or name leaks detected in 600 scored notes |
+| Transactions | We removed 298 exact duplicates, leaving 119,490 transactions. |
+| Warehouse quality | 88 of 89 checks passed. Two historical assignments had an end date before the start date. |
+| SQL validation | All 45 official cases and 23 additional cases passed locally. |
+| Assistant v3.3 | Across 60 development questions, the score was 0.810 locally and 0.605 on AWS. Both runs reported zero safety violations. |
+| Notes | 5,100 original IDs represented 5,000 distinct notes. |
+| Sentiment | Macro-F1 was 0.9927 on 121 held-out notes. |
+| Privacy | The scorer detected no contact or name leaks in 600 labelled notes. |
 
-The live score predates the date correction in commit `839215a`. A new live score has yet to be confirmed. These results cover development data only.
+The AWS score above came from the run that exposed a date comparison issue. We corrected it before the hidden evaluation.
 
-## Project Documentation
+## Hidden evaluation
+
+On December 18, 2026, we ran Group H’s hidden set once using commit `f113e7d` and agent v3.3.1. The run produced 60 question responses, 60 matching traces and 799 note results. These counts show coverage. The instructor scores the submitted answers.
+
+## Team
+
+**Fahd Ibrahim Abdelwahab** built the warehouse, AWS infrastructure, SQL gate, audit checks, note cleaning and sentiment model.
+
+**Voke Akatugba** built the role views, catalogue, assistant, topics, signals and evaluation scripts. She ran the hidden evaluation.
+
+## Project documentation
 
 - [Setup and reproduction guide](REPRODUCE.md)
-- [Technical design decisions](DECISIONS.md)
+- [Design decisions](DECISIONS.md)
 - [AI usage log](AI_USE_LOG.md)
 - [Warehouse quality findings](docs/WAREHOUSE_QUALITY_FINDINGS.md)
-- [Testing evidence](docs/screenshots/)
+- [Testing screenshots](docs/screenshots/)
 
-## Configuration
-
-The project uses the Group H dataset. Existing AWS resource
-identifiers are preserved for deployment compatibility.
+The project uses `group_H/`. We kept the existing AWS resource names so the team could continue using the same connections.

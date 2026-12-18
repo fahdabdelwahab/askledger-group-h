@@ -1,6 +1,6 @@
 # Reproduce AskLedger Group H
 
-Run commands from the repository root. Use a clean working copy so generated reports do not overwrite evidence you want to keep. The integrated code and saved models are in commit `839215a`.
+Run commands from the repository root. Use a clean working copy so generated reports do not overwrite evidence you want to keep. We used commit `f113e7d` for the hidden run. Steps 1–6 use development data. Step 7 documents the completed run.
 
 ## 1. Set up Python
 
@@ -9,7 +9,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r gate/requirements.txt -r notes/requirements.txt
 python -m pip install duckdb pandas pyarrow scikit-learn joblib cfn-lint
-git rev-parse HEAD
+git rev-parse HEAD  # Optional in a Git checkout
 ```
 
 ## 2. Check the warehouse and SQL gate
@@ -102,7 +102,7 @@ set +a
 python scripts/demo_gate.py && python scripts/demo_audit.py
 ```
 
-Expect zero rows and zero bytes scanned for the blocked teller request. Match the audit ID and decision in DynamoDB. HTTP 200 alone does not establish success.
+Keep the connection file out of the submission ZIP. Expect zero rows and zero bytes scanned for the blocked teller request. Match the audit ID and decision in DynamoDB. HTTP 200 alone does not establish success.
 
 ## 5. Build the catalogue and views
 
@@ -134,66 +134,58 @@ python Starter_Kit/score_sql.py --questions group_H/gold/dev_questions.json --an
 
 The local command is a three-question smoke test. Full previous reports are in `evaluation/results/`. Inspect the new live traces for account and loan queries using the corrected date.
 
-## 7. Hidden-set evaluation
+## 7. Hidden evaluation record
 
-Use the submitted scripts and saved models for one Group H run without retraining or tuning. If either input has already been processed, preserve the existing results and do not repeat that run.
+Voke ran both Group H inputs once on December 18, 2026, from about 12:30 to 1:20 a.m. EST. She used commit `f113e7d`, agent `v3.3.1-2026-12-17-athena-date` and `qwen2.5-coder:7b` through Ollama. Questions went through the deployed `askledger-e-api-dev` gate.
 
-The submission includes both result files and the evidence from the same run.
+The four commands below come from `logs/HIDDEN_RUN_COMMANDS.md`. They document the completed run. Do not repeat the hidden evaluation.
 
-- `hidden_answers.jsonl`
-- `hidden_notes_results.json`
-- Question traces
-- Execution commands and log
-
-### One-time procedure
-
-Use a separate clean working copy. Keep `hidden/` and `out_hidden/` out of Git. Place the two Blackboard inputs in `hidden/`. Load the gate settings from step 4 and the model settings from step 6. Verify the setup with development data first.
-
-Save the entire block below as `run_group_h.sh` in the repository root. Run it with `bash run_group_h.sh` only for the authorized one-time execution. The script copies itself to preserve the commands. Keep the original execution evidence if the actual procedure differs.
-
-```bash
-set -euo pipefail
-: "${GATE_URL:?Load the connection file}" "${GATE_API_KEY:?Load the connection file}"
-for f in hidden/hidden_questions.jsonl hidden/hidden_notes.jsonl artifacts/models/topic_model.pkl artifacts/sentiment_model.joblib; do
-  test -s "$f" || { echo "Missing $f"; exit 1; }
-done
-mkdir out_hidden
-mkdir -p out
-cp "$0" out_hidden/commands.sh
-exec > >(tee out_hidden/execution.log) 2>&1
-git rev-parse HEAD 2>/dev/null || echo "Record the source revision from the submission package"
-date -u
-python answer_questions.py --questions hidden/hidden_questions.jsonl --gate-url "$GATE_URL" --out out_hidden/questions/
-cp out_hidden/questions/answers.jsonl out_hidden/hidden_answers.jsonl
-python notes/clean_notes.py --input hidden/hidden_notes.jsonl --setting minimal --out out/clean.jsonl
-python notes/sentiment.py --input out/clean.jsonl --model artifacts/sentiment_model.joblib --out out/enriched.jsonl
-python analyze_notes.py --notes hidden/hidden_notes.jsonl --cleaned out/enriched.jsonl --out out_hidden/notes/
-cp out_hidden/notes/notes_results.json out_hidden/hidden_notes_results.json
-python - <<'PY'
-import json
-from pathlib import Path
-p = Path("out_hidden")
-s = json.loads((p/"notes/notes_summary.json").read_text())
-assert s["cleaning_from"] == s["sentiment_from"] == "out/enriched.jsonl"
-ids = [json.loads(x)["note_id"] for x in Path("hidden/hidden_notes.jsonl").read_text().splitlines() if x.strip()]
-assert len(ids) == len(set(ids))
-assert set(ids) == set(json.loads((p/"hidden_notes_results.json").read_text()))
-answers = [json.loads(x) for x in (p/"hidden_answers.jsonl").read_text().splitlines() if x.strip()]
-assert len(answers) == 60
-assert len(list((p/"questions/traces").glob("*.json"))) == 60
-print("Output counts and notes coverage verified")
-PY
-date -u
+```text
+1. answer_questions.py --questions hidden/hidden_questions.jsonl --gate-url $GATE_URL --out out_hidden
+2. notes/clean_notes.py --input hidden/hidden_notes.jsonl --setting minimal --out out_hidden_notes/hidden_cleaned.jsonl
+3. notes/sentiment.py --input out_hidden_notes/hidden_cleaned.jsonl --out out_hidden_notes/hidden_cleaned_sentiment.jsonl
+4. analyze_notes.py --notes hidden/hidden_notes.jsonl --cleaned out_hidden_notes/hidden_cleaned_sentiment.jsonl --out out_hidden_notes
 ```
 
-Keep both named results, the matching question traces, commands and log. Check for secrets before packaging. If execution stops, preserve the partial evidence and coordinate before any further action. Never tune on hidden data.
+The cleaner linked 799 notes to 780 distinct records. The sentiment script applied the saved model. The last step used those enriched notes to assign topics and signals.
 
-## 8. Infrastructure teardown
+### Check the saved results
 
-Preview the resources scheduled for removal.
+Run this from the extracted evaluation folder. It reads the saved files without calling AWS or the model.
+
+```bash
+python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+record = Path("logs/HIDDEN_RUN_COMMANDS.md").read_text()
+for name in ("hidden_answers.jsonl", "hidden_notes_results.json"):
+    digest = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+    assert digest + "  " + name in record, name
+
+answers = [json.loads(x) for x in Path("hidden_answers.jsonl").read_text().splitlines() if x.strip()]
+traces = [json.loads(p.read_text()) for p in Path("out_hidden/traces").glob("*.json")]
+assert len(answers) == len(traces) == 60
+assert len({a["id"] for a in answers}) == 60
+by_id = {t["id"]: t for t in traces}
+for a in answers:
+    t = by_id[a["id"]]
+    assert (a["action"], a["answer"]) == (t["action"], t["answer"])
+
+notes = json.loads(Path("hidden_notes_results.json").read_text())
+assert len(notes) == 799
+assert all({"text_clean", "topic", "signals", "sentiment"} <= r.keys() for r in notes.values())
+print("Verified both checksums, 60 responses with matching traces and 799 note results.")
+PY
+```
+
+The original logs are `logs/hidden_questions.log` and `logs/hidden_notes.log`. The responses contain 38 answers, 17 refusals and 5 clarification requests. The instructor determines the score.
+
+## 8. Teardown preview
 
 ```bash
 bash scripts/teardown.sh
 ```
 
-The verified preview writes `out/teardown-plan.json` without changing AWS resources. Full deletion, fresh deployment, personal-account deployment and alarm delivery remain unverified.
+The preview writes `out/teardown-plan.json` and leaves AWS resources in place. We verified the preview only.
