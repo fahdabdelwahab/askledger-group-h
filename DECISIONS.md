@@ -35,6 +35,11 @@ These decisions cover the Group H development build. Local evaluation and live A
 | Use 30 NMF topics and separate rules for four signals | Use broad topic labels alone as signal flags | Topics summarize themes. Rules can handle negated and historical mentions. Development signal F1 may be optimistic because examples informed the rules. |
 | Separate development and hidden evaluation | Tune on hidden examples | Keeping the final version fixed supports a fair test on unseen inputs. |
 
-## Verification limits
+## Integration and verification
 
-The live AWS test confirmed a blocked cross-branch request and its audit record. An allowed request through deployed role views, fresh stack creation, actual teardown, personal-account deployment and alarm delivery still need separate evidence.
+- Voke published `note_insights` and `topic_terms` to `askledger_e_curated`. Of 30 planned views, the builder ran 29 statements and skipped the missing `advisor_notes` source.
+- The analyst count returned 119,490. The gate blocked a branch 1 request from the branch 9 teller and logged the decision. A missing API key produced a rejection.
+- The v3.3 development score was 0.810 locally and 0.605 through AWS. The live run refused 16 answerable questions. We changed the exchange-rate comparison to `rate_date = DATE '2026-11-01'` in commit `839215a`. The 68 local validator checks do not establish its effect on Athena.
+- For new notes, explicitly supply predictions from the saved sentiment model through `--cleaned`. Matching IDs alone can select unrelated development records. Check the source paths in the generated summary.
+- The official notes scorer returned 0.997 sentiment macro-F1 across all 600 development labels, including training examples. Use 0.9927 for the independent 121-example development holdout.
+- Actual teardown, fresh stack creation, personal-account deployment and alarm delivery remain unverified.
