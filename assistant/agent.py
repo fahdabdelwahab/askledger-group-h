@@ -29,7 +29,7 @@ import time
 
 from policy_checks import check
 
-PROMPT_VERSION = "v3.3-2026-12-17"
+PROMPT_VERSION = "v3.3.1-2026-12-17-athena-date"
 MAX_STEPS = 8
 MAX_SQL = 4
 TOKEN_BUDGET = 24000
