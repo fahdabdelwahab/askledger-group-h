@@ -3,7 +3,7 @@
   "tool": "cfn-lint",
   "version": "1.63.0",
   "template": "infra/template.yaml",
-  "template_sha256": "019820b5fb04ca6aece7567ee4b728420df7c6f281d0b68e9a27e5dc7c64f673",
+  "template_sha256": "4a2a1f200aa33bbf25452774e03f2b2e4eca20fa9e510ee4d3ecabafb1cbf592",
   "exit_code": 0,
   "findings": "",
   "passed": true
