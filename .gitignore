@@ -24,3 +24,5 @@ artifacts/models/
 out_local/
 out_plumbing/
 out_hidden/
+
+out_integration/

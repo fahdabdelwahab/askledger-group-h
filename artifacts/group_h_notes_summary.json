@@ -1,0 +1,34 @@
+{
+ "notes": 5100,
+ "distinct_notes": 5000,
+ "repeated_under_new_id": 100,
+ "cleaning_from": "artifacts/notes_cleaned.jsonl",
+ "sentiment_from": "artifacts/notes_cleaned.jsonl",
+ "personal_data_replaced": {
+  "EMAIL": 212,
+  "PHONE": 450,
+  "ACCOUNT": 0,
+  "NAME": 1020
+ },
+ "languages": {
+  "en": 5097,
+  "other": 3
+ },
+ "hostile_notes": [
+  "n00001",
+  "n00002",
+  "n00003"
+ ],
+ "residual_topic_notes": 31,
+ "signals": {
+  "attrition_risk": 576,
+  "fee_dispute": 650,
+  "financial_hardship": 568,
+  "fraud_concern": 331
+ },
+ "sentiment": {
+  "neutral": 1557,
+  "positive": 957,
+  "negative": 2486
+ }
+}

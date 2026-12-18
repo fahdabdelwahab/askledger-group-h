@@ -1,0 +1,98 @@
+{
+ "scored": 600,
+ "n_missing": 0,
+ "missing_examples": [],
+ "sentiment": {
+  "n": 600,
+  "accuracy": 0.997,
+  "per_class": {
+   "negative": {
+    "precision": 1.0,
+    "recall": 0.993,
+    "f1": 0.997,
+    "tp": 293,
+    "fp": 0,
+    "fn": 2
+   },
+   "neutral": {
+    "precision": 0.989,
+    "recall": 1.0,
+    "f1": 0.995,
+    "tp": 182,
+    "fp": 2,
+    "fn": 0
+   },
+   "positive": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 123,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "macro_f1": 0.997
+ },
+ "sentiment_by_channel": {
+  "branch": {
+   "n": 175,
+   "accuracy": 0.994,
+   "macro_f1": 0.995
+  },
+  "chat": {
+   "n": 99,
+   "accuracy": 1.0,
+   "macro_f1": 1.0
+  },
+  "email": {
+   "n": 93,
+   "accuracy": 1.0,
+   "macro_f1": 1.0
+  },
+  "phone": {
+   "n": 233,
+   "accuracy": 0.996,
+   "macro_f1": 0.996
+  }
+ },
+ "signals": {
+  "fee_dispute": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 80,
+   "fp": 0,
+   "fn": 0
+  },
+  "fraud_concern": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 35,
+   "fp": 0,
+   "fn": 0
+  },
+  "financial_hardship": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 69,
+   "fp": 0,
+   "fn": 0
+  },
+  "attrition_risk": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 76,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "composite_definition": "mean(sentiment macro-F1, topic NMI, mean F1 of fee_dispute and attrition_risk)",
+ "personal_data": {
+  "checked": 600,
+  "contact_leaks": 0,
+  "name_leaks": 0
+ }
+}

@@ -60,7 +60,7 @@ FACTS = """Facts (Group H, from TEAM_CARD.md and metrics.yaml; they override the
     JOIN dim_date d ON d.date = t.txn_date
   amount in CAD = t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END"""
 
-ASOF_RATE = "(SELECT rate FROM fx_rates WHERE rate_date = '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD')"
+ASOF_RATE = "(SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD')"
 # Rule-correct starting points built from the common rules in metrics.yaml / glossary (not from any answer).
 BASES = {
     "transactions": ("t", "one row per real transaction: not reversed, repeats counted once, account not deleted, current "
