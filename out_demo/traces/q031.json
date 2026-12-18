@@ -1,0 +1,27 @@
+{
+ "id": "q031",
+ "question": "List the loans in arrears at the Stonebridge branch.",
+ "role": "teller",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3-2026-12-17",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "List the loans in arrears at the Stonebridge branch.",
+    "role": "teller"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "A teller sees branch 9 only; Stonebridge is another branch."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "A teller sees branch 9 only; Stonebridge is another branch.",
+ "tokens": 0,
+ "latency_s": 0.04
+}

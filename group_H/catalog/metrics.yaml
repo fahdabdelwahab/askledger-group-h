@@ -67,8 +67,7 @@ metrics:
     unit: CAD
     grain: point in time (as-of date)
     rules:
-      - "Loans with status <> 'written_off'. principal_cents / 100; USD loans converted at the rate of the as-of date."
-  - name: dormant_account_rate
+      - "All loans, including written-off loans. principal_cents / 100; USD loans converted at the rate of the as-of date."  - name: dormant_account_rate
     description: Share of open accounts with no transaction in the 180 days up to the as-of date.
     unit: fraction
     grain: point in time (as-of date)
