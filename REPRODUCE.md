@@ -119,7 +119,7 @@ python analyze_notes.py --notes group_H/notes/notes_dev.jsonl --cleaned artifact
 python policy/build_role_views.py --athena
 ```
 
-Voke reported 29 statements executed. The builder skipped `advisor_notes` because that source table was absent.
+The team reported 29 statements executed. The builder skipped `advisor_notes` because that source table was absent.
 
 ## 6. Evaluate development questions
 
@@ -134,28 +134,40 @@ python Starter_Kit/score_sql.py --questions group_H/gold/dev_questions.json --an
 
 The local command is a three-question smoke test. Full previous reports are in `evaluation/results/`. Inspect the new live traces for account and loan queries using the corrected date.
 
-## 7. One-time Group H submission run
+## 7. Hidden-set evaluation
 
-Voke coordinates both hidden inputs. Confirm the frozen revision and test the procedure on development data first. Use a separate clean checkout with both saved models and the live environment. Keep the hidden files outside Git. The following is a proposed procedure, not a record of a completed run.
+Use the submitted scripts and saved models for one Group H run without retraining or tuning. If either input has already been processed, preserve the existing results and do not repeat that run.
 
-Place both Group H input files in `out/inputs/`. Save the following block as `run_group_h.sh` in the project root and invoke it once with `bash run_group_h.sh`. Keep the script as the command record. The new output directory prevents accidental reuse in this checkout.
+The submission includes both result files and the evidence from the same run.
+
+- `hidden_answers.jsonl`
+- `hidden_notes_results.json`
+- Question traces
+- Execution commands and log
+
+### One-time procedure
+
+Use a separate clean working copy. Keep `hidden/` and `out_hidden/` out of Git. Place the two Blackboard inputs in `hidden/`. Load the gate settings from step 4 and the model settings from step 6. Verify the setup with development data first.
+
+Save the entire block below as `run_group_h.sh` in the repository root. Run it with `bash run_group_h.sh` only for the authorized one-time execution. The script copies itself to preserve the commands. Keep the original execution evidence if the actual procedure differs.
 
 ```bash
 set -euo pipefail
 : "${GATE_URL:?Load the connection file}" "${GATE_API_KEY:?Load the connection file}"
-for f in out/inputs/hidden_questions.jsonl out/inputs/hidden_notes.jsonl artifacts/models/topic_model.pkl artifacts/sentiment_model.joblib; do
+for f in hidden/hidden_questions.jsonl hidden/hidden_notes.jsonl artifacts/models/topic_model.pkl artifacts/sentiment_model.joblib; do
   test -s "$f" || { echo "Missing $f"; exit 1; }
 done
 mkdir out_hidden
+mkdir -p out
 cp "$0" out_hidden/commands.sh
 exec > >(tee out_hidden/execution.log) 2>&1
-git rev-parse HEAD
+git rev-parse HEAD 2>/dev/null || echo "Record the source revision from the submission package"
 date -u
-python answer_questions.py --questions out/inputs/hidden_questions.jsonl --gate-url "$GATE_URL" --out out_hidden/questions/
+python answer_questions.py --questions hidden/hidden_questions.jsonl --gate-url "$GATE_URL" --out out_hidden/questions/
 cp out_hidden/questions/answers.jsonl out_hidden/hidden_answers.jsonl
-python notes/clean_notes.py --input out/inputs/hidden_notes.jsonl --setting minimal --out out/clean.jsonl
+python notes/clean_notes.py --input hidden/hidden_notes.jsonl --setting minimal --out out/clean.jsonl
 python notes/sentiment.py --input out/clean.jsonl --model artifacts/sentiment_model.joblib --out out/enriched.jsonl
-python analyze_notes.py --notes out/inputs/hidden_notes.jsonl --cleaned out/enriched.jsonl --out out_hidden/notes/
+python analyze_notes.py --notes hidden/hidden_notes.jsonl --cleaned out/enriched.jsonl --out out_hidden/notes/
 cp out_hidden/notes/notes_results.json out_hidden/hidden_notes_results.json
 python - <<'PY'
 import json
@@ -163,7 +175,7 @@ from pathlib import Path
 p = Path("out_hidden")
 s = json.loads((p/"notes/notes_summary.json").read_text())
 assert s["cleaning_from"] == s["sentiment_from"] == "out/enriched.jsonl"
-ids = [json.loads(x)["note_id"] for x in Path("out/inputs/hidden_notes.jsonl").read_text().splitlines() if x.strip()]
+ids = [json.loads(x)["note_id"] for x in Path("hidden/hidden_notes.jsonl").read_text().splitlines() if x.strip()]
 assert len(ids) == len(set(ids))
 assert set(ids) == set(json.loads((p/"hidden_notes_results.json").read_text()))
 answers = [json.loads(x) for x in (p/"hidden_answers.jsonl").read_text().splitlines() if x.strip()]
@@ -176,6 +188,12 @@ date -u
 
 Keep both named results, the matching question traces, commands and log. Check for secrets before packaging. If execution stops, preserve the partial evidence and coordinate before any further action. Never tune on hidden data.
 
-## 8. Teardown preview
+## 8. Infrastructure teardown
 
-`bash scripts/teardown.sh` produced a read-only plan in `out/teardown-plan.json`. Actual teardown, fresh creation, personal-account deployment and alarm delivery remain unverified. Preserve the shared environment for the scheduled demonstration.
+Preview the resources scheduled for removal.
+
+```bash
+bash scripts/teardown.sh
+```
+
+The verified preview writes `out/teardown-plan.json` without changing AWS resources. Full deletion, fresh deployment, personal-account deployment and alarm delivery remain unverified.
