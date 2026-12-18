@@ -1,0 +1,152 @@
+{
+ "id": "h020",
+ "question": "How many open accounts of each product type belong to members who joined before 2015?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many open accounts of each product type belong to members who joined before 2015?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many open accounts of each product type belong to members who joined before 2015?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "members",
+     "products",
+     "transactions",
+     "loans",
+     "branches"
+    ],
+    "metrics": [
+     "new_members",
+     "dormant_account_rate",
+     "cross_sell_ratio",
+     "avg_balance_cad",
+     "account_closure_rate",
+     "active_member_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "new_members"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_type, COUNT(*) AS open_accounts FROM ac WHERE opened_date < DATE '2015-01-01' AND status = 'open' GROUP BY product_type",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_type",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 47478
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_type, COUNT(*) AS open_accounts FROM ac WHERE opened_date < DATE '2015-01-01' AND status = 'open' GROUP BY product_type",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_type",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 47478
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_type, COUNT(*) AS open_accounts FROM ac WHERE opened_date < DATE '2015-01-01' AND status = 'open' GROUP BY product_type",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_type",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 47478
+   }
+  },
+  {
+   "n": 8,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_type, COUNT(*) AS open_accounts FROM ac WHERE opened_date < DATE '2015-01-01' AND status = 'open' GROUP BY product_type",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_type",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 47478
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Result: investment, 321; chequing, 244; savings, 199 (3 rows). Period: 2015. SQL: WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT product_type, COUNT(*) AS open_accounts FROM ac WHERE opened_date < DATE '2015-01-01' AND status = 'open' GROUP BY product_type. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 24516,
+ "latency_s": 58.55
+}

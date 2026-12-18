@@ -1,0 +1,105 @@
+{
+ "id": "h026",
+ "question": "Show the dormant account rate by region.",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Show the dormant account rate by region.",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Show the dormant account rate by region."
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "transactions",
+     "branches",
+     "members",
+     "loans",
+     "fx_rates"
+    ],
+    "metrics": [
+     "dormant_account_rate",
+     "account_closure_rate",
+     "loan_arrears_rate",
+     "active_member_rate",
+     "avg_balance_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "account_closure_rate"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, 0 AS is_reversed, 0 AS is_deleted, 1 AS is_current FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date), open_accounts AS (\n  SELECT account_id, branch_id, region\n  FROM ac\n  WHERE status = 'open' AND is_deleted = 0\n),\nno_transactions AS (\n  SELECT account_id\n  FROM t\n  WHERE txn_date >= DATE '2026-05-05'\n),\ndormant_accounts AS (\n  SELECT oa.account_id, oa.branch_id, oa.region\n  FROM open_accounts oa\n  LEFT JOIN no_transactions nt ON oa.account_id = nt.account_id\n  WHERE nt.account_id IS NULL\n)\nSELECT region, COUNT(dormant_accounts.account_id) * 1.0 / COUNT(open_accounts.account_id) AS dormant_account_rate\nFROM open_accounts\nLEFT JOIN dormant_accounts ON open_accounts.account_id = dormant_accounts.account_id\nGROUP BY region",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0), t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, 0 AS is_reversed, 0 AS is_deleted, 1 AS is_current FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date) SELECT region, COUNT(*) AS total_accounts, SUM(CASE WHEN txn_date < DATE '2026-05-05' THEN 1 ELSE 0 END) AS active_accounts FROM ac LEFT JOIN t ON ac.account_id = t.account_id AND t.txn_date >= DATE '2026-05-05' WHERE ac.status = 'open' AND ac.is_deleted = 0 GROUP BY region",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The gate refused this request for the analyst role (SQL_VALIDATION_BLOCKED).",
+ "tokens": 14883,
+ "latency_s": 56.25
+}

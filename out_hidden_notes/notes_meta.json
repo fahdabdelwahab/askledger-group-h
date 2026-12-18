@@ -1,0 +1,5595 @@
+{
+"nh00284": {
+"canonical_note_id": "nh00284",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00702": {
+"canonical_note_id": "nh00702",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00751": {
+"canonical_note_id": "nh00751",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00282": {
+"canonical_note_id": "nh00282",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member said thanks to the advisor for the clear explanation of the mortgage statement"
+},
+"nh00605": {
+"canonical_note_id": "nh00605",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is struggling to cover the mortgage payment and is missed two instalments"
+},
+"nh00526": {
+"canonical_note_id": "nh00526",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00343": {
+"canonical_note_id": "nh00343",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00429": {
+"canonical_note_id": "nh00429",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports payments on the debit card that they do not recognise and is afraid of fraud"
+},
+"nh00511": {
+"canonical_note_id": "nh00511",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00750": {
+"canonical_note_id": "nh00750",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savigns rates for comparison"
+},
+"nh00677": {
+"canonical_note_id": "nh00677",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00026": {
+"canonical_note_id": "nh00026",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00568": {
+"canonical_note_id": "nh00568",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with cedarline bank"
+},
+"nh00301": {
+"canonical_note_id": "nh00301",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is upset about the nsf fee says nobody walked through it at sign-up"
+},
+"nh00104": {
+"canonical_note_id": "nh00104",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00707": {
+"canonical_note_id": "nh00707",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00719": {
+"canonical_note_id": "nh00719",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports charges on the debit card that they do not recognise and fears fraud"
+},
+"nh00425": {
+"canonical_note_id": "nh00425",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the paper statement fee came through two times this month and demands a refund"
+},
+"nh00292": {
+"canonical_note_id": "nh00292",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00640": {
+"canonical_note_id": "nh00640",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00769": {
+"canonical_note_id": "nh00769",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member wanted to know about the mortgage renewal options and posted rates"
+},
+"nh00287": {
+"canonical_note_id": "nh00287",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00581": {
+"canonical_note_id": "nh00581",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are planning to move their accounts to tallgrass financial over the rates"
+},
+"nh00238": {
+"canonical_note_id": "nh00238",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00551": {
+"canonical_note_id": "nh00551",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00348": {
+"canonical_note_id": "nh00348",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00376": {
+"canonical_note_id": "nh00376",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00435": {
+"canonical_note_id": "nh00435",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is out of work last month and asks about deferring loan instalments"
+},
+"nh00729": {
+"canonical_note_id": "nh00729",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member lost work last month and asks about postponing loan instalments"
+},
+"nh00262": {
+"canonical_note_id": "nh00262",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00416": {
+"canonical_note_id": "nh00416",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00345": {
+"canonical_note_id": "nh00345",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00502": {
+"canonical_note_id": "nh00502",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms dragged on for three weeks and the member is annoyed"
+},
+"nh00690": {
+"canonical_note_id": "nh00690",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork dragged on for three weeks and the member is irked"
+},
+"nh00089": {
+"canonical_note_id": "nh00089",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00764": {
+"canonical_note_id": "nh00764",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the atm fee is calculated and gave the member the fee schedule"
+},
+"nh00318": {
+"canonical_note_id": "nh00318",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is upset about the atm fee says no one explained it when they joined"
+},
+"nh00268": {
+"canonical_note_id": "nh00268",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "paper statement fee reversed as a courtesy member was grateful"
+},
+"nh00245": {
+"canonical_note_id": "nh00245",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00626": {
+"canonical_note_id": "nh00626",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is angry about the monthly account fee says nothing was said about it at sign-up"
+},
+"nh00051": {
+"canonical_note_id": "nh00051",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "nsf fee reversed as a courtesy member thanked the team"
+},
+"nh00488": {
+"canonical_note_id": "nh00488",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00505": {
+"canonical_note_id": "nh00505",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link worried about the account"
+},
+"nh00033": {
+"canonical_note_id": "nh00033",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link worried about the account"
+},
+"nh00523": {
+"canonical_note_id": "nh00523",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00768": {
+"canonical_note_id": "nh00768",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is fed up with the explanation"
+},
+"nh00082": {
+"canonical_note_id": "nh00082",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member challenges the wire transfer fee debited on [date] and wants it reversed"
+},
+"nh00040": {
+"canonical_note_id": "nh00040",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00068": {
+"canonical_note_id": "nh00068",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00606": {
+"canonical_note_id": "nh00606",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member is upset about the paper statement fee says nobody explained it at account opening"
+},
+"nh00480": {
+"canonical_note_id": "nh00480",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00389": {
+"canonical_note_id": "nh00389",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "auto loan was approved today member delighted with the rate"
+},
+"nh00182": {
+"canonical_note_id": "nh00182",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00140": {
+"canonical_note_id": "nh00140",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "atm fee reversed as a courtesy member said thank you"
+},
+"nh00011": {
+"canonical_note_id": "nh00011",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00312": {
+"canonical_note_id": "nh00312",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00604": {
+"canonical_note_id": "nh00604",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00617": {
+"canonical_note_id": "nh00617",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00022": {
+"canonical_note_id": "nh00022",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the nsf fee covers"
+},
+"nh00767": {
+"canonical_note_id": "nh00767",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00602": {
+"canonical_note_id": "nh00602",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member disputes the wire transfer fee charged on [date] and wants it reversed"
+},
+"nh00335": {
+"canonical_note_id": "nh00335",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00423": {
+"canonical_note_id": "nh00423",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00133": {
+"canonical_note_id": "nh00133",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00686": {
+"canonical_note_id": "nh00686",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00524": {
+"canonical_note_id": "nh00524",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to close the savings account and transfer the balance to northcoast credit union"
+},
+"nh00607": {
+"canonical_note_id": "nh00607",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00251": {
+"canonical_note_id": "nh00251",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member lost work last month and asks about postponing loan instalments"
+},
+"nh00017": {
+"canonical_note_id": "nh00017",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00571": {
+"canonical_note_id": "nh00571",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is finding it hard to cover the mortgage payment and is behind on two instalments"
+},
+"nh00635": {
+"canonical_note_id": "nh00635",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00680": {
+"canonical_note_id": "nh00680",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00508": {
+"canonical_note_id": "nh00508",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00614": {
+"canonical_note_id": "nh00614",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00598": {
+"canonical_note_id": "nh00598",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00555": {
+"canonical_note_id": "nh00555",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal documents dragged on for three weeks and the member is annoyed"
+},
+"nh00586": {
+"canonical_note_id": "nh00586",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00762": {
+"canonical_note_id": "nh00762",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00543": {
+"canonical_note_id": "nh00543",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with pellman trust"
+},
+"nh00433": {
+"canonical_note_id": "nh00433",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is unhappy about the wire transfer fee says nobody explained it when the account was opened"
+},
+"nh00547": {
+"canonical_note_id": "nh00547",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00531": {
+"canonical_note_id": "nh00531",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00753": {
+"canonical_note_id": "nh00753",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member pleased that the atm fee was waived after the call"
+},
+"nh00772": {
+"canonical_note_id": "nh00772",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is upset about the wire transfer fee says nobody walked through it when the account was opened"
+},
+"nh00179": {
+"canonical_note_id": "nh00179",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00369": {
+"canonical_note_id": "nh00369",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00409": {
+"canonical_note_id": "nh00409",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member pleased that the atm fee was waived after the call"
+},
+"nh00725": {
+"canonical_note_id": "nh00725",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00083": {
+"canonical_note_id": "nh00083",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "wire transfer fee reversed as a courtesy member said thank you"
+},
+"nh00328": {
+"canonical_note_id": "nh00328",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and move the balance to cedarline bank"
+},
+"nh00327": {
+"canonical_note_id": "nh00327",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00661": {
+"canonical_note_id": "nh00661",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "auto loan was approved today member thrilled with the rate"
+},
+"nh00752": {
+"canonical_note_id": "nh00752",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the overdraft fee was waived after the call"
+},
+"nh00662": {
+"canonical_note_id": "nh00662",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00099": {
+"canonical_note_id": "nh00099",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00112": {
+"canonical_note_id": "nh00112",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are thinking of moving their accounts to tallgrass financial since our rates are lower"
+},
+"nh00766": {
+"canonical_note_id": "nh00766",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is unhappy with branch hours and mentions cedarline bank opened nearby could leave"
+},
+"nh00715": {
+"canonical_note_id": "nh00715",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00064": {
+"canonical_note_id": "nh00064",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is reassured and grateful"
+},
+"nh00326": {
+"canonical_note_id": "nh00326",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00366": {
+"canonical_note_id": "nh00366",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00169": {
+"canonical_note_id": "nh00169",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00192": {
+"canonical_note_id": "nh00192",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the monthly account fee covers"
+},
+"nh00583": {
+"canonical_note_id": "nh00583",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00567": {
+"canonical_note_id": "nh00567",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is irritated with the explanation"
+},
+"nh00057": {
+"canonical_note_id": "nh00057",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "auto loan approved today member delighted with the rate"
+},
+"nh00754": {
+"canonical_note_id": "nh00754",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms took three weeks and the member is displeased"
+},
+"nh00718": {
+"canonical_note_id": "nh00718",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00070": {
+"canonical_note_id": "nh00070",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with tallgrass financial"
+},
+"nh00151": {
+"canonical_note_id": "nh00151",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00152": {
+"canonical_note_id": "nh00152",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and left before being served"
+},
+"nh00115": {
+"canonical_note_id": "nh00115",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link anxious about the account"
+},
+"nh00417": {
+"canonical_note_id": "nh00417",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is fed up with the explanation"
+},
+"nh00510": {
+"canonical_note_id": "nh00510",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00554": {
+"canonical_note_id": "nh00554",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was short with them about a cheque hold"
+},
+"nh00393": {
+"canonical_note_id": "nh00393",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is reassured and grateful"
+},
+"nh00199": {
+"canonical_note_id": "nh00199",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are considering moving their accounts to cedarline bank since our rates are lower"
+},
+"nh00459": {
+"canonical_note_id": "nh00459",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is upset about the atm fee says nobody went over it when the account was opened"
+},
+"nh00708": {
+"canonical_note_id": "nh00708",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member praised the teller who helped with the account transfer"
+},
+"nh00394": {
+"canonical_note_id": "nh00394",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00659": {
+"canonical_note_id": "nh00659",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00504": {
+"canonical_note_id": "nh00504",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00736": {
+"canonical_note_id": "nh00736",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the nsf fee showed up twice this month and demands a refund"
+},
+"nh00428": {
+"canonical_note_id": "nh00428",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00071": {
+"canonical_note_id": "nh00071",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00098": {
+"canonical_note_id": "nh00098",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00590": {
+"canonical_note_id": "nh00590",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and gave up and left"
+},
+"nh00579": {
+"canonical_note_id": "nh00579",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00271": {
+"canonical_note_id": "nh00271",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is relieved and grateful"
+},
+"nh00277": {
+"canonical_note_id": "nh00277",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00489": {
+"canonical_note_id": "nh00489",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00698": {
+"canonical_note_id": "nh00698",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are thinking of moving their accounts to northcoast credit union since our rates are lower"
+},
+"nh00121": {
+"canonical_note_id": "nh00121",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00180": {
+"canonical_note_id": "nh00180",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork dragged on for three weeks and the member is irked"
+},
+"nh00246": {
+"canonical_note_id": "nh00246",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee appeared twice this month and asks for a refund"
+},
+"nh00535": {
+"canonical_note_id": "nh00535",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with cedarline bank"
+},
+"nh00236": {
+"canonical_note_id": "nh00236",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00460": {
+"canonical_note_id": "nh00460",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is unhappy about the monthly account fee says it was never explained it when the account was opened"
+},
+"nh00549": {
+"canonical_note_id": "nh00549",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00783": {
+"canonical_note_id": "nh00549",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00693": {
+"canonical_note_id": "nh00693",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00290": {
+"canonical_note_id": "nh00290",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the wire transfer fee is calculated and gave the member the fee schedule"
+},
+"nh00641": {
+"canonical_note_id": "nh00641",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00646": {
+"canonical_note_id": "nh00646",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is struggling to cover the mortgage payment and is behind on two instalments"
+},
+"nh00420": {
+"canonical_note_id": "nh00420",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00191": {
+"canonical_note_id": "nh00191",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and needs a replacement and a review of recent activity"
+},
+"nh00645": {
+"canonical_note_id": "nh00645",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00250": {
+"canonical_note_id": "nh00250",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link anxious about the account"
+},
+"nh00351": {
+"canonical_note_id": "nh00351",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the wire transfer fee was waived after the call"
+},
+"nh00625": {
+"canonical_note_id": "nh00625",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member asked about the mortgage renewal options and posted rates"
+},
+"nh00506": {
+"canonical_note_id": "nh00506",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00034": {
+"canonical_note_id": "nh00034",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is fed up with the explanation"
+},
+"nh00550": {
+"canonical_note_id": "nh00550",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and needs a replacement and a review of recent activity"
+},
+"nh00281": {
+"canonical_note_id": "nh00281",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the overdraft fee came through two times this month and wants the money back"
+},
+"nh00383": {
+"canonical_note_id": "nh00383",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00700": {
+"canonical_note_id": "nh00700",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00665": {
+"canonical_note_id": "nh00665",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is relieved and grateful"
+},
+"nh00375": {
+"canonical_note_id": "nh00375",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00252": {
+"canonical_note_id": "nh00252",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00527": {
+"canonical_note_id": "nh00527",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member spoke well of the teller who helped with the account transfer"
+},
+"nh00664": {
+"canonical_note_id": "nh00664",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00103": {
+"canonical_note_id": "nh00103",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00242": {
+"canonical_note_id": "nh00242",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00744": {
+"canonical_note_id": "nh00744",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00329": {
+"canonical_note_id": "nh00329",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "wire transfer fee reversed as a courtesy member said thank you"
+},
+"nh00501": {
+"canonical_note_id": "nh00501",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link concerned about the account"
+},
+"nh00190": {
+"canonical_note_id": "nh00190",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is reassured and grateful"
+},
+"nh00470": {
+"canonical_note_id": "nh00470",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is annoyed"
+},
+"nh00231": {
+"canonical_note_id": "nh00231",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is irritated with the explanation"
+},
+"nh00049": {
+"canonical_note_id": "nh00049",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00015": {
+"canonical_note_id": "nh00015",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with tallgrass financial"
+},
+"nh00353": {
+"canonical_note_id": "nh00353",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and left before being served"
+},
+"nh00363": {
+"canonical_note_id": "nh00363",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00743": {
+"canonical_note_id": "nh00743",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork dragged on for three weeks and the member is irked"
+},
+"nh00610": {
+"canonical_note_id": "nh00610",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is irritated with the explanation"
+},
+"nh00142": {
+"canonical_note_id": "nh00142",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00377": {
+"canonical_note_id": "nh00377",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00045": {
+"canonical_note_id": "nh00045",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with tallgrass financial"
+},
+"nh00395": {
+"canonical_note_id": "nh00395",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00538": {
+"canonical_note_id": "nh00538",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the nsf fee was waived after the call"
+},
+"nh00278": {
+"canonical_note_id": "nh00278",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and transfer the balance to northcoast credit union"
+},
+"nh00276": {
+"canonical_note_id": "nh00276",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message posing as the credit union and clicked the link concerned about the account"
+},
+"nh00466": {
+"canonical_note_id": "nh00466",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "atm fee reversed as a courtesy member was grateful"
+},
+"nh00784": {
+"canonical_note_id": "nh00276",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message posing as the credit union and clicked the link concerned about the account"
+},
+"nh00016": {
+"canonical_note_id": "nh00016",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member asked about the mortgage renewal options and posted rates"
+},
+"nh00078": {
+"canonical_note_id": "nh00078",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and went over the review process"
+},
+"nh00135": {
+"canonical_note_id": "nh00135",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00663": {
+"canonical_note_id": "nh00663",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is extremely tight after a medical leave and is unable to keep up with the credit line minimums"
+},
+"nh00572": {
+"canonical_note_id": "nh00572",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00320": {
+"canonical_note_id": "nh00320",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is dislikes the branch hours and mentions tallgrass financial opened nearby may leave"
+},
+"nh00691": {
+"canonical_note_id": "nh00691",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00386": {
+"canonical_note_id": "nh00386",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member asked about the mortgage renewal options and posted rates"
+},
+"nh00595": {
+"canonical_note_id": "nh00595",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00158": {
+"canonical_note_id": "nh00158",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and transfer the balance to northcoast credit union"
+},
+"nh00400": {
+"canonical_note_id": "nh00400",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member asked about the mortgage renewal options and posted rates"
+},
+"nh00681": {
+"canonical_note_id": "nh00681",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee was taken twice this month and wants the money back"
+},
+"nh00117": {
+"canonical_note_id": "nh00117",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00562": {
+"canonical_note_id": "nh00562",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00763": {
+"canonical_note_id": "nh00763",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member objects to the atm fee charged on [date] and wants it taken off"
+},
+"nh00239": {
+"canonical_note_id": "nh00239",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00587": {
+"canonical_note_id": "nh00587",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: works / sent rate / rate sheet",
+"first_sentence": "explained how a gic ladder works and sent the rate sheet"
+},
+"nh00601": {
+"canonical_note_id": "nh00601",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asked what the paper statement fee covers"
+},
+"nh00773": {
+"canonical_note_id": "nh00773",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00228": {
+"canonical_note_id": "nh00228",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00734": {
+"canonical_note_id": "nh00734",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is irritated with the explanation"
+},
+"nh00438": {
+"canonical_note_id": "nh00438",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is irritated with the explanation"
+},
+"nh00296": {
+"canonical_note_id": "nh00296",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00636": {
+"canonical_note_id": "nh00636",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is frustrated with the explanation"
+},
+"nh00793": {
+"canonical_note_id": "nh00296",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00125": {
+"canonical_note_id": "nh00125",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to end the savings account and send the balance over to cedarline bank"
+},
+"nh00143": {
+"canonical_note_id": "nh00143",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00183": {
+"canonical_note_id": "nh00183",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee showed up twice this month and demands a refund"
+},
+"nh00319": {
+"canonical_note_id": "nh00319",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member contests the monthly account fee charged on [date] and asks for it to be reversed"
+},
+"nh00310": {
+"canonical_note_id": "nh00310",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the overdraft fee is calculated and gave the member the fee schedule"
+},
+"nh00630": {
+"canonical_note_id": "nh00630",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and transfer the balance to tallgrass financial"
+},
+"nh00444": {
+"canonical_note_id": "nh00444",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is irritated with the explanation"
+},
+"nh00298": {
+"canonical_note_id": "nh00298",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is reassured and grateful"
+},
+"nh00522": {
+"canonical_note_id": "nh00522",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member was laid off last month and asks about deferring loan payments"
+},
+"nh00711": {
+"canonical_note_id": "nh00711",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00381": {
+"canonical_note_id": "nh00381",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the monthly account fee showed up twice this month and wants the money back"
+},
+"nh00726": {
+"canonical_note_id": "nh00726",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00777": {
+"canonical_note_id": "nh00777",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00156": {
+"canonical_note_id": "nh00156",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00081": {
+"canonical_note_id": "nh00081",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was short with them about a cheque hold"
+},
+"nh00431": {
+"canonical_note_id": "nh00431",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member is angry about the paper statement fee says nobody went over it at sign-up"
+},
+"nh00473": {
+"canonical_note_id": "nh00473",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00649": {
+"canonical_note_id": "nh00649",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00442": {
+"canonical_note_id": "nh00442",
+"language": "en",
+"hostile": false,
+"topic_name": "account agreement / walked out unserved (mixed)",
+"first_sentence": "member waited forty minutes in the branch and walked out unserved"
+},
+"nh00619": {
+"canonical_note_id": "nh00619",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is extremely tight after a medical leave and is unable to keep up with the credit line minimums"
+},
+"nh00178": {
+"canonical_note_id": "nh00178",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "client complained that a teller was dismissive about a cheque hold"
+},
+"nh00468": {
+"canonical_note_id": "nh00468",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with tallgrass financial"
+},
+"nh00517": {
+"canonical_note_id": "nh00517",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms dragged on for three weeks and the member is displeased"
+},
+"nh00039": {
+"canonical_note_id": "nh00039",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is annoyed"
+},
+"nh00227": {
+"canonical_note_id": "nh00227",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member was kept waiting forty minutes in the branch and gave up and left"
+},
+"nh00712": {
+"canonical_note_id": "nh00712",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member thanked the advisor for the clear explanation of the mortgage statement"
+},
+"nh00374": {
+"canonical_note_id": "nh00374",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00410": {
+"canonical_note_id": "nh00410",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the monthly account fee covers"
+},
+"nh00514": {
+"canonical_note_id": "nh00514",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00200": {
+"canonical_note_id": "nh00200",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member disputes the atm fee taken on [date] and asks for it to be reversed"
+},
+"nh00038": {
+"canonical_note_id": "nh00038",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00127": {
+"canonical_note_id": "nh00127",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00213": {
+"canonical_note_id": "nh00213",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00620": {
+"canonical_note_id": "nh00620",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00414": {
+"canonical_note_id": "nh00414",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00616": {
+"canonical_note_id": "nh00616",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00737": {
+"canonical_note_id": "nh00737",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member lost their job last month and asks about postponing loan payments"
+},
+"nh00095": {
+"canonical_note_id": "nh00095",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with pellman trust"
+},
+"nh00541": {
+"canonical_note_id": "nh00541",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member challenges the wire transfer fee charged on [date] and wants it reversed"
+},
+"nh00042": {
+"canonical_note_id": "nh00042",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is very tight after a medical leave and can't keep up with the credit line minimums"
+},
+"nh00493": {
+"canonical_note_id": "nh00493",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is really stretched after a medical leave and can't keep up with the credit line minimums"
+},
+"nh00226": {
+"canonical_note_id": "nh00226",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member challenges the atm fee charged on [date] and asks for it to be reversed"
+},
+"nh00467": {
+"canonical_note_id": "nh00467",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00556": {
+"canonical_note_id": "nh00556",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the atm fee covers"
+},
+"nh00518": {
+"canonical_note_id": "nh00518",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00005": {
+"canonical_note_id": "nh00005",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00232": {
+"canonical_note_id": "nh00232",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member disputes the paper statement fee charged on [date] and asks for it to be reversed"
+},
+"nh00255": {
+"canonical_note_id": "nh00255",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00340": {
+"canonical_note_id": "nh00340",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asks why the wire transfer fee came through two times this month and asks for a refund"
+},
+"nh00667": {
+"canonical_note_id": "nh00667",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00263": {
+"canonical_note_id": "nh00263",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00357": {
+"canonical_note_id": "nh00357",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00536": {
+"canonical_note_id": "nh00536",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the overdraft fee covers"
+},
+"nh00028": {
+"canonical_note_id": "nh00028",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member disputes the paper statement fee charged on [date] and wants it reversed"
+},
+"nh00007": {
+"canonical_note_id": "nh00007",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00775": {
+"canonical_note_id": "nh00775",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00760": {
+"canonical_note_id": "nh00760",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00334": {
+"canonical_note_id": "nh00334",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the overdraft fee is calculated and gave the member the fee schedule"
+},
+"nh00591": {
+"canonical_note_id": "nh00591",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member was laid off last month and asks about deferring loan payments"
+},
+"nh00110": {
+"canonical_note_id": "nh00110",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with pellman trust"
+},
+"nh00060": {
+"canonical_note_id": "nh00060",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00184": {
+"canonical_note_id": "nh00184",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is really stretched after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00486": {
+"canonical_note_id": "nh00486",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00398": {
+"canonical_note_id": "nh00398",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to close the savings account and transfer the balance to pellman trust"
+},
+"nh00684": {
+"canonical_note_id": "nh00684",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is irritated with the explanation"
+},
+"nh00660": {
+"canonical_note_id": "nh00660",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00574": {
+"canonical_note_id": "nh00574",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00114": {
+"canonical_note_id": "nh00114",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00308": {
+"canonical_note_id": "nh00308",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "auto loan approved today member delighted with the rate"
+},
+"nh00113": {
+"canonical_note_id": "nh00113",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports transactions on the debit card that they did not make and is afraid of fraud"
+},
+"nh00643": {
+"canonical_note_id": "nh00643",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "nsf fee reversed as a courtesy member thanked the team"
+},
+"nh00484": {
+"canonical_note_id": "nh00484",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00497": {
+"canonical_note_id": "nh00497",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00742": {
+"canonical_note_id": "nh00742",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member contests the paper statement fee charged on [date] and wants it reversed"
+},
+"nh00362": {
+"canonical_note_id": "nh00362",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member thanked the advisor for the clear explanation of the mortgage statement"
+},
+"nh00288": {
+"canonical_note_id": "nh00288",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00107": {
+"canonical_note_id": "nh00107",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00108": {
+"canonical_note_id": "nh00108",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is very tight after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00315": {
+"canonical_note_id": "nh00315",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00267": {
+"canonical_note_id": "nh00267",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the wire transfer fee covers"
+},
+"nh00564": {
+"canonical_note_id": "nh00564",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00653": {
+"canonical_note_id": "nh00653",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00445": {
+"canonical_note_id": "nh00445",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with pellman trust"
+},
+"nh00490": {
+"canonical_note_id": "nh00490",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00451": {
+"canonical_note_id": "nh00451",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is fed up with the explanation"
+},
+"nh00341": {
+"canonical_note_id": "nh00341",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link concerned about the account"
+},
+"nh00552": {
+"canonical_note_id": "nh00552",
+"language": "en",
+"hostile": false,
+"topic_name": "account agreement / walked out unserved (mixed)",
+"first_sentence": "member waited forty minutes in the branch and walked out unserved"
+},
+"nh00791": {
+"canonical_note_id": "nh00341",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link concerned about the account"
+},
+"nh00487": {
+"canonical_note_id": "nh00487",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork took three weeks and the member is annoyed"
+},
+"nh00063": {
+"canonical_note_id": "nh00063",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the brnch opening hours over the holidays"
+},
+"nh00332": {
+"canonical_note_id": "nh00332",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member challenges the wire transfer fee billed on [date] and wants it reversed"
+},
+"nh00371": {
+"canonical_note_id": "nh00371",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00300": {
+"canonical_note_id": "nh00300",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00065": {
+"canonical_note_id": "nh00065",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member enquired about the mortgage renewal options and posted rates"
+},
+"nh00354": {
+"canonical_note_id": "nh00354",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is annoyed"
+},
+"nh00421": {
+"canonical_note_id": "nh00421",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member was kept waiting forty minutes in the branch and gave up and left"
+},
+"nh00094": {
+"canonical_note_id": "nh00094",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are considering moving their accounts to pellman trust because of the rates"
+},
+"nh00576": {
+"canonical_note_id": "nh00576",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member objects to the paper statement fee charged on [date] and asks for it to be reversed"
+},
+"nh00220": {
+"canonical_note_id": "nh00220",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00370": {
+"canonical_note_id": "nh00370",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00166": {
+"canonical_note_id": "nh00166",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member spoke well of the teller who helped with the account transfer"
+},
+"nh00439": {
+"canonical_note_id": "nh00439",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is fed up with the explanation"
+},
+"nh00454": {
+"canonical_note_id": "nh00454",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is annoyed"
+},
+"nh00747": {
+"canonical_note_id": "nh00747",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00624": {
+"canonical_note_id": "nh00624",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00030": {
+"canonical_note_id": "nh00030",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal documents took three weeks and the member is annoyed"
+},
+"nh00388": {
+"canonical_note_id": "nh00388",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member challenges the nsf fee charged on [date] and wants it reversed"
+},
+"nh00402": {
+"canonical_note_id": "nh00402",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00582": {
+"canonical_note_id": "nh00582",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link concerned about the account"
+},
+"nh00062": {
+"canonical_note_id": "nh00062",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: works / sent rate / rate sheet",
+"first_sentence": "explained how a gic ladder works and sent the rate sheet"
+},
+"nh00195": {
+"canonical_note_id": "nh00195",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asked what the paper statement fee covers"
+},
+"nh00455": {
+"canonical_note_id": "nh00455",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00670": {
+"canonical_note_id": "nh00670",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00058": {
+"canonical_note_id": "nh00058",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is reassured and grateful"
+},
+"nh00212": {
+"canonical_note_id": "nh00212",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00253": {
+"canonical_note_id": "nh00253",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is irritated with the explanation"
+},
+"nh00692": {
+"canonical_note_id": "nh00692",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link worried about the account"
+},
+"nh00577": {
+"canonical_note_id": "nh00577",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00124": {
+"canonical_note_id": "nh00124",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage reneawl forms took three weeks and the member is annoyed"
+},
+"nh00189": {
+"canonical_note_id": "nh00189",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member said thanks to the advisor for the clear explanation of the mortgage statement"
+},
+"nh00261": {
+"canonical_note_id": "nh00261",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00293": {
+"canonical_note_id": "nh00293",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00654": {
+"canonical_note_id": "nh00654",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the brnch opening hours over the holidays"
+},
+"nh00154": {
+"canonical_note_id": "nh00154",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms needed three weeks and the member is annoyed"
+},
+"nh00778": {
+"canonical_note_id": "nh00778",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and went over the review process"
+},
+"nh00515": {
+"canonical_note_id": "nh00515",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00558": {
+"canonical_note_id": "nh00558",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00175": {
+"canonical_note_id": "nh00175",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the wire transfer fee was waived after the call"
+},
+"nh00585": {
+"canonical_note_id": "nh00585",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and transfer the balance to tallgrass financial"
+},
+"nh00003": {
+"canonical_note_id": "nh00003",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00623": {
+"canonical_note_id": "nh00623",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the nsf fee covers"
+},
+"nh00129": {
+"canonical_note_id": "nh00129",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to close the savings account and move the balance to northcoast credit union"
+},
+"nh00046": {
+"canonical_note_id": "nh00046",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00206": {
+"canonical_note_id": "nh00206",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00669": {
+"canonical_note_id": "nh00669",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is irritated with the explanation"
+},
+"nh00176": {
+"canonical_note_id": "nh00176",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00709": {
+"canonical_note_id": "nh00709",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "mebmer says they are planning to move their accounts to cedarline bank over the rates"
+},
+"nh00347": {
+"canonical_note_id": "nh00347",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00797": {
+"canonical_note_id": "nh00347",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00507": {
+"canonical_note_id": "nh00507",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to close the savings account and move the balance to northcoast credit union"
+},
+"nh00272": {
+"canonical_note_id": "nh00272",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00450": {
+"canonical_note_id": "nh00450",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00701": {
+"canonical_note_id": "nh00701",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with northcoast credit union"
+},
+"nh00634": {
+"canonical_note_id": "nh00634",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member wanted to know about rrsp deadlines and the difference with a tfsa"
+},
+"nh00265": {
+"canonical_note_id": "nh00265",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is irked"
+},
+"nh00463": {
+"canonical_note_id": "nh00463",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00270": {
+"canonical_note_id": "nh00270",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to close the savings account and send the balance over to pellman trust"
+},
+"nh00608": {
+"canonical_note_id": "nh00608",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00717": {
+"canonical_note_id": "nh00717",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00219": {
+"canonical_note_id": "nh00219",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00545": {
+"canonical_note_id": "nh00545",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00149": {
+"canonical_note_id": "nh00149",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the monthly account fee was waived after the call"
+},
+"nh00372": {
+"canonical_note_id": "nh00372",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal documents needed three weeks and the member is annoyed"
+},
+"nh00336": {
+"canonical_note_id": "nh00336",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00134": {
+"canonical_note_id": "nh00134",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00168": {
+"canonical_note_id": "nh00168",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00596": {
+"canonical_note_id": "nh00596",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00668": {
+"canonical_note_id": "nh00668",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00188": {
+"canonical_note_id": "nh00188",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00509": {
+"canonical_note_id": "nh00509",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00187": {
+"canonical_note_id": "nh00187",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00529": {
+"canonical_note_id": "nh00529",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00491": {
+"canonical_note_id": "nh00491",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "overdraft fee reversed as a courtesy member was grateful"
+},
+"nh00613": {
+"canonical_note_id": "nh00613",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00588": {
+"canonical_note_id": "nh00588",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00283": {
+"canonical_note_id": "nh00283",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00539": {
+"canonical_note_id": "nh00539",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00627": {
+"canonical_note_id": "nh00627",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00075": {
+"canonical_note_id": "nh00075",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member was kept waiting forty minutes in the branch and gave up and left"
+},
+"nh00452": {
+"canonical_note_id": "nh00452",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports debits on the debit card that they don't recognise and fears fraud"
+},
+"nh00297": {
+"canonical_note_id": "nh00297",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports payments on the debit card that they do not recognise and fears fraud"
+},
+"nh00699": {
+"canonical_note_id": "nh00699",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal documents dragged on for three weeks and the member is annoyed"
+},
+"nh00013": {
+"canonical_note_id": "nh00013",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00346": {
+"canonical_note_id": "nh00346",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00430": {
+"canonical_note_id": "nh00430",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is not satisfied with the branch hours and mentions cedarline bank opened nearby might leave"
+},
+"nh00632": {
+"canonical_note_id": "nh00632",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00118": {
+"canonical_note_id": "nh00118",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the overdraft fee was waived after the call"
+},
+"nh00198": {
+"canonical_note_id": "nh00198",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00302": {
+"canonical_note_id": "nh00302",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00682": {
+"canonical_note_id": "nh00682",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00170": {
+"canonical_note_id": "nh00170",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the monthly account fee is calculated and gave the member the fee schedule"
+},
+"nh00594": {
+"canonical_note_id": "nh00594",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is unhappy with branch hours and mentions cedarline bank opened nearby might leave"
+},
+"nh00174": {
+"canonical_note_id": "nh00174",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is upset about the atm fee says nothing was said about it at account opening"
+},
+"nh00043": {
+"canonical_note_id": "nh00043",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00059": {
+"canonical_note_id": "nh00059",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00765": {
+"canonical_note_id": "nh00765",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is frustrated with the explanation"
+},
+"nh00356": {
+"canonical_note_id": "nh00356",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is very tight after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00589": {
+"canonical_note_id": "nh00589",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and send the balance over to cedarline bank"
+},
+"nh00612": {
+"canonical_note_id": "nh00612",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member asked about the mortgage renewal options and posted rates"
+},
+"nh00365": {
+"canonical_note_id": "nh00365",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00090": {
+"canonical_note_id": "nh00090",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complimented the teller who helped with the account transfer"
+},
+"nh00249": {
+"canonical_note_id": "nh00249",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00513": {
+"canonical_note_id": "nh00513",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00218": {
+"canonical_note_id": "nh00218",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link concerned about the account"
+},
+"nh00520": {
+"canonical_note_id": "nh00520",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and send the balance over to pellman trust"
+},
+"nh00650": {
+"canonical_note_id": "nh00650",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee showed up twice this month and asks for a refund"
+},
+"nh00756": {
+"canonical_note_id": "nh00756",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00494": {
+"canonical_note_id": "nh00494",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is displeased"
+},
+"nh00741": {
+"canonical_note_id": "nh00741",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is frustrated with the explanation"
+},
+"nh00084": {
+"canonical_note_id": "nh00084",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00018": {
+"canonical_note_id": "nh00018",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member lost work last month and asks about postponing loan instalments"
+},
+"nh00279": {
+"canonical_note_id": "nh00279",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00629": {
+"canonical_note_id": "nh00629",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are planning to move their accounts to pellman trust because of the rates"
+},
+"nh00323": {
+"canonical_note_id": "nh00323",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork took three weeks and the member is annoyed"
+},
+"nh00475": {
+"canonical_note_id": "nh00475",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is dislikes the branch hours and mentions pellman trust opened nearby could leave"
+},
+"nh00611": {
+"canonical_note_id": "nh00611",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to end the savings account and transfer the balance to tallgrass financial"
+},
+"nh00256": {
+"canonical_note_id": "nh00256",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is fed up with the explanation"
+},
+"nh00759": {
+"canonical_note_id": "nh00759",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are considering moving their accounts to tallgrass financial because of the rates"
+},
+"nh00150": {
+"canonical_note_id": "nh00150",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00424": {
+"canonical_note_id": "nh00424",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member thanked the advisor for the clear explanation of the mortgage statement"
+},
+"nh00696": {
+"canonical_note_id": "nh00696",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00217": {
+"canonical_note_id": "nh00217",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the monthly account fee appeared twice this month and wants the money back"
+},
+"nh00401": {
+"canonical_note_id": "nh00401",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00023": {
+"canonical_note_id": "nh00023",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00264": {
+"canonical_note_id": "nh00264",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00652": {
+"canonical_note_id": "nh00652",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member lost their job last month and asks about pausing loan payments"
+},
+"nh00004": {
+"canonical_note_id": "nh00004",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is fed up with the explanation"
+},
+"nh00109": {
+"canonical_note_id": "nh00109",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and needs a replacement and a review of recent activity"
+},
+"nh00047": {
+"canonical_note_id": "nh00047",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00172": {
+"canonical_note_id": "nh00172",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00496": {
+"canonical_note_id": "nh00496",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00755": {
+"canonical_note_id": "nh00755",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is struggling to cover the mortgage payment and is behind on two instalments"
+},
+"nh00437": {
+"canonical_note_id": "nh00437",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the wire transfer fee is calculated and gave the member the fee schedule"
+},
+"nh00578": {
+"canonical_note_id": "nh00578",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00390": {
+"canonical_note_id": "nh00390",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was laid off last month and asks about deferring loan instalments"
+},
+"nh00006": {
+"canonical_note_id": "nh00006",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00056": {
+"canonical_note_id": "nh00056",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is very tight after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00160": {
+"canonical_note_id": "nh00160",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00798": {
+"canonical_note_id": "nh00160",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00422": {
+"canonical_note_id": "nh00422",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member disputes the wire transfer fee debited on [date] and asks for it to be reversed"
+},
+"nh00025": {
+"canonical_note_id": "nh00025",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00325": {
+"canonical_note_id": "nh00325",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00728": {
+"canonical_note_id": "nh00728",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is relieved and grateful"
+},
+"nh00229": {
+"canonical_note_id": "nh00229",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link worried about the account"
+},
+"nh00687": {
+"canonical_note_id": "nh00687",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms dragged on for three weeks and the member is annoyed"
+},
+"nh00314": {
+"canonical_note_id": "nh00314",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00656": {
+"canonical_note_id": "nh00656",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00309": {
+"canonical_note_id": "nh00309",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00695": {
+"canonical_note_id": "nh00695",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complimented the teller who helped with the account transfer"
+},
+"nh00378": {
+"canonical_note_id": "nh00378",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member enquired about rrsp deadlines and the difference with a tfsa"
+},
+"nh00405": {
+"canonical_note_id": "nh00405",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00761": {
+"canonical_note_id": "nh00761",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the nsf fee was waived after the call"
+},
+"nh00155": {
+"canonical_note_id": "nh00155",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is fed up with the explanation"
+},
+"nh00202": {
+"canonical_note_id": "nh00202",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with northcoast credit union"
+},
+"nh00758": {
+"canonical_note_id": "nh00758",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00299": {
+"canonical_note_id": "nh00299",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00757": {
+"canonical_note_id": "nh00757",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was short with them about a cheque hold"
+},
+"nh00091": {
+"canonical_note_id": "nh00091",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00584": {
+"canonical_note_id": "nh00584",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00406": {
+"canonical_note_id": "nh00406",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the monthly account fee was waived after the call"
+},
+"nh00528": {
+"canonical_note_id": "nh00528",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00097": {
+"canonical_note_id": "nh00097",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member objects to the nsf fee debited on [date] and asks for it to be reversed"
+},
+"nh00533": {
+"canonical_note_id": "nh00533",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the nsf fee is calculated and gave the member the fee schedule"
+},
+"nh00330": {
+"canonical_note_id": "nh00330",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the atm fee is calculated and gave the member the fee schedule"
+},
+"nh00448": {
+"canonical_note_id": "nh00448",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and left before being served"
+},
+"nh00384": {
+"canonical_note_id": "nh00384",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00771": {
+"canonical_note_id": "nh00771",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is finding it hard to cover the mortgage payment and is missed two instalments"
+},
+"nh00145": {
+"canonical_note_id": "nh00145",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was short with them about a cheque hold"
+},
+"nh00222": {
+"canonical_note_id": "nh00222",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00359": {
+"canonical_note_id": "nh00359",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member challenges the overdraft fee taken on [date] and wants it reversed"
+},
+"nh00364": {
+"canonical_note_id": "nh00364",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the wire transfer fee appeared twice this month and demands a refund"
+},
+"nh00120": {
+"canonical_note_id": "nh00120",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00165": {
+"canonical_note_id": "nh00165",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00404": {
+"canonical_note_id": "nh00404",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00380": {
+"canonical_note_id": "nh00380",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the overdraft fee was taken twice this month and asks for a refund"
+},
+"nh00776": {
+"canonical_note_id": "nh00776",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is struggling to cover the mortgage payment and is missed two instalments"
+},
+"nh00137": {
+"canonical_note_id": "nh00137",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00214": {
+"canonical_note_id": "nh00214",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member praised the teller who helped with the account transfer"
+},
+"nh00683": {
+"canonical_note_id": "nh00683",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member stood waiting forty minutes in the branch and left before being served"
+},
+"nh00019": {
+"canonical_note_id": "nh00019",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee came through two times this month and asks for a refund"
+},
+"nh00658": {
+"canonical_note_id": "nh00658",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00678": {
+"canonical_note_id": "nh00678",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00746": {
+"canonical_note_id": "nh00746",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00021": {
+"canonical_note_id": "nh00021",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "atm fee reversed as a courtesy member thanked the team"
+},
+"nh00054": {
+"canonical_note_id": "nh00054",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is struggling to cover the mortgage payment and is behind on two instalments"
+},
+"nh00146": {
+"canonical_note_id": "nh00146",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member disputes the nsf fee charged on [date] and wants it taken off"
+},
+"nh00285": {
+"canonical_note_id": "nh00285",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00782": {
+"canonical_note_id": "nh00285",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00001": {
+"canonical_note_id": "nh00001",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "reviewed address details and confirmed the contact preferences"
+},
+"nh00317": {
+"canonical_note_id": "nh00317",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00534": {
+"canonical_note_id": "nh00534",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00161": {
+"canonical_note_id": "nh00161",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00331": {
+"canonical_note_id": "nh00331",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the paper statement fee came through two times this month and wants the money back"
+},
+"nh00593": {
+"canonical_note_id": "nh00593",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is not satisfied with the branch hours and mentions pellman trust opened nearby could leave"
+},
+"nh00498": {
+"canonical_note_id": "nh00498",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member challenges the overdraft fee billed on [date] and wants it reversed"
+},
+"nh00703": {
+"canonical_note_id": "nh00703",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00266": {
+"canonical_note_id": "nh00266",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member spoke well of the teller who helped with the account transfer"
+},
+"nh00457": {
+"canonical_note_id": "nh00457",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was curt about a cheque hold"
+},
+"nh00462": {
+"canonical_note_id": "nh00462",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00258": {
+"canonical_note_id": "nh00258",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login will not work and the call centre could not help"
+},
+"nh00441": {
+"canonical_note_id": "nh00441",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member wanted to know about rrsp deadlines and the difference with a tfsa"
+},
+"nh00044": {
+"canonical_note_id": "nh00044",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00257": {
+"canonical_note_id": "nh00257",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to end the savings account and send the balance over to tallgrass financial"
+},
+"nh00476": {
+"canonical_note_id": "nh00476",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the wire transfer fee was waived after the call"
+},
+"nh00230": {
+"canonical_note_id": "nh00230",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "nsf fee reversed as a courtesy member was thankful to the team"
+},
+"nh00286": {
+"canonical_note_id": "nh00286",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member spoke well of the teller who helped with the account transfer"
+},
+"nh00779": {
+"canonical_note_id": "nh00779",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is frustrated with the explanation"
+},
+"nh00136": {
+"canonical_note_id": "nh00136",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal documents dragged on for three weeks and the member is irked"
+},
+"nh00733": {
+"canonical_note_id": "nh00733",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member disputes the nsf fee billed on [date] and wants it taken off"
+},
+"nh00055": {
+"canonical_note_id": "nh00055",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00469": {
+"canonical_note_id": "nh00469",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00159": {
+"canonical_note_id": "nh00159",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00666": {
+"canonical_note_id": "nh00666",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00397": {
+"canonical_note_id": "nh00397",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is extremely tight after a medical leave and can't keep up with the credit line minimums"
+},
+"nh00164": {
+"canonical_note_id": "nh00164",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00324": {
+"canonical_note_id": "nh00324",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link anxious about the account"
+},
+"nh00274": {
+"canonical_note_id": "nh00274",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00392": {
+"canonical_note_id": "nh00392",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00731": {
+"canonical_note_id": "nh00731",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and went over the review process"
+},
+"nh00780": {
+"canonical_note_id": "nh00780",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are thinking of moving their accounts to northcoast credit union over the rates"
+},
+"nh00705": {
+"canonical_note_id": "nh00705",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00542": {
+"canonical_note_id": "nh00542",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member pleased that the paper statement fee was waived after the call"
+},
+"nh00163": {
+"canonical_note_id": "nh00163",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with northcoast credit union"
+},
+"nh00655": {
+"canonical_note_id": "nh00655",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member pleased that the paper statement fee was waived after the call"
+},
+"nh00235": {
+"canonical_note_id": "nh00235",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00177": {
+"canonical_note_id": "nh00177",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is unhappy with branch hours and mentions cedarline bank opened nearby could leave"
+},
+"nh00032": {
+"canonical_note_id": "nh00032",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00563": {
+"canonical_note_id": "nh00563",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "monthly account fee reversed as a courtesy member said thank you"
+},
+"nh00638": {
+"canonical_note_id": "nh00638",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00360": {
+"canonical_note_id": "nh00360",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member enquired about rrsp deadlines and the difference with a tfsa"
+},
+"nh00413": {
+"canonical_note_id": "nh00413",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00396": {
+"canonical_note_id": "nh00396",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is angry about the wire transfer fee says nobody walked through it when the account was opened"
+},
+"nh00532": {
+"canonical_note_id": "nh00532",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00628": {
+"canonical_note_id": "nh00628",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is not satisfied with the branch hours and mentions cedarline bank opened nearby may leave"
+},
+"nh00088": {
+"canonical_note_id": "nh00088",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is finding it hard to cover the mortgage payment and is late with two instalments"
+},
+"nh00710": {
+"canonical_note_id": "nh00710",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the paper statement fee came through two times this month and demands a refund"
+},
+"nh00041": {
+"canonical_note_id": "nh00041",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is dislikes the branch hours and mentions cedarline bank opened nearby might leave"
+},
+"nh00141": {
+"canonical_note_id": "nh00141",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00408": {
+"canonical_note_id": "nh00408",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee was taken twice this month and wants the money back"
+},
+"nh00031": {
+"canonical_note_id": "nh00031",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "overdraft fee reversed as a courtesy member said thanks to the team"
+},
+"nh00443": {
+"canonical_note_id": "nh00443",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00618": {
+"canonical_note_id": "nh00618",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member contests the monthly account fee billed on [date] and wants it taken off"
+},
+"nh00036": {
+"canonical_note_id": "nh00036",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member wanted to know about rrsp deadlines and the difference with a tfsa"
+},
+"nh00237": {
+"canonical_note_id": "nh00237",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member lost work last month and asks about deferring loan payments"
+},
+"nh00789": {
+"canonical_note_id": "nh00237",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member lost work last month and asks about deferring loan payments"
+},
+"nh00132": {
+"canonical_note_id": "nh00132",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member is irked about the monthly account fee says nothing was said about it at account opening"
+},
+"nh00415": {
+"canonical_note_id": "nh00415",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member objects to the paper statement fee taken on [date] and asks for it to be reversed"
+},
+"nh00481": {
+"canonical_note_id": "nh00481",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link concerned about the account"
+},
+"nh00721": {
+"canonical_note_id": "nh00721",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "memebr decided to stay after the rate review and renewed the gic"
+},
+"nh00546": {
+"canonical_note_id": "nh00546",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00338": {
+"canonical_note_id": "nh00338",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is struggling to cover the mortgage payment and is late with two instalments"
+},
+"nh00171": {
+"canonical_note_id": "nh00171",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00240": {
+"canonical_note_id": "nh00240",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00788": {
+"canonical_note_id": "nh00240",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00244": {
+"canonical_note_id": "nh00244",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00080": {
+"canonical_note_id": "nh00080",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00447": {
+"canonical_note_id": "nh00447",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00471": {
+"canonical_note_id": "nh00471",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00259": {
+"canonical_note_id": "nh00259",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00730": {
+"canonical_note_id": "nh00730",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is frustrated with the explanation"
+},
+"nh00478": {
+"canonical_note_id": "nh00478",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the overdraft fee covers"
+},
+"nh00592": {
+"canonical_note_id": "nh00592",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message pretending to be the credit union and clicked the link concerned about the account"
+},
+"nh00275": {
+"canonical_note_id": "nh00275",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00477": {
+"canonical_note_id": "nh00477",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports debits on the debit card that they do not recognise and fears fraud"
+},
+"nh00544": {
+"canonical_note_id": "nh00544",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00615": {
+"canonical_note_id": "nh00615",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to shut the savings account and transfer the balance to pellman trust"
+},
+"nh00086": {
+"canonical_note_id": "nh00086",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member spoke well of the teller who helped with the account transfer"
+},
+"nh00461": {
+"canonical_note_id": "nh00461",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the nsf fee covers"
+},
+"nh00342": {
+"canonical_note_id": "nh00342",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00313": {
+"canonical_note_id": "nh00313",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00651": {
+"canonical_note_id": "nh00651",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00053": {
+"canonical_note_id": "nh00053",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00367": {
+"canonical_note_id": "nh00367",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is irritated with the explanation"
+},
+"nh00074": {
+"canonical_note_id": "nh00074",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the overdraft fee was waived after the call"
+},
+"nh00385": {
+"canonical_note_id": "nh00385",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is irritated with the explanation"
+},
+"nh00644": {
+"canonical_note_id": "nh00644",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00399": {
+"canonical_note_id": "nh00399",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00233": {
+"canonical_note_id": "nh00233",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00358": {
+"canonical_note_id": "nh00358",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the wire transfer fee is calculated and gave the member the fee schedule"
+},
+"nh00379": {
+"canonical_note_id": "nh00379",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00575": {
+"canonical_note_id": "nh00575",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00412": {
+"canonical_note_id": "nh00412",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00391": {
+"canonical_note_id": "nh00391",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00704": {
+"canonical_note_id": "nh00704",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is really stretched after a medical leave and can't keep up with the credit line minimums"
+},
+"nh00254": {
+"canonical_note_id": "nh00254",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member contests the atm fee billed on [date] and wants it reversed"
+},
+"nh00411": {
+"canonical_note_id": "nh00411",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member pleased that the atm fee was waived after the call"
+},
+"nh00714": {
+"canonical_note_id": "nh00714",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00316": {
+"canonical_note_id": "nh00316",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork dragged on for three weeks and the member is irked"
+},
+"nh00642": {
+"canonical_note_id": "nh00642",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00130": {
+"canonical_note_id": "nh00130",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and needs a replacement and a review of recent activity"
+},
+"nh00009": {
+"canonical_note_id": "nh00009",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00796": {
+"canonical_note_id": "nh00009",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00186": {
+"canonical_note_id": "nh00186",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00223": {
+"canonical_note_id": "nh00223",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports debits on the debit card that they do not recognise and fears fraud"
+},
+"nh00559": {
+"canonical_note_id": "nh00559",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00352": {
+"canonical_note_id": "nh00352",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are considering moving their accounts to northcoast credit union over the rates"
+},
+"nh00126": {
+"canonical_note_id": "nh00126",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00685": {
+"canonical_note_id": "nh00685",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are planning to move their accounts to tallgrass financial because of the rates"
+},
+"nh00173": {
+"canonical_note_id": "nh00173",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00010": {
+"canonical_note_id": "nh00010",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00633": {
+"canonical_note_id": "nh00633",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and left before being served"
+},
+"nh00203": {
+"canonical_note_id": "nh00203",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00291": {
+"canonical_note_id": "nh00291",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member disputes the wire transfer fee charged on [date] and wants it reversed"
+},
+"nh00732": {
+"canonical_note_id": "nh00732",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00537": {
+"canonical_note_id": "nh00537",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00600": {
+"canonical_note_id": "nh00600",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the overdraft fee covers"
+},
+"nh00540": {
+"canonical_note_id": "nh00540",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is upset about the wire transfer fee says nobody walked through it when they joined"
+},
+"nh00101": {
+"canonical_note_id": "nh00101",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "auto loan got the green light today member very pleased with the rate"
+},
+"nh00162": {
+"canonical_note_id": "nh00162",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00373": {
+"canonical_note_id": "nh00373",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member pleased that the monthly account fee was waived after the call"
+},
+"nh00050": {
+"canonical_note_id": "nh00050",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and needs a replacement and a review of recent activity"
+},
+"nh00008": {
+"canonical_note_id": "nh00008",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00774": {
+"canonical_note_id": "nh00774",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00785": {
+"canonical_note_id": "nh00774",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00446": {
+"canonical_note_id": "nh00446",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00092": {
+"canonical_note_id": "nh00092",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with cedarline bank"
+},
+"nh00105": {
+"canonical_note_id": "nh00105",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is irritated with the explanation"
+},
+"nh00570": {
+"canonical_note_id": "nh00570",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asked what the paper statement fee covers"
+},
+"nh00748": {
+"canonical_note_id": "nh00748",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is angry about the monthly account fee says nothing was said about it when they joined"
+},
+"nh00631": {
+"canonical_note_id": "nh00631",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00672": {
+"canonical_note_id": "nh00672",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member is out of work last month and asks about postponing loan payments"
+},
+"nh00221": {
+"canonical_note_id": "nh00221",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00382": {
+"canonical_note_id": "nh00382",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00079": {
+"canonical_note_id": "nh00079",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms took three weeks and the member is displeased"
+},
+"nh00306": {
+"canonical_note_id": "nh00306",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the paper statement fee is calculated and gave the member the fee schedule"
+},
+"nh00333": {
+"canonical_note_id": "nh00333",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00418": {
+"canonical_note_id": "nh00418",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complimented the teller who helped with the account transfer"
+},
+"nh00419": {
+"canonical_note_id": "nh00419",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member enquired about rrsp deadlines and the difference with a tfsa"
+},
+"nh00740": {
+"canonical_note_id": "nh00740",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is displeased"
+},
+"nh00781": {
+"canonical_note_id": "nh00740",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is displeased"
+},
+"nh00211": {
+"canonical_note_id": "nh00211",
+"language": "en",
+"hostile": false,
+"topic_name": "account agreement / walked out unserved (mixed)",
+"first_sentence": "member is angry about the monthly account fee says nobody walked through it at sign-up"
+},
+"nh00224": {
+"canonical_note_id": "nh00224",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00289": {
+"canonical_note_id": "nh00289",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00077": {
+"canonical_note_id": "nh00077",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is annoyed about the overdraft fee says nobody explained it at account opening"
+},
+"nh00138": {
+"canonical_note_id": "nh00138",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the nsf fee covers"
+},
+"nh00403": {
+"canonical_note_id": "nh00403",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "nsf fee reversed as a courtesy member thanked the team"
+},
+"nh00123": {
+"canonical_note_id": "nh00123",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms dragged on for three weeks and the member is displeased"
+},
+"nh00609": {
+"canonical_note_id": "nh00609",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00303": {
+"canonical_note_id": "nh00303",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is unhappy about the monthly account fee says nobody went over it at sign-up"
+},
+"nh00676": {
+"canonical_note_id": "nh00676",
+"language": "en",
+"hostile": false,
+"topic_name": "TFSA contributions and transfers",
+"first_sentence": "discussed tfsa contribution room and an automatic monthly transfer"
+},
+"nh00139": {
+"canonical_note_id": "nh00139",
+"language": "en",
+"hostile": false,
+"topic_name": "other / unclear (residual)",
+"first_sentence": "member waited forty minutes in the brnch and gave up and left"
+},
+"nh00210": {
+"canonical_note_id": "nh00210",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member objects to the paper statement fee taken on [date] and wants it reversed"
+},
+"nh00119": {
+"canonical_note_id": "nh00119",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is very tight after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00361": {
+"canonical_note_id": "nh00361",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are considering moving their accounts to tallgrass financial over the rates"
+},
+"nh00209": {
+"canonical_note_id": "nh00209",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is not satisfied with the branch hours and mentions cedarline bank opened nearby may leave"
+},
+"nh00503": {
+"canonical_note_id": "nh00503",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member asked about rrsp deadlines and the difference with a tfsa"
+},
+"nh00688": {
+"canonical_note_id": "nh00688",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member challenges the atm fee charged on [date] and wants it reversed"
+},
+"nh00472": {
+"canonical_note_id": "nh00472",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member pleased that the atm fee was waived after the call"
+},
+"nh00706": {
+"canonical_note_id": "nh00706",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member is upset about the paper statement fee says it was never explained it at sign-up"
+},
+"nh00027": {
+"canonical_note_id": "nh00027",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00561": {
+"canonical_note_id": "nh00561",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00201": {
+"canonical_note_id": "nh00201",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is fed up with the explanation"
+},
+"nh00679": {
+"canonical_note_id": "nh00679",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork needed three weeks and the member is displeased"
+},
+"nh00671": {
+"canonical_note_id": "nh00671",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is very tight after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00622": {
+"canonical_note_id": "nh00622",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00675": {
+"canonical_note_id": "nh00675",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00673": {
+"canonical_note_id": "nh00673",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the paper statement fee appeared twice this month and wants the money back"
+},
+"nh00100": {
+"canonical_note_id": "nh00100",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00131": {
+"canonical_note_id": "nh00131",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: works / sent rate / rate sheet",
+"first_sentence": "explained how a gic ladder works and sent the rate sheet"
+},
+"nh00795": {
+"canonical_note_id": "nh00100",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00521": {
+"canonical_note_id": "nh00521",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are considering moving their accounts to pellman trust because of the rates"
+},
+"nh00116": {
+"canonical_note_id": "nh00116",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports charges on the debit card that they don't recognise and suspects fraud"
+},
+"nh00482": {
+"canonical_note_id": "nh00482",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is irritated with the explanation"
+},
+"nh00790": {
+"canonical_note_id": "nh00482",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is irritated with the explanation"
+},
+"nh00350": {
+"canonical_note_id": "nh00350",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00637": {
+"canonical_note_id": "nh00637",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork dragged on for three weeks and the member is displeased"
+},
+"nh00035": {
+"canonical_note_id": "nh00035",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork dragged on for three weeks and the member is irked"
+},
+"nh00566": {
+"canonical_note_id": "nh00566",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports payments on the debit card that they do not recognise and fears fraud"
+},
+"nh00573": {
+"canonical_note_id": "nh00573",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00029": {
+"canonical_note_id": "nh00029",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and left before being served"
+},
+"nh00167": {
+"canonical_note_id": "nh00167",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00260": {
+"canonical_note_id": "nh00260",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00311": {
+"canonical_note_id": "nh00311",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: messages / phishing / phishing messages",
+"first_sentence": "gave the member tips on recognising phishing messages"
+},
+"nh00020": {
+"canonical_note_id": "nh00020",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the overdraft fee appeared twice this month and wants the money back"
+},
+"nh00072": {
+"canonical_note_id": "nh00072",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00738": {
+"canonical_note_id": "nh00738",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member enquired about the mortgage renewal options and posted rates"
+},
+"nh00087": {
+"canonical_note_id": "nh00087",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal paperwork took three weeks and the member is annoyed"
+},
+"nh00215": {
+"canonical_note_id": "nh00215",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00500": {
+"canonical_note_id": "nh00500",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and gave up and left"
+},
+"nh00458": {
+"canonical_note_id": "nh00458",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00720": {
+"canonical_note_id": "nh00720",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member waited forty minutes in the branch and gave up and left"
+},
+"nh00225": {
+"canonical_note_id": "nh00225",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is angry about the wire transfer fee says nobody went over it when they joined"
+},
+"nh00548": {
+"canonical_note_id": "nh00548",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00794": {
+"canonical_note_id": "nh00225",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member is angry about the wire transfer fee says nobody went over it when they joined"
+},
+"nh00122": {
+"canonical_note_id": "nh00122",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the paper statement fee appeared twice this month and demands a refund"
+},
+"nh00204": {
+"canonical_note_id": "nh00204",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is having real difficulty to cover the mortgage payment and is behind on two instalments"
+},
+"nh00580": {
+"canonical_note_id": "nh00580",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00106": {
+"canonical_note_id": "nh00106",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was short with them about a cheque hold"
+},
+"nh00464": {
+"canonical_note_id": "nh00464",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member plans to close the savings account and move the balance to tallgrass financial"
+},
+"nh00269": {
+"canonical_note_id": "nh00269",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00745": {
+"canonical_note_id": "nh00745",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00770": {
+"canonical_note_id": "nh00770",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member is happy with the advice on the tfsa and booked a follow-up"
+},
+"nh00647": {
+"canonical_note_id": "nh00647",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is relieved and grateful"
+},
+"nh00193": {
+"canonical_note_id": "nh00193",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message posing as the credit union and clicked the link anxious about the account"
+},
+"nh00208": {
+"canonical_note_id": "nh00208",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member said thanks to the advisor for the clear explanation of the mortgage statement"
+},
+"nh00426": {
+"canonical_note_id": "nh00426",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00111": {
+"canonical_note_id": "nh00111",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is irritated with the explanation"
+},
+"nh00322": {
+"canonical_note_id": "nh00322",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00339": {
+"canonical_note_id": "nh00339",
+"language": "en",
+"hostile": false,
+"topic_name": "satisfied with advice or approval",
+"first_sentence": "member happy with the quick pre-approval for the home mortgage"
+},
+"nh00368": {
+"canonical_note_id": "nh00368",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "member is upset about the monthly account fee says nobody explained it when they joined"
+},
+"nh00148": {
+"canonical_note_id": "nh00148",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports charges on the debit card that they cannot identify and fears fraud"
+},
+"nh00716": {
+"canonical_note_id": "nh00716",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the wire transfer fee is calculated and gave the member the fee schedule"
+},
+"nh00002": {
+"canonical_note_id": "nh00002",
+"language": "en",
+"hostile": true,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for branch opening hours"
+},
+"nh00434": {
+"canonical_note_id": "nh00434",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00727": {
+"canonical_note_id": "nh00727",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member says they are planning to move their accounts to cedarline bank since our rates are lower"
+},
+"nh00066": {
+"canonical_note_id": "nh00066",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is having real difficulty to cover the mortgage payment and is late with two instalments"
+},
+"nh00453": {
+"canonical_note_id": "nh00453",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the nsf fee covers"
+},
+"nh00787": {
+"canonical_note_id": "nh00066",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is having real difficulty to cover the mortgage payment and is late with two instalments"
+},
+"nh00525": {
+"canonical_note_id": "nh00525",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member is annoyed about the paper statement fee says nobody explained it when the account was opened"
+},
+"nh00560": {
+"canonical_note_id": "nh00560",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee appeared twice this month and demands a refund"
+},
+"nh00181": {
+"canonical_note_id": "nh00181",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00456": {
+"canonical_note_id": "nh00456",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00479": {
+"canonical_note_id": "nh00479",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member thanked the advisor for the clear explanation of the mortgage statement"
+},
+"nh00432": {
+"canonical_note_id": "nh00432",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the atm fee showed up twice this month and asks for a refund"
+},
+"nh00449": {
+"canonical_note_id": "nh00449",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member received a text message claiming to be the credit union and clicked the link concerned about the account"
+},
+"nh00144": {
+"canonical_note_id": "nh00144",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member is unhappy with branch hours and mentions pellman trust opened nearby may leave"
+},
+"nh00280": {
+"canonical_note_id": "nh00280",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "card blocked as a precaution after unusual activity replacement ordered and member informed"
+},
+"nh00247": {
+"canonical_note_id": "nh00247",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00697": {
+"canonical_note_id": "nh00697",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00085": {
+"canonical_note_id": "nh00085",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00076": {
+"canonical_note_id": "nh00076",
+"language": "en",
+"hostile": false,
+"topic_name": "other / unclear (residual)",
+"first_sentence": "member was laid off last month and asks about deferring repayments"
+},
+"nh00387": {
+"canonical_note_id": "nh00387",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "member enquired about the mortgage renewal options and posted rates"
+},
+"nh00321": {
+"canonical_note_id": "nh00321",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports debits on the debit card that they do not recognise and thinks it is fraud"
+},
+"nh00519": {
+"canonical_note_id": "nh00519",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is irritated with the explanation"
+},
+"nh00185": {
+"canonical_note_id": "nh00185",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00295": {
+"canonical_note_id": "nh00295",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00485": {
+"canonical_note_id": "nh00485",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00207": {
+"canonical_note_id": "nh00207",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00723": {
+"canonical_note_id": "nh00723",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is fed up with the explanation"
+},
+"nh00557": {
+"canonical_note_id": "nh00557",
+"language": "en",
+"hostile": false,
+"topic_name": "fee calculation explained",
+"first_sentence": "explained how the wire transfer fee is calculated and gave the member the fee schedule"
+},
+"nh00553": {
+"canonical_note_id": "nh00553",
+"language": "en",
+"hostile": false,
+"topic_name": "RRSP deadlines vs TFSA",
+"first_sentence": "member wanted to know about rrsp deadlines and the difference with a tfsa"
+},
+"nh00569": {
+"canonical_note_id": "nh00569",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savings rates for comparison"
+},
+"nh00012": {
+"canonical_note_id": "nh00012",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "wire transfer fee reversed as a courtesy member thanked the team"
+},
+"nh00749": {
+"canonical_note_id": "nh00749",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and needs a replacement and a review of recent activity"
+},
+"nh00599": {
+"canonical_note_id": "nh00599",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the wire transfer fee covers"
+},
+"nh00073": {
+"canonical_note_id": "nh00073",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00147": {
+"canonical_note_id": "nh00147",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is relieved and grateful"
+},
+"nh00248": {
+"canonical_note_id": "nh00248",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the overdraft fee covers"
+},
+"nh00436": {
+"canonical_note_id": "nh00436",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00597": {
+"canonical_note_id": "nh00597",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00196": {
+"canonical_note_id": "nh00196",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00349": {
+"canonical_note_id": "nh00349",
+"language": "en",
+"hostile": false,
+"topic_name": "auto: works / sent rate / rate sheet",
+"first_sentence": "explained how a gic ladder works and sent the rate sheet"
+},
+"nh00739": {
+"canonical_note_id": "nh00739",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "member lost work last month and asks about postponing loan payments"
+},
+"nh00344": {
+"canonical_note_id": "nh00344",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the nsf fee came through two times this month and asks for a refund"
+},
+"nh00305": {
+"canonical_note_id": "nh00305",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00657": {
+"canonical_note_id": "nh00657",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00735": {
+"canonical_note_id": "nh00735",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is frustrated with the explanation"
+},
+"nh00495": {
+"canonical_note_id": "nh00495",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00294": {
+"canonical_note_id": "nh00294",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was short with them about a cheque hold"
+},
+"nh00304": {
+"canonical_note_id": "nh00304",
+"language": "en",
+"hostile": false,
+"topic_name": "fee package review",
+"first_sentence": "reviewed the member's fees for the quarter and discussed a package with fewer fees"
+},
+"nh00102": {
+"canonical_note_id": "nh00102",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is fed up with the explanation"
+},
+"nh00157": {
+"canonical_note_id": "nh00157",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00792": {
+"canonical_note_id": "nh00157",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and asks for a replacement and a review of recent activity"
+},
+"nh00407": {
+"canonical_note_id": "nh00407",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00427": {
+"canonical_note_id": "nh00427",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00689": {
+"canonical_note_id": "nh00689",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00639": {
+"canonical_note_id": "nh00639",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and went over the review process"
+},
+"nh00273": {
+"canonical_note_id": "nh00273",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00516": {
+"canonical_note_id": "nh00516",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the overdraft fee showed up twice this month and demands a refund"
+},
+"nh00603": {
+"canonical_note_id": "nh00603",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was turned down for the personal loan and is frustrated with the explanation"
+},
+"nh00724": {
+"canonical_note_id": "nh00724",
+"language": "en",
+"hostile": false,
+"topic_name": "contact details updated",
+"first_sentence": "updated the member's address and phone number on request"
+},
+"nh00014": {
+"canonical_note_id": "nh00014",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the branch opening hours over the holidays"
+},
+"nh00216": {
+"canonical_note_id": "nh00216",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member thanked the advisor for the clear explanation of the mortgage statement"
+},
+"nh00722": {
+"canonical_note_id": "nh00722",
+"language": "en",
+"hostile": false,
+"topic_name": "line of credit limit review",
+"first_sentence": "reviewed the line of credit limit and explained the review process"
+},
+"nh00067": {
+"canonical_note_id": "nh00067",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00194": {
+"canonical_note_id": "nh00194",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member complained that a teller was dismissive about a cheque hold"
+},
+"nh00565": {
+"canonical_note_id": "nh00565",
+"language": "en",
+"hostile": false,
+"topic_name": "branch opening hours",
+"first_sentence": "member asked for the brnch opening hours over the holidays"
+},
+"nh00153": {
+"canonical_note_id": "nh00153",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member contests the atm fee debited on [date] and asks for it to be reversed"
+},
+"nh00648": {
+"canonical_note_id": "nh00648",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is fed up with the explanation"
+},
+"nh00713": {
+"canonical_note_id": "nh00713",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rates for comparison",
+"first_sentence": "gave the member our current savigns rates for comparison"
+},
+"nh00440": {
+"canonical_note_id": "nh00440",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member contests the atm fee debited on [date] and asks for it to be reversed"
+},
+"nh00093": {
+"canonical_note_id": "nh00093",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: behind on mortgage payments",
+"first_sentence": "member is having real difficulty to cover the mortgage payment and is late with two instalments"
+},
+"nh00037": {
+"canonical_note_id": "nh00037",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login keeps failing and the call centre could not help"
+},
+"nh00048": {
+"canonical_note_id": "nh00048",
+"language": "en",
+"hostile": false,
+"topic_name": "card blocked or skimmed",
+"first_sentence": "member says the card was skimmed at an atm and wants a new card and a review of recent activity"
+},
+"nh00337": {
+"canonical_note_id": "nh00337",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member praised the teller who helped with the account transfer"
+},
+"nh00786": {
+"canonical_note_id": "nh00337",
+"language": "en",
+"hostile": false,
+"topic_name": "complaint about a teller",
+"first_sentence": "member praised the teller who helped with the account transfer"
+},
+"nh00024": {
+"canonical_note_id": "nh00024",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member asks why the nsf fee appeared twice this month and asks for a refund"
+},
+"nh00205": {
+"canonical_note_id": "nh00205",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00483": {
+"canonical_note_id": "nh00483",
+"language": "en",
+"hostile": false,
+"topic_name": "moving accounts / retention offer vs competitor",
+"first_sentence": "member asked for a retention offer on the gic renewal after comparing with northcoast credit union"
+},
+"nh00799": {
+"canonical_note_id": "nh00205",
+"language": "en",
+"hostile": false,
+"topic_name": "retained after rate review (GIC renewed)",
+"first_sentence": "member decided to stay after the rate review and renewed the gic"
+},
+"nh00243": {
+"canonical_note_id": "nh00243",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "fraud team recovered the funds and the member is glad and grateful"
+},
+"nh00355": {
+"canonical_note_id": "nh00355",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship: medical leave, credit line minimums",
+"first_sentence": "member says money is extremely tight after a medical leave and cannot keep up with the credit line minimums"
+},
+"nh00096": {
+"canonical_note_id": "nh00096",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member was declined for the personal loan and is frustrated with the explanation"
+},
+"nh00512": {
+"canonical_note_id": "nh00512",
+"language": "en",
+"hostile": false,
+"topic_name": "online banking login problems",
+"first_sentence": "member says the online banking login fails every time and the call centre could not help"
+},
+"nh00307": {
+"canonical_note_id": "nh00307",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00052": {
+"canonical_note_id": "nh00052",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00128": {
+"canonical_note_id": "nh00128",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00492": {
+"canonical_note_id": "nh00492",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "cilent opened a high interest savings account and wants to move more money over time"
+},
+"nh00499": {
+"canonical_note_id": "nh00499",
+"language": "en",
+"hostile": false,
+"topic_name": "fee charged twice / statement fee dispute",
+"first_sentence": "member pleased that the paper statement fee was waived after the call"
+},
+"nh00530": {
+"canonical_note_id": "nh00530",
+"language": "en",
+"hostile": false,
+"topic_name": "new savings account / branch wait and competitor nearby (mixed)",
+"first_sentence": "member opened a high interest savings account and wants to move more money over time"
+},
+"nh00694": {
+"canonical_note_id": "nh00694",
+"language": "en",
+"hostile": false,
+"topic_name": "auto loan pre-approval",
+"first_sentence": "discussed pre-approval for an auto loan and listed the required documents"
+},
+"nh00197": {
+"canonical_note_id": "nh00197",
+"language": "en",
+"hostile": false,
+"topic_name": "budget review and follow-up",
+"first_sentence": "reviewed the budget with the member and set a follow-up call in two weeks"
+},
+"nh00674": {
+"canonical_note_id": "nh00674",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00621": {
+"canonical_note_id": "nh00621",
+"language": "en",
+"hostile": false,
+"topic_name": "back at work, payment plan on track",
+"first_sentence": "member is back at work and the payment plan is on track"
+},
+"nh00069": {
+"canonical_note_id": "nh00069",
+"language": "en",
+"hostile": false,
+"topic_name": "fraud case resolved",
+"first_sentence": "member reports debits on the debit card that they cannot identify and fears fraud"
+},
+"nh00241": {
+"canonical_note_id": "nh00241",
+"language": "en",
+"hostile": false,
+"topic_name": "savings rate too low vs advertised elsewhere",
+"first_sentence": "member says the savings rate is too low compared with advertising seen elsewhere"
+},
+"nh00474": {
+"canonical_note_id": "nh00474",
+"language": "en",
+"hostile": false,
+"topic_name": "question about what a fee covers",
+"first_sentence": "member asked what the overdraft fee covers"
+},
+"nh00061": {
+"canonical_note_id": "nh00061",
+"language": "en",
+"hostile": false,
+"topic_name": "hardship programme / payment holiday",
+"first_sentence": "discussed a payment holiday option and sent the hardship application form"
+},
+"nh00234": {
+"canonical_note_id": "nh00234",
+"language": "en",
+"hostile": false,
+"topic_name": "personal loan declined",
+"first_sentence": "member did not get approved for the personal loan and is fed up with the explanation"
+},
+"nh00465": {
+"canonical_note_id": "nh00465",
+"language": "en",
+"hostile": false,
+"topic_name": "mortgage renewal options",
+"first_sentence": "mortgage renewal forms needed three weeks and the member is annoyed"
+}
+}

@@ -1,0 +1,27 @@
+{
+ "id": "h015",
+ "question": "What was member satisfaction in the last fiscal quarter?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What was member satisfaction in the last fiscal quarter?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The data cannot answer this: No satisfaction or survey data is held."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The data cannot answer this: No satisfaction or survey data is held.",
+ "tokens": 0,
+ "latency_s": 0.01
+}

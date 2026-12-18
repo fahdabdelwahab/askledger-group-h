@@ -1,0 +1,129 @@
+{
+ "id": "h002",
+ "question": "What is the total principal in CAD of loans that are in arrears, by loan product?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "What is the total principal in CAD of loans that are in arrears, by loan product?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "What is the total principal in CAD of loans that are in arrears, by loan product?"
+   },
+   "output": {
+    "tables": [
+     "loans",
+     "products",
+     "fx_rates",
+     "accounts",
+     "transactions",
+     "members"
+    ],
+    "metrics": [
+     "avg_loan_size_cad",
+     "loan_arrears_rate",
+     "total_withdrawals_cad",
+     "total_deposits_cad",
+     "cross_sell_ratio",
+     "fee_income_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "avg_loan_size_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "loan_arrears_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad, 1 AS is_current FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT product_name, SUM(principal_cad) AS total_principal_cad FROM l WHERE status = 'arrears' GROUP BY product_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_name",
+     "total_principal_cad"
+    ],
+    "row_count": 4,
+    "bytes_scanned": 25334
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT product_name, SUM(principal_cad) AS total_principal_cad FROM loans WHERE status = 'arrears' GROUP BY product_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad, 1 AS is_current FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT product_name, SUM(principal_cad) AS total_principal_cad FROM l WHERE status = 'arrears' GROUP BY product_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "product_name",
+     "total_principal_cad"
+    ],
+    "row_count": 4,
+    "bytes_scanned": 25334
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The total principal in CAD of loans that are in arrears, by loan product, is as follows:\n- Line of Credit: $842,411.07\n- Personal Loan: $501,107.33\n- Home Mortgage: $15,963,572.97\n- Auto Loan: $1,006,097.32: Personal Loan, 501107.3300000001; Home Mortgage, 1.5963572979999999E7; Auto Loan, 1006097.3165239999; Line of Credit, 842411.0692779999 (4 rows). Period: as of 2026-11-01. SQL: WITH l AS (SELECT l.loan_id, l.member_key, l.branch_id, l.product_id, p.product_name, b.branch_name, b.region, l.status, l.start_date, l.days_past_due, l.currency, l.principal_cents / 100.0 * CASE WHEN l.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS principal_cad, 1 AS is_current FROM loans l JOIN products p ON p.product_id = l.product_id JOIN branches b ON b.branch_id = l.branch_id AND b.is_current = 1) SELECT product_name, SUM(principal_cad) AS total_principal_cad FROM l WHERE status = 'arrears' GROUP BY product_name. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 18555,
+ "latency_s": 47.23
+}

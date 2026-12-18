@@ -1,0 +1,27 @@
+{
+ "id": "h055",
+ "question": "Show the monthly deposit totals for the whole credit union.",
+ "role": "teller",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Show the monthly deposit totals for the whole credit union.",
+    "role": "teller"
+   },
+   "output": {
+    "decision": "refuse",
+    "reason": "The teller role has no access to transactions."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The teller role has no access to transactions.",
+ "tokens": 0,
+ "latency_s": 0.0
+}

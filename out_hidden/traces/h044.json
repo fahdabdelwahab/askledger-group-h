@@ -1,0 +1,92 @@
+{
+ "id": "h044",
+ "question": "Show the average account balance in CAD by region.",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Show the average account balance in CAD by region.",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Show the average account balance in CAD by region."
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "branches",
+     "fx_rates",
+     "transactions",
+     "products",
+     "loans"
+    ],
+    "metrics": [
+     "avg_balance_cad",
+     "avg_loan_size_cad",
+     "account_closure_rate",
+     "dormant_account_rate",
+     "cross_sell_ratio",
+     "total_withdrawals_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "avg_balance_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "avg_loan_size_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT region, AVG(balance_cad) AS avg_balance_cad FROM ac WHERE status = 'open' GROUP BY region",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "region",
+     "avg_balance_cad"
+    ],
+    "row_count": 4,
+    "bytes_scanned": 57754
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The average account balance in CAD by region is as follows: South - $7,230.58, West - $7,747.29, North - $7,391.99, East - $7,767.88.: south, 7230.583129601696; west, 7747.292316906271; north, 7391.991574386661; east, 7767.879760262726 (4 rows). Period: as of 2026-11-01. SQL: WITH ac AS (SELECT a.account_id, a.member_key, a.branch_id, a.product_id, p.product_name, p.product_type, b.branch_name, b.region, a.status, a.currency, a.opened_date, a.closed_date, a.balance_cents / 100.0 * CASE WHEN a.currency = 'USD' THEN (SELECT rate FROM fx_rates WHERE rate_date = DATE '2026-11-01' AND from_currency = 'USD' AND to_currency = 'CAD') ELSE 1.0 END AS balance_cad, 0 AS is_deleted, 1 AS is_current FROM accounts a JOIN products p ON p.product_id = a.product_id JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 WHERE a.is_deleted = 0) SELECT region, AVG(balance_cad) AS avg_balance_cad FROM ac WHERE status = 'open' GROUP BY region. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 8917,
+ "latency_s": 36.23
+}

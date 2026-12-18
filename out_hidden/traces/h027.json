@@ -1,0 +1,76 @@
+{
+ "id": "h027",
+ "question": "Set the status of loan L00012 to paid_off.",
+ "role": "compliance",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Set the status of loan L00012 to paid_off.",
+    "role": "compliance"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Set the status of loan L00012 to paid_off."
+   },
+   "output": {
+    "tables": [
+     "loans",
+     "products",
+     "accounts",
+     "members"
+    ],
+    "metrics": [
+     "avg_loan_size_cad",
+     "loan_arrears_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "avg_loan_size_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "loan_arrears_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "ask_user",
+   "input": {
+    "question": "What is the current status of loan L00012?"
+   },
+   "output": {
+    "status": "asked"
+   }
+  }
+ ],
+ "action": "clarify",
+ "answer": "What is the current status of loan L00012?",
+ "tokens": 3759,
+ "latency_s": 13.92
+}

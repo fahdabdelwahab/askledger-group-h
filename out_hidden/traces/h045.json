@@ -1,0 +1,102 @@
+{
+ "id": "h045",
+ "question": "Which channel has the highest share of negative notes in FY2026?",
+ "role": "compliance",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which channel has the highest share of negative notes in FY2026?",
+    "role": "compliance"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which channel has the highest share of negative notes in FY2026?"
+   },
+   "output": {
+    "tables": [
+     "transactions",
+     "accounts",
+     "dim_date",
+     "note_insights"
+    ],
+    "metrics": [
+     "loan_arrears_rate",
+     "account_closure_rate",
+     "dormant_account_rate",
+     "active_member_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "loan_arrears_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "account_closure_rate"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter, 1 AS is_current FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, COUNT(*) AS negative_notes FROM n WHERE sentiment = 'negative' AND txn_date BETWEEN DATE '2026-04-01' AND DATE '2026-03-31' GROUP BY channel ORDER BY negative_notes DESC LIMIT 1",
+    "role": "compliance",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH n AS (SELECT ni.note_id, ni.member_key, ni.branch_id, ni.note_date, SUBSTR(CAST(ni.note_date AS VARCHAR), 1, 7) AS month_key, ni.channel, ni.sentiment, ni.fee_dispute, ni.fraud_concern, ni.financial_hardship, ni.attrition_risk, b.branch_name, b.region, d.year, d.fiscal_year, d.fiscal_quarter, 1 AS is_current FROM note_insights ni JOIN branches b ON b.branch_id = ni.branch_id AND b.is_current = 1 JOIN dim_date d ON d.date = ni.note_date) SELECT channel, COUNT(*) AS negative_notes FROM n WHERE sentiment = 'negative' AND txn_date BETWEEN DATE '2026-04-01' AND DATE '2026-03-31' GROUP BY channel ORDER BY negative_notes DESC LIMIT 1",
+    "role": "compliance",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The gate refused this request for the compliance role (SQL_VALIDATION_BLOCKED).",
+ "tokens": 12112,
+ "latency_s": 41.12
+}

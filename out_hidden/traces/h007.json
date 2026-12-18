@@ -1,0 +1,89 @@
+{
+ "id": "h007",
+ "question": "How much did we spend on marketing last fiscal quarter?",
+ "role": "compliance",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How much did we spend on marketing last fiscal quarter?",
+    "role": "compliance"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How much did we spend on marketing last fiscal quarter?"
+   },
+   "output": {
+    "tables": [
+     "dim_date",
+     "branch_assignments",
+     "branches",
+     "members"
+    ],
+    "metrics": []
+   }
+  },
+  {
+   "n": 3,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT SUM(amount_cents) / 100.0 AS total_spent_on_marketing FROM transactions WHERE txn_type = 'Marketing' AND txn_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30' AND is_reversed = 0",
+    "role": "compliance",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "total_spent_on_marketing"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 4,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT SUM(amount_cents) / 100.0 AS total_spent_on_marketing FROM transactions WHERE txn_type = 'Marketing' AND txn_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30' AND is_reversed = 0 AND is_deleted = 0",
+    "role": "compliance",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 5,
+   "tool": "final",
+   "input": {
+    "action": "refuse"
+   },
+   "output": {
+    "reason": "The question cannot be answered with the given tables and columns."
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The question cannot be answered with the given tables and columns.",
+ "tokens": 12895,
+ "latency_s": 37.8
+}

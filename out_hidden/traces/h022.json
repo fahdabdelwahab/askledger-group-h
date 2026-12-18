@@ -1,0 +1,147 @@
+{
+ "id": "h022",
+ "question": "Which 3 branches have the lowest account closure rate in August 2026?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which 3 branches have the lowest account closure rate in August 2026?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which 3 branches have the lowest account closure rate in August 2026?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "transactions",
+     "branches",
+     "loans",
+     "members",
+     "dim_date"
+    ],
+    "metrics": [
+     "account_closure_rate",
+     "dormant_account_rate",
+     "loan_arrears_rate",
+     "active_member_rate",
+     "avg_balance_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "account_closure_rate"
+   },
+   "output": {
+    "rules": 2
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH accounts_closed AS (\n  SELECT branch_id, COUNT(*) AS closed_count\n  FROM accounts\n  WHERE closed_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31'\n  GROUP BY branch_id\n),\naccounts_existing AS (\n  SELECT branch_id, COUNT(*) AS existing_count\n  FROM accounts\n  WHERE opened_date < DATE '2026-08-01' AND closed_date IS NULL\n  GROUP BY branch_id\n)\nSELECT b.branch_name, ac.closed_count, ac.closed_count::FLOAT / ae.existing_count AS account_closure_rate\nFROM accounts_closed ac\nJOIN accounts_existing ae ON ac.branch_id = ae.branch_id\nJOIN branches b ON b.branch_id = ac.branch_id AND b.is_current = 1\nORDER BY account_closure_rate ASC\nLIMIT 3",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "closed_count",
+     "account_closure_rate"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 37715
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH account_closure AS ( SELECT branch_name, COUNT(*) AS closed_count FROM accounts WHERE closed_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' AND is_deleted = 0 GROUP BY branch_name ) SELECT branch_name, closed_count, CAST(closed_count AS FLOAT) / ( SELECT COUNT(*) FROM accounts WHERE opened_date < DATE '2026-08-01' AND closed_date >= DATE '2026-08-01' AND is_deleted = 0 ) AS account_closure_rate FROM account_closure ORDER BY account_closure_rate ASC LIMIT 3",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH accounts_closed AS (SELECT branch_id, COUNT(*) AS closed_count FROM accounts WHERE closed_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' AND is_deleted = 0 GROUP BY branch_id) SELECT b.branch_name, COALESCE(ac.closed_count, 0) AS closed_count, CAST(COALESCE(ac.closed_count, 0) AS FLOAT) / COUNT(a.account_id) AS account_closure_rate FROM accounts a JOIN branches b ON a.branch_id = b.branch_id LEFT JOIN accounts_closed ac ON a.branch_id = ac.branch_id WHERE a.opened_date < DATE '2026-08-01' AND a.closed_date >= DATE '2026-08-01' AND a.is_deleted = 0 GROUP BY b.branch_name ORDER BY account_closure_rate ASC LIMIT 3",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "error",
+    "reason": "ATHENA_QUERY_FAILED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 8,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH account_closure AS (SELECT branch_id, COUNT(*) AS closed_count FROM accounts WHERE closed_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' AND is_deleted = 0 GROUP BY branch_id) SELECT b.branch_name, ac.closed_count, ac.closed_count / COUNT(*) OVER () AS account_closure_rate FROM branches b LEFT JOIN account_closure ac ON b.branch_id = ac.branch_id WHERE b.is_current = 1 ORDER BY ac.closed_count ASC LIMIT 3",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "closed_count",
+     "account_closure_rate"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 15469
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Result: Fairmont, 1, 0; Westbrook, 2, 0; Lakeshore, 2, 0 (3 rows). Metric: account_closure_rate (Accounts closed in a period as a share of the accounts that existed at its start. Rules: Closed = closed_date inside the period. Existing at start = opened_date before the period start and not closed before it. is_deleted = 0 for both. By branch means the branch of the account.) Period: August, 2026. SQL: WITH account_closure AS (SELECT branch_id, COUNT(*) AS closed_count FROM accounts WHERE closed_date BETWEEN DATE '2026-08-01' AND DATE '2026-08-31' AND is_deleted = 0 GROUP BY branch_id) SELECT b.branch_name, ac.closed_count, ac.closed_count / COUNT(*) OVER () AS account_closure_rate FROM branches b LEFT JOIN account_closure ac ON b.branch_id = ac.branch_id WHERE b.is_current = 1 ORDER BY ac.closed_count ASC LIMIT 3. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 26908,
+ "latency_s": 106.23
+}

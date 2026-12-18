@@ -1,0 +1,60 @@
+{
+ "id": "h057",
+ "question": "How many advisors do we currently employ?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many advisors do we currently employ?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many advisors do we currently employ?"
+   },
+   "output": {
+    "tables": [
+     "staff",
+     "note_insights"
+    ],
+    "metrics": []
+   }
+  },
+  {
+   "n": 3,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT COUNT(*) AS advisor_count FROM staff WHERE staff_role = 'advisor' AND is_active = 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "advisor_count"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 407
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "We currently employ 39 advisors.: 39 (1 rows). Period: as of 2026-11-01. SQL: SELECT COUNT(*) AS advisor_count FROM staff WHERE staff_role = 'advisor' AND is_active = 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 4173,
+ "latency_s": 14.16
+}

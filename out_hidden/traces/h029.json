@@ -1,0 +1,64 @@
+{
+ "id": "h029",
+ "question": "How many branches are in the north region?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many branches are in the north region?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many branches are in the north region?"
+   },
+   "output": {
+    "tables": [
+     "branches",
+     "branch_assignments",
+     "members",
+     "loans",
+     "accounts",
+     "transactions"
+    ],
+    "metrics": []
+   }
+  },
+  {
+   "n": 3,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT COUNT(*) AS north_branch_count FROM branches WHERE region = 'north' AND is_current = 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "north_branch_count"
+    ],
+    "row_count": 1,
+    "bytes_scanned": 286
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "There are 3 branches in the north region.: 3 (1 rows). Period: as of 2026-11-01. SQL: SELECT COUNT(*) AS north_branch_count FROM branches WHERE region = 'north' AND is_current = 1. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 9165,
+ "latency_s": 24.06
+}

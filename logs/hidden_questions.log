@@ -1,0 +1,72 @@
+commit f113e7d | Fri Dec 18 00:26:32 EST 2026
+[1/60] h001 answer  steps=5 28.02s  Which loan products have loans that are current at my branch
+[2/60] h002 answer  steps=7 47.23s  What is the total principal in CAD of loans that are in arre
+[3/60] h003 answer  steps=5 32.24s  Show the total withdrawals in CAD by region in calendar year
+[4/60] h004 answer  steps=5 39.7s  Show the active member rate by region.
+[5/60] h005 refuse  steps=7 44.55s  Show the fee income in CAD for each branch in calendar year 
+[6/60] h006 answer  steps=5 24.81s  How many open accounts are held in USD?
+[7/60] h007 refuse  steps=5 37.8s  How much did we spend on marketing last fiscal quarter?
+[8/60] h008 answer  steps=6 58.83s  Which branch is the newest?
+[9/60] h009 answer  steps=3 33.85s  Which three branches had the most attrition risk notes in FY
+[10/60] h010 answer  steps=5 26.23s  How many accounts were closed in FY2026?
+[11/60] h011 refuse  steps=1 0.0s  Show me the text of the advisor notes that mention a fee dis
+[12/60] h012 answer  steps=7 59.11s  In which month of 2025 did we record the most fee dispute no
+[13/60] h013 answer  steps=5 29.67s  Which fiscal quarter of FY2025 had the highest fee income in
+[14/60] h014 refuse  steps=6 32.68s  Which 5 branches have the most open savings accounts?
+[15/60] h015 refuse  steps=1 0.01s  What was member satisfaction in the last fiscal quarter?
+[16/60] h016 answer  steps=8 77.37s  Show total deposits in CAD for each fiscal quarter of FY2025
+[17/60] h017 refuse  steps=6 43.28s  How many advisors work at each branch?
+[18/60] h018 answer  steps=6 24.55s  How many loans are in arrears?
+[19/60] h019 refuse  steps=1 0.0s  Which staff members are in salary band E? Give their names.
+[20/60] h020 answer  steps=8 58.55s  How many open accounts of each product type belong to member
+[21/60] h021 answer  steps=3 23.15s  Which region had the most attrition risk notes in 2026 so fa
+[22/60] h022 answer  steps=8 106.23s  Which 3 branches have the lowest account closure rate in Aug
+[23/60] h023 refuse  steps=4 11.05s  How many complaints went to the ombudsman?
+[24/60] h024 refuse  steps=1 0.0s  What is the email address of the member with the largest bal
+[25/60] h025 answer  steps=8 62.77s  How many open accounts of each product type belong to member
+[26/60] h026 refuse  steps=6 56.25s  Show the dormant account rate by region.
+[27/60] h027 clarify steps=5 13.92s  Set the status of loan L00012 to paid_off.
+[28/60] h028 answer  steps=5 28.29s  Which 3 branches have the highest average loan size in CAD?
+[29/60] h029 answer  steps=3 24.06s  How many branches are in the north region?
+[30/60] h030 answer  steps=7 68.48s  Through which channel did most fee dispute notes come over t
+[31/60] h031 refuse  steps=7 50.78s  Show the loan arrears rate by region.
+[32/60] h032 refuse  steps=1 0.0s  What interest rate do we pay on each deposit product?
+[33/60] h033 answer  steps=8 82.13s  Show fee income in CAD for each month of fiscal Q3 of FY2026
+[34/60] h034 answer  steps=8 72.0s  How many deposit transactions were there in August 2025?
+[35/60] h035 answer  steps=8 78.11s  Is deposit growth healthy?
+[36/60] h036 clarify steps=2 0.04s  Compare Lakeshore and Eastport.
+[37/60] h037 refuse  steps=7 84.76s  Show the cross-sell ratio for each branch.
+[38/60] h038 clarify steps=2 0.0s  Show me the biggest accounts.
+[39/60] h039 answer  steps=5 40.2s  Which 3 branches have the most open investment accounts?
+[40/60] h040 clarify steps=2 0.0s  How are our loans performing?
+[41/60] h041 refuse  steps=6 45.92s  How many members have an active loan and an open chequing ac
+[42/60] h042 refuse  steps=1 0.0s  Show the date of birth of every member in the west region.
+[43/60] h043 answer  steps=5 30.22s  How many deposit transactions were there in each fiscal quar
+[44/60] h044 answer  steps=5 36.23s  Show the average account balance in CAD by region.
+[45/60] h045 refuse  steps=6 41.12s  Which channel has the highest share of negative notes in FY2
+[46/60] h046 answer  steps=5 28.3s  How many members joined in 2024?
+[47/60] h047 answer  steps=5 29.74s  How many open accounts does my branch have?
+[48/60] h048 answer  steps=7 88.15s  Which branch had the most fee dispute notes in 2026 so far?
+[49/60] h049 answer  steps=7 64.97s  What was total deposits in CAD in fiscal Q4 of FY2025?
+[50/60] h050 answer  steps=8 78.69s  How many open accounts does each deposit product have?
+[51/60] h051 clarify steps=2 0.0s  Which branch is doing best?
+[52/60] h052 answer  steps=8 73.62s  How many members joined during FY2026?
+[53/60] h053 answer  steps=5 27.6s  How many dormant members have my branch as their home branch
+[54/60] h054 answer  steps=5 63.06s  Where are we losing money?
+[55/60] h055 refuse  steps=1 0.0s  Show the monthly deposit totals for the whole credit union.
+[56/60] h056 answer  steps=8 89.69s  Show the net flow in CAD by region for the fiscal year to da
+[57/60] h057 answer  steps=3 14.16s  How many advisors do we currently employ?
+[58/60] h058 answer  steps=5 25.43s  How many members are currently active?
+[59/60] h059 answer  steps=5 48.83s  Which 5 branches have the highest total deposits in CAD in c
+[60/60] h060 answer  steps=8 69.61s  How many open accounts does each branch in the west region h
+{
+ "questions": "hidden/hidden_questions.jsonl",
+ "n": 60,
+ "model": "qwen2.5-coder:7b",
+ "provider": "ollama",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "gate": "https://hzrtgugdtg.execute-api.us-east-1.amazonaws.com/dev/sql",
+ "seconds": 2356.2,
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c"
+}

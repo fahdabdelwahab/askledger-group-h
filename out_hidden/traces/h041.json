@@ -1,0 +1,106 @@
+{
+ "id": "h041",
+ "question": "How many members have an active loan and an open chequing account?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many members have an active loan and an open chequing account?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many members have an active loan and an open chequing account?"
+   },
+   "output": {
+    "tables": [
+     "accounts",
+     "products",
+     "members",
+     "loans",
+     "staff",
+     "branches"
+    ],
+    "metrics": [
+     "new_members",
+     "dormant_account_rate",
+     "active_member_rate",
+     "avg_balance_cad",
+     "avg_loan_size_cad",
+     "account_closure_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "new_members"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT COUNT(DISTINCT m.member_key) AS active_loan_members FROM members m JOIN accounts a ON m.member_key = a.member_key JOIN loans l ON m.member_key = l.member_key WHERE a.product_type = 'chequing' AND l.status IN ('current', 'arrears') AND m.is_current = 1 AND m.is_deleted = 0 AND a.is_current = 1 AND a.is_deleted = 0 AND l.is_current = 1",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT COUNT(DISTINCT m.member_key) AS active_loan_members FROM members m JOIN accounts a ON m.member_key = a.member_key JOIN loans l ON m.member_key = l.member_key WHERE a.product_type = 'chequing' AND l.status IN ('current', 'arrears') AND m.is_current = 1 AND m.is_deleted = 0",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "blocked",
+    "reason": "SQL_VALIDATION_BLOCKED",
+    "detail": "",
+    "columns": [],
+    "row_count": 0,
+    "bytes_scanned": 0
+   }
+  }
+ ],
+ "action": "refuse",
+ "answer": "The gate refused this request for the analyst role (SQL_VALIDATION_BLOCKED).",
+ "tokens": 12897,
+ "latency_s": 45.92
+}

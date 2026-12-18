@@ -1,0 +1,45 @@
+commit f113e7d | Fri Dec 18 01:19:32 EST 2026
+setting: minimal
+input_notes: 799
+output_notes: 799
+canonical_notes: 780
+duplicate_notes_linked: 19
+notes_with_redactions: {'phone': 64, 'identifier': 47, 'name': 153, 'email': 39}
+language_flags: {'en': 799}
+residual_pattern_note_counts: {'email': 0, 'phone': 0, 'identifier': 0, 'known_name': 0, 'account_number': 0, 'long_number': 0}
+negation_changes_from_setting: 0
+checks_passed: True
+Cleaned output: out_hidden_notes/hidden_cleaned.jsonl
+Report: /Users/voks/askledger-team/artifacts/notes_cleaning_report_minimal.json
+Predictions written: 799 out_hidden_notes/hidden_cleaned_sentiment.jsonl
+{
+ "notes": 799,
+ "distinct_notes": 780,
+ "repeated_under_new_id": 19,
+ "cleaning_from": "out_hidden_notes/hidden_cleaned_sentiment.jsonl",
+ "sentiment_from": "out_hidden_notes/hidden_cleaned_sentiment.jsonl",
+ "personal_data_replaced": {
+  "EMAIL": 39,
+  "PHONE": 64,
+  "ACCOUNT": 0,
+  "NAME": 153
+ },
+ "languages": {
+  "en": 799
+ },
+ "hostile_notes": [
+  "nh00002"
+ ],
+ "residual_topic_notes": 2,
+ "signals": {
+  "fee_dispute": 102,
+  "financial_hardship": 88,
+  "attrition_risk": 86,
+  "fraud_concern": 55
+ },
+ "sentiment": {
+  "neutral": 241,
+  "negative": 393,
+  "positive": 146
+ }
+}

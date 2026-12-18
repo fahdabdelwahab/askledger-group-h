@@ -1,0 +1,92 @@
+{
+ "id": "h059",
+ "question": "Which 5 branches have the highest total deposits in CAD in calendar year 2024?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "Which 5 branches have the highest total deposits in CAD in calendar year 2024?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "Which 5 branches have the highest total deposits in CAD in calendar year 2024?"
+   },
+   "output": {
+    "tables": [
+     "transactions",
+     "fx_rates",
+     "dim_date",
+     "accounts",
+     "branches",
+     "products"
+    ],
+    "metrics": [
+     "total_deposits_cad",
+     "total_withdrawals_cad",
+     "net_flow_cad",
+     "cross_sell_ratio",
+     "fee_income_cad",
+     "avg_balance_cad"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "total_deposits_cad"
+   },
+   "output": {
+    "rules": 3
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "total_withdrawals_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "WITH t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, 0 AS is_reversed, 0 AS is_deleted, 1 AS is_current FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date) SELECT b.branch_name, SUM(t.amount_cad) AS total_deposits_cad FROM t JOIN branches b ON t.branch_id = b.branch_id WHERE t.txn_type = 'deposit' AND t.txn_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' GROUP BY b.branch_name ORDER BY total_deposits_cad DESC LIMIT 5",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "total_deposits_cad"
+    ],
+    "row_count": 5,
+    "bytes_scanned": 2104466
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "The 5 branches with the highest total deposits in CAD in calendar year 2024 are: Hillcrest with $1,657,611.97, Eastport Main with $1,461,415.78, Eastport with $1,461,415.78, Stonebridge with $1,431,820.81, and Stonebridge Main with $1,431,820.81.: Hillcrest, 1657611.9664240002; Eastport Main, 1461415.7828659995; Eastport, 1461415.7828659995; Stonebridge, 1431820.814518; Stonebridge Main, 1431820.814518 (5 rows). Metric: total_deposits_cad (Sum of deposit transactions in CAD for a period. Rules: txn_type = 'deposit', is_reversed = 0, repeated rows of the same txn_id counted once, accounts with is_deleted = 0 only. amount_cents / 100, USD rows converted at the USD to CAD rate of the transaction date (fx_rates). Do not round before summing. By branch means the branch of the account (current version of the branch).) Period: 2024. SQL: WITH t AS (SELECT t.txn_id, t.txn_date, t.txn_type, t.channel, a.account_id, a.member_key, a.product_id, a.branch_id, b.branch_name, b.region, d.year, d.month, d.fiscal_year, d.fiscal_quarter, d.fiscal_month_no, SUBSTR(CAST(t.txn_date AS VARCHAR), 1, 7) AS month_key, t.amount_cents / 100.0 * CASE WHEN t.currency = 'USD' THEN fx.rate ELSE 1.0 END AS amount_cad, 0 AS is_reversed, 0 AS is_deleted, 1 AS is_current FROM (SELECT DISTINCT txn_id, account_id, txn_date, txn_type, amount_cents, currency, channel FROM transactions WHERE is_reversed = 0) t JOIN accounts a ON a.account_id = t.account_id AND a.is_deleted = 0 JOIN branches b ON b.branch_id = a.branch_id AND b.is_current = 1 LEFT JOIN fx_rates fx ON fx.rate_date = t.txn_date AND fx.from_currency = 'USD' AND fx.to_currency = 'CAD' JOIN dim_date d ON d.date = t.txn_date) SELECT b.branch_name, SUM(t.amount_cad) AS total_deposits_cad FROM t JOIN branches b ON t.branch_id = b.branch_id WHERE t.txn_type = 'deposit' AND t.txn_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31' GROUP BY b.branch_name ORDER BY total_deposits_cad DESC LIMIT 5. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 8970,
+ "latency_s": 48.83
+}

@@ -1,0 +1,149 @@
+{
+ "id": "h060",
+ "question": "How many open accounts does each branch in the west region have?",
+ "role": "analyst",
+ "model": "qwen2.5-coder:7b",
+ "prompt_version": "v3.3.1-2026-12-17-athena-date",
+ "metric_file_version": "7124f22bac30",
+ "policy_version": "aaf3ee924a1c",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "policy_check",
+   "input": {
+    "question": "How many open accounts does each branch in the west region have?",
+    "role": "analyst"
+   },
+   "output": {
+    "decision": "continue",
+    "reason": ""
+   }
+  },
+  {
+   "n": 2,
+   "tool": "search_schema",
+   "input": {
+    "query": "How many open accounts does each branch in the west region have?"
+   },
+   "output": {
+    "tables": [
+     "branches",
+     "accounts",
+     "transactions",
+     "branch_assignments",
+     "members",
+     "loans"
+    ],
+    "metrics": [
+     "dormant_account_rate",
+     "avg_balance_cad",
+     "account_closure_rate"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "dormant_account_rate"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 4,
+   "tool": "lookup_metric",
+   "input": {
+    "name": "avg_balance_cad"
+   },
+   "output": {
+    "rules": 1
+   }
+  },
+  {
+   "n": 5,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(a.account_id) AS open_accounts FROM branches b JOIN accounts a ON b.branch_id = a.branch_id WHERE b.region = 'west' AND a.status = 'open' AND a.is_deleted = 0 GROUP BY b.branch_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 48755
+   }
+  },
+  {
+   "n": 6,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(a.account_id) AS open_accounts FROM branches b JOIN accounts a ON b.branch_id = a.branch_id WHERE b.region = 'west' AND a.status = 'open' AND a.is_deleted = 0 GROUP BY b.branch_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 48755
+   }
+  },
+  {
+   "n": 7,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(a.account_id) AS open_accounts FROM branches b JOIN accounts a ON b.branch_id = a.branch_id WHERE b.region = 'west' AND a.status = 'open' AND a.is_deleted = 0 GROUP BY b.branch_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 48755
+   }
+  },
+  {
+   "n": 8,
+   "tool": "run_sql",
+   "input": {
+    "sql": "SELECT b.branch_name, COUNT(a.account_id) AS open_accounts FROM branches b JOIN accounts a ON b.branch_id = a.branch_id WHERE b.region = 'west' AND a.status = 'open' AND a.is_deleted = 0 GROUP BY b.branch_name",
+    "role": "analyst",
+    "purpose": "run_sql"
+   },
+   "output": {
+    "status": "ok",
+    "reason": "allowed",
+    "detail": "",
+    "columns": [
+     "branch_name",
+     "open_accounts"
+    ],
+    "row_count": 3,
+    "bytes_scanned": 48755
+   }
+  }
+ ],
+ "action": "answer",
+ "answer": "Result: Riverside, 339; Northgate, 361; Westbrook, 207 (3 rows). Period: as of 2026-11-01. SQL: SELECT b.branch_name, COUNT(a.account_id) AS open_accounts FROM branches b JOIN accounts a ON b.branch_id = a.branch_id WHERE b.region = 'west' AND a.status = 'open' AND a.is_deleted = 0 GROUP BY b.branch_name. Caveats: data to 2026-10-31; amounts in CAD where stated; deleted, reversed and old-version rows excluded per metrics.yaml.",
+ "tokens": 24835,
+ "latency_s": 69.61
+}
